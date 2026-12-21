@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if(location.hostname.endsWith("github.io"))location.replace("https://tokyocoresmp-official.vercel.app/"+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tokyo Core SMP</title>
 <meta name="description" content="Tokyo Core SMP: a public, peaceful economy SMP with Java + Bedrock crossplay. Leaderboards, events, staff, ranks and rules. Join at play.tokyocoresmp.xyz">
@@ -2134,7 +2135,7 @@
       const paint = () => {
         if (keep) keep.dispose();
         champ.classList.remove("sink", "go");
-        champ.innerHTML = '<div class="rays"><i style="--x:30%;--w:90px;--a:14deg;--o:.3;--t:7s"></i><i style="--x:46%;--w:140px;--a:2deg;--o:.3;--t:9s"></i><i style="--x:62%;--w:90px;--a:-12deg;--o:.3;--t:8s"></i></div><div class="motes" aria-hidden="true">' + motes() + '</div><i class="c-spot" aria-hidden="true"></i><span class="c-num c-laurel" role="img" aria-label="Number 1"><img src="images/laurel.svg" alt=""><b>1</b></span><div class="c-fig"><img class="c-totem" src="images/items/totem_of_undying.png" alt=""><canvas class="c-skin" data-name="' + c.n + '" data-w="340" data-h="290" aria-label="' + c.n + ' skin"></canvas><div class="c-dust" aria-hidden="true">' + [-46, -30, -14, 10, 26, 44].map(d => '<i style="--dx:' + d + 'px"></i>').join("") + '</div></div><div class="c-name">' + c.n + '</div><div class="c-sub"><span class="cnt">' + c.v[0] + '</span> ' + b.unit + '</div>';
+        champ.innerHTML = '<div class="rays"><i style="--x:30%;--w:90px;--a:14deg;--o:.3;--t:7s"></i><i style="--x:46%;--w:140px;--a:2deg;--o:.3;--t:9s"></i><i style="--x:62%;--w:90px;--a:-12deg;--o:.3;--t:8s"></i></div><div class="motes" aria-hidden="true">' + motes() + '</div><i class="c-spot" aria-hidden="true"></i><span class="c-num c-laurel" role="img" aria-label="Number 1"><img src="images/laurel.svg" alt=""><b>1</b></span><div class="c-fig"><img class="c-totem" src="images/items/totem_of_undying.png" alt=""><canvas class="c-skin" data-name="' + escTxt(c.n) + '" data-w="340" data-h="290" aria-label="' + escTxt(c.n) + ' skin"></canvas><div class="c-dust" aria-hidden="true">' + [-46, -30, -14, 10, 26, 44].map(d => '<i style="--dx:' + d + 'px"></i>').join("") + '</div></div><div class="c-name">' + escTxt(c.n) + '</div><div class="c-sub"><span class="cnt">' + c.v[0] + '</span> ' + b.unit + '</div>';
         champV = makeSkin(champ.querySelector("canvas"), champ, "champ");
         viewers = viewers.filter(v => v !== champV);
         if (!first) champ.classList.add("rise");
@@ -2149,7 +2150,7 @@
       if (keep) { champ.classList.add("sink"); swapT = setTimeout(paint, 320); } else paint();
     } else {
       const size = { 1: [150, 200], 2: [125, 170], 3: [110, 150] };
-      const card = (p, n) => '<div class="pslot p' + n + 's"><div class="spot"></div>' + (n === 1 ? crown : '') + '<div class="pcard p' + n + '"><span class="ppts">' + p.v[0] + ' ' + b.unit + '</span><div class="pname">' + p.n + '</div><canvas class="skin3d" data-name="' + p.n + '" data-w="' + size[n][0] + '" data-h="' + size[n][1] + '" aria-label="' + p.n + ' skin"></canvas><div class="pnum">' + n + '<i class="shine" aria-hidden="true"></i></div></div></div>';
+      const card = (p, n) => '<div class="pslot p' + n + 's"><div class="spot"></div>' + (n === 1 ? crown : '') + '<div class="pcard p' + n + '"><span class="ppts">' + p.v[0] + ' ' + b.unit + '</span><div class="pname">' + escTxt(p.n) + '</div><canvas class="skin3d" data-name="' + escTxt(p.n) + '" data-w="' + size[n][0] + '" data-h="' + size[n][1] + '" aria-label="' + escTxt(p.n) + ' skin"></canvas><div class="pnum">' + n + '<i class="shine" aria-hidden="true"></i></div></div></div>';
       pod.innerHTML = card(list[1], 2) + card(list[0], 1) + card(list[2], 3);
       pod.querySelectorAll(".skin3d").forEach(cv => makeSkin(cv, cv.closest(".pcard")));
     }
@@ -2157,8 +2158,8 @@
     document.getElementById("lb-head").innerHTML = "<span>#</span><span>Player</span>" + b.cols.map((c, j) => '<span class="' + al(j) + '">' + c + "</span>").join("");
     const rows = list;
     document.getElementById("lrows").innerHTML = rows.map((p, k) =>
-      '<div class="trow top' + (p.i + 1) + '" style="--i:' + k + '" data-name="' + p.n.toLowerCase() + '"><span class="n">' + (p.i + 1) + moved(b, p) + '</span>' +
-      '<span class="pl"><span class="badge"><canvas class="rskin" data-name="' + p.n + '" data-w="52" data-h="52" aria-label="' + p.n + ' skin"></canvas></span><span class="pn"><b>' + p.n + '</b><small>' + TIER(p.i) + '</small></span></span>' +
+      '<div class="trow top' + (p.i + 1) + '" style="--i:' + k + '" data-name="' + escTxt(p.n.toLowerCase()) + '"><span class="n">' + (p.i + 1) + moved(b, p) + '</span>' +
+      '<span class="pl"><span class="badge"><canvas class="rskin" data-name="' + escTxt(p.n) + '" data-w="52" data-h="52" aria-label="' + escTxt(p.n) + ' skin"></canvas></span><span class="pn"><b>' + escTxt(p.n) + '</b><small>' + TIER(p.i) + '</small></span></span>' +
       p.v.map((x, j) => '<span class="st ' + al(j) + (j ? '' : ' main') + '">' + x + '</span>').join("") + '</div>').join("");
     document.querySelectorAll("#lrows .rskin").forEach(cv => makeSkin(cv, cv.closest(".trow"), "badge"));
     const lr = document.getElementById("lrows"); lr.classList.remove("go");
@@ -2176,6 +2177,8 @@
   // safety: only real Minecraft names (Bedrock players start with . or *) and real numbers from the live file are shown
   const okName = n => typeof n === "string" && /^[.*]?[A-Za-z0-9_]{1,20}$/.test(n);
   const okNum = v => typeof v === "number" && isFinite(v) && v >= 0;
+  // safety layer 2: turn special characters into harmless text before putting names on the page
+  const escTxt = v => String(v).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
   function applyLive(d) {
     const at = Date.parse(d && d.updated);
     if (!at || !d.categories || at <= liveAt || at < Date.parse(LB.updated + "T00:00")) return false;
