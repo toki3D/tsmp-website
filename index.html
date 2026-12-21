@@ -2173,16 +2173,23 @@
   const LIVE_IDS = { Voters: ["votes", "voters", "vote", "top_voters"], KOTH: ["koth", "koth_wins"], Quests: ["quests", "quest", "quest_exp", "weekly_quests"], Bosses: ["bosses", "boss", "boss_kills", "boss_slayer"], Wealth: ["wealth", "balance", "money"], Mining: ["blocks_mined", "blocks", "mining"], Playtime: ["playtime", "play_time"], Fishing: ["fishing", "fish", "fish_caught"], Harvest: ["farming", "harvest", "harvesting"] };
   let liveAt = 0, liveReset = 0;
   const ago = t => { const m = Math.max(0, Math.round((Date.now() - t) / 60e3)); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; };
+  // safety: only real Minecraft names (Bedrock players start with . or *) and real numbers from the live file are shown
+  const okName = n => typeof n === "string" && /^[.*]?[A-Za-z0-9_]{1,20}$/.test(n);
+  const okNum = v => typeof v === "number" && isFinite(v) && v >= 0;
   function applyLive(d) {
     const at = Date.parse(d && d.updated);
     if (!at || !d.categories || at <= liveAt || at < Date.parse(LB.updated + "T00:00")) return false;
     let used = 0;
     boards.forEach(b => {
-      if (b.k === "Overall") { if (Array.isArray(d.overall) && d.overall.length) { b.data = d.overall; b.live = true; used++; } return; }
-      const id = (LIVE_IDS[b.k] || []).find(x => d.categories[x] && Array.isArray(d.categories[x].rows) && d.categories[x].rows.length);
+      if (b.k === "Overall") {
+        const ov = Array.isArray(d.overall) ? d.overall.filter(r => Array.isArray(r) && okName(r[0]) && okNum(r[1]) && okNum(r[2])).slice(0, 10) : [];
+        if (ov.length) { b.data = ov.map((r, i) => [r[0], r[1], r[2], i]); b.live = true; used++; }
+        return;
+      }
+      const id = (LIVE_IDS[b.k] || []).find(x => d.categories[x] && Array.isArray(d.categories[x].rows) && d.categories[x].rows.some(r => Array.isArray(r) && okName(r[0]) && okNum(r[1])));
       if (!id) return;
       const c = d.categories[id];
-      b.data = c.rows.map(r => [String(r[0]), c.type === "seconds" ? Math.round(r[1] / 360) / 10 : +r[1]]);
+      b.data = c.rows.filter(r => Array.isArray(r) && okName(r[0]) && okNum(r[1])).slice(0, 10).map(r => [r[0], c.type === "seconds" ? Math.round(r[1] / 360) / 10 : r[1]]);
       if (!b.f0) { b.f0 = b.fmt; b.c0 = b.cols; }
       b.cols = b.c0.slice(0, 1); b.fmt = r => b.f0(r).slice(0, 1);   // the server shares the main number only
       b.live = true; used++;
