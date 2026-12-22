@@ -690,10 +690,10 @@
 
   /* ===== 6 details from the reels ===== */
   /* 1. blur, don't block: bars are frosted glass */
-  @media (min-width: 1181px) { .top { background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(30px) saturate(1.6); -webkit-backdrop-filter: blur(30px) saturate(1.6); } } /* phones: no blur on the header, or the bottom tab bar gets trapped inside it */
-  @media (min-width: 1181px) { [data-nav="island"] .top .bar { background: color-mix(in srgb, var(--card) 62%, transparent); backdrop-filter: blur(30px) saturate(1.6); -webkit-backdrop-filter: blur(30px) saturate(1.6); } }
+  @media (min-width: 1181px) { .top { background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4); } } /* phones: no blur on the header, or the bottom tab bar gets trapped inside it */
+  @media (min-width: 1181px) { [data-nav="island"] .top .bar { background: color-mix(in srgb, var(--card) 62%, transparent); backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4); } }
   @media (max-width: 1180px) { .tabs { background: color-mix(in srgb, var(--panel) 68%, transparent); backdrop-filter: blur(30px) saturate(1.6); -webkit-backdrop-filter: blur(30px) saturate(1.6); } }
-  .pchip, .sign, .rail, .btn.dark { backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); }
+  .pchip { backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); } .sign, .rail, .btn.dark { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
   /* 2. corners nest: inner radius = outer radius - padding */
   .rail a { border-radius: 6px; }                                   /* 14 - 8 */
   .tpanel .nlist button, .tpanel .tlist button { border-radius: 6px; } /* 16 - 12 + a little so it still reads round */
@@ -893,7 +893,7 @@
   .rules details p + .pun { margin-top: -8px; }
 
   /* ===== applications (Staff page): pick a role on the left, read it on the right ===== */
-  .aptabs { display: grid; grid-template-columns: 300px 1fr; border: 1px solid var(--line2); border-radius: 20px; overflow: hidden; background: var(--card); box-shadow: var(--shadow-sm); }
+  .aptabs { display: grid; grid-template-columns: 330px 1fr; border: 1px solid var(--line2); border-radius: 20px; overflow: hidden; background: var(--card); box-shadow: var(--shadow-sm); }
   .ap-list { display: grid; align-content: start; gap: 4px; padding: 12px; background: var(--panel); border-right: 1px solid var(--line2); }
   .ap-list button { display: flex; align-items: center; gap: 12px; padding: 12px; border: 0; border-radius: 12px; background: transparent; color: var(--soft); font: 600 15px Rubik, system-ui, sans-serif; text-align: left; cursor: pointer; transition: background-color .2s, color .2s, box-shadow .2s; }
   .ap-list .ic { width: 36px; height: 36px; border-radius: 10px; }
@@ -920,7 +920,16 @@
   .ap-box.perks li::before { content: "★"; color: #facc15; }
   .aptabs .open { padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, #22c55e 14%, transparent); color: #4ade80; font: 700 11px/1 Rubik, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
   .aptabs .open::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: currentColor; vertical-align: 1px; }
-  @media (max-width: 760px) { .aptabs { grid-template-columns: 1fr; } .ap-list { grid-template-columns: 1fr 1fr; border-right: 0; border-bottom: 1px solid var(--line2); } .ap-list button { font-size: 14px; padding: 8px; gap: 8px; } .ap-list .ic { width: 32px; height: 32px; } .ap-panel { padding: 20px; } .ap-panel h3 { font-size: 22px; } .ap-two { grid-template-columns: 1fr; } }
+  .ap-tag { margin-left: auto; padding: 4px 8px; border-radius: 999px; font: 700 10px/1 Rubik, system-ui, sans-serif; font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: color-mix(in srgb, var(--text) 7%, transparent); }
+  .ap-tag.live { color: #4ade80; background: color-mix(in srgb, #22c55e 14%, transparent); }
+  .ap-tag.live::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: currentColor; vertical-align: 1px; animation: apLive 1.6s ease-in-out infinite; }
+  .ap-list button.closed:not(.on) { color: var(--muted); } .ap-list button.closed:not(.on) .ic { opacity: .55; }
+  .aptabs .shut { padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, #ef4444 14%, transparent); color: #f87171; font: 700 11px/1 Rubik, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+  .ap-shut { display: grid; gap: 6px; padding: 16px 18px; border-radius: 14px; border: 1px dashed var(--line2); background: var(--panel); }
+  .ap-shut b { font-size: 15px; } .ap-shut span { color: var(--muted); font-size: 14px; } .ap-shut .btn { justify-self: start; margin-top: 6px; }
+  @keyframes apLive { 50% { opacity: .35; } }
+  @media (max-width: 760px) { .ap-tag:not(.live) { display: none; } .ap-tag.live { padding: 4px 6px; font-size: 0; } .ap-tag.live::before { margin: 0; } }
+  @media (max-width: 760px) { .aptabs { grid-template-columns: minmax(0, 1fr); } .ap-list { grid-template-columns: repeat(2, minmax(0, 1fr)); border-right: 0; border-bottom: 1px solid var(--line2); } .ap-list button { font-size: 14px; padding: 8px; gap: 8px; } .ap-list .ic { width: 32px; height: 32px; } .ap-panel { padding: 20px; } .ap-panel h3 { font-size: 22px; } .ap-two { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { .ap-panel > * { animation: none; } }
   .faq a { color: var(--sec); }
 
@@ -1004,6 +1013,528 @@
   .sup h3 { font-size: 18px; font-weight: 600; margin-top: 4px; }
   .sup p { margin: 0; color: var(--muted); font-size: 14px; }
   .sup .btn { margin-top: 8px; align-self: flex-start; }
+
+  /* G-K: animated support designs, each with its own markup (.sup-x), shown by the Style menu */
+  .sup-x { display: none; }
+  :is([data-sup="terminal"], [data-sup="flip"], [data-sup="tickets"], [data-sup="orb"], [data-sup="scenes"]) .support { display: none; }
+  [data-sup="terminal"] .sup-x[data-x="terminal"] { display: block; }
+  [data-sup="flip"] .sup-x[data-x="flip"], [data-sup="tickets"] .sup-x[data-x="tickets"], [data-sup="scenes"] .sup-x[data-x="scenes"], [data-sup="orb"] .sup-x[data-x="orb"] { display: grid; }
+  .sup-x code { font-family: "Press Start 2P", monospace; font-size: .8em; color: #55ff55; }
+  /* G: chat terminal, lines type themselves in */
+  .term { max-width: 820px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line2); background: rgba(10, 8, 14, .88); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  .term-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: rgba(255,255,255,.04); border-bottom: 1px solid var(--line2); font: 500 12px Rubik, system-ui, sans-serif; color: var(--muted); }
+  .term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; } .term-bar i:nth-child(2) { background: #febc2e; } .term-bar i:nth-child(3) { background: #28c840; } .term-bar span { margin-left: 8px; }
+  .term-body { padding: 20px 16px 22px; font: 400 12px/1.9 "Press Start 2P", monospace; color: #e8e8e8; }
+  .tl { display: block; margin: 0 0 6px; padding: 8px 10px; border-radius: 8px; color: inherit; text-decoration: none; text-shadow: 2px 2px 0 #3f3f3f; animation: supType .8s steps(24) backwards; }
+  .tl span { display: block; margin-top: 4px; font: 400 14px/1.5 Rubik, system-ui, sans-serif; color: var(--muted); text-shadow: none; }
+  .tl .who { display: inline; margin: 0; font: inherit; color: #ffaa00; text-shadow: inherit; }
+  a.tl:hover { background: rgba(255,255,255,.06); } a.tl:hover b { text-decoration: underline; }
+  .t1 { animation-delay: .15s; } .t2 { animation-delay: .9s; } .t3 { animation-delay: 1.6s; } .t4 { animation-delay: 2.3s; } .t5 { animation-delay: 3s; }
+  .tk b { color: #55ffff; } .tr b { color: #ff5555; } .tb b { color: #ffff55; }
+  .cur { display: inline-block; width: 10px; height: 14px; background: #e8e8e8; vertical-align: -2px; animation: supBlink 1s steps(1) infinite; }
+  @keyframes supType { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes supBlink { 50% { opacity: 0; } }
+  /* H: flip cards */
+  .flips { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .flip { perspective: 1000px; height: 250px; outline: none; cursor: pointer; }
+  .fi { position: relative; height: 100%; transition: transform .7s cubic-bezier(.3,1.35,.5,1); transform-style: preserve-3d; }
+  .flip:hover .fi, .flip:focus-within .fi { transform: rotateY(180deg); }
+  .flip:first-child .fi { animation: supPeek 1.4s .8s ease-in-out; }
+  .ff, .fb { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 16px; border: 1px solid var(--line2); padding: 26px; display: flex; flex-direction: column; justify-content: center; }
+  .ff { align-items: center; text-align: center; gap: 12px; background: radial-gradient(circle at 50% 32%, color-mix(in srgb, var(--k) 30%, transparent), transparent 62%), var(--card); }
+  .ff h3, .fb h3 { margin: 0; font-size: 20px; font-weight: 600; } .ff small { color: var(--muted); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+  .big { width: 72px; height: 72px; border-radius: 20px; display: grid; place-items: center; color: var(--k); background: color-mix(in srgb, var(--k) 18%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--k) 50%, transparent), 0 0 40px color-mix(in srgb, var(--k) 40%, transparent); animation: supBob 3s ease-in-out infinite; }
+  .big svg { width: 34px; height: 34px; }
+  .fb { transform: rotateY(180deg); gap: 12px; background: linear-gradient(160deg, color-mix(in srgb, var(--k) 22%, var(--card)), var(--card)); border-color: color-mix(in srgb, var(--k) 45%, transparent); }
+  .fb p { margin: 0; color: var(--muted); font-size: 14px; } .fb .btn { align-self: flex-start; }
+  @keyframes supPeek { 40% { transform: rotateY(35deg); } }
+  @keyframes supBob { 50% { transform: translateY(-6px); } }
+  /* I: ticket stubs that print out of a slot */
+  .tix { position: relative; grid-template-columns: repeat(3, 1fr); gap: 22px; padding-top: 22px; }
+  .tix::before { content: ""; position: absolute; left: -8px; right: -8px; top: 0; height: 12px; border-radius: 8px; background: #0d0b10; box-shadow: inset 0 3px 6px rgba(0,0,0,.85), 0 1px 0 rgba(255,255,255,.08); }
+  .tkt { --sx: 70px; position: relative; display: flex; min-height: 210px; color: inherit; text-decoration: none; border-radius: 12px; background: linear-gradient(135deg, color-mix(in srgb, var(--k) 26%, var(--card)), var(--card) 70%);
+    -webkit-mask: radial-gradient(circle 11px at var(--sx) 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 11px at var(--sx) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+    mask: radial-gradient(circle 11px at var(--sx) 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 11px at var(--sx) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+    animation: supPrint 1s cubic-bezier(.2,.8,.2,1) backwards; transition: transform .3s var(--ease); }
+  .tkt:nth-child(1) { animation-delay: .15s; } .tkt:nth-child(2) { animation-delay: .4s; } .tkt:nth-child(3) { animation-delay: .65s; }
+  .tkt:hover { transform: translateY(-6px) rotate(-1.2deg); }
+  .tkt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.14) 50%, transparent 62%); transform: translateX(-100%); transition: transform .8s; pointer-events: none; }
+  .tkt:hover::after { transform: translateX(100%); }
+  .stub { width: var(--sx); flex: none; display: grid; place-items: center; border-right: 2px dashed color-mix(in srgb, var(--k) 50%, transparent); }
+  .stub span { writing-mode: vertical-rl; transform: rotate(180deg); font: 400 11px "Press Start 2P", monospace; color: var(--k); letter-spacing: .1em; }
+  .tkt .tb { padding: 22px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .tkt small { font: 600 10px Rubik, system-ui, sans-serif; letter-spacing: .18em; color: var(--muted); }
+  .tkt h3 { margin: 0; font-size: 19px; font-weight: 600; } .tkt p { margin: 0; color: var(--muted); font-size: 14px; }
+  .tkt .tgo { margin-top: auto; font-weight: 600; font-size: 14px; color: var(--k); }
+  @keyframes supPrint { from { clip-path: inset(0 0 100% 0); transform: translateY(-20px); } to { clip-path: inset(0 0 0 0); transform: none; } }
+  /* J: Discord orb with flowing wires */
+  .orbit { grid-template-columns: 1fr 64px auto 64px 1fr; align-items: center; padding: 30px 0; }
+  .node { padding: 22px; border-radius: 16px; background: var(--card); border: 1px solid var(--line2); display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; transition: transform .3s var(--ease), box-shadow .3s; }
+  .node:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--k), 0 12px 40px color-mix(in srgb, var(--k) 30%, transparent); }
+  .ic2 { grid-row: span 2; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--k); background: color-mix(in srgb, var(--k) 20%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--k) 50%, transparent); }
+  .ic2 svg { width: 22px; height: 22px; }
+  .node h3 { margin: 0; font-size: 17px; font-weight: 600; } .node p { margin: 0; color: var(--muted); font-size: 14px; }
+  .wire { height: 3px; background: repeating-linear-gradient(90deg, var(--k) 0 8px, transparent 8px 16px); animation: supFlow .8s linear infinite; }
+  .wire.l { animation-direction: reverse; }
+  .orb { position: relative; width: 250px; height: 250px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px; color: #fff; background: radial-gradient(circle at 35% 28%, #8a94ff, #4f5be0 50%, #2b2f80); box-shadow: 0 0 70px rgba(88,101,242,.55), inset 0 -12px 30px rgba(0,0,0,.3); animation: supFloat 4s ease-in-out infinite; }
+  .orb::before, .orb::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid rgba(120,130,255,.7); animation: supRing 2.6s ease-out infinite; pointer-events: none; }
+  .orb::after { animation-delay: 1.3s; }
+  .oi svg { width: 30px; height: 30px; color: #fff; } .orb h3 { margin: 6px 0 4px; font-size: 22px; font-weight: 700; } .orb p { margin: 0 0 12px; font-size: 13px; opacity: .85; }
+  .obtn { position: relative; z-index: 1; padding: 9px 16px; border-radius: 10px; background: #fff; color: #3d47c4; font-weight: 600; font-size: 14px; text-decoration: none; transition: transform .2s; } .obtn:hover { transform: scale(1.06); }
+  @keyframes supFlow { to { background-position: 32px 0; } }
+  @keyframes supFloat { 50% { transform: translateY(-8px); } }
+  @keyframes supRing { from { transform: scale(1); opacity: .8; } to { transform: scale(1.45); opacity: 0; } }
+  /* K: animated pixel scenes */
+  .scenes { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .scene { border-radius: 16px; overflow: hidden; background: var(--card); border: 1px solid var(--line2); display: flex; flex-direction: column; transition: transform .3s var(--ease); }
+  .scene:hover { transform: translateY(-4px); }
+  .stage { position: relative; height: 130px; overflow: hidden; background: linear-gradient(#141a33, #2a2350); }
+  .stage::before { content: ""; position: absolute; left: 0; top: 0; width: 2px; height: 2px; box-shadow: 24px 18px #fff, 70px 44px #fff9, 120px 14px #fff, 180px 52px #fffa, 230px 24px #fff, 290px 40px #fff8, 330px 12px #fff; animation: supTwinkle 2.4s steps(2) infinite; }
+  .stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 20px; background: linear-gradient(#6abe30 0 4px, #4b8b26 4px 8px, #8f563b 8px 14px, #6e4129 14px); }
+  .sc-b { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .sc-b h3 { margin: 0; font-size: 18px; font-weight: 600; } .sc-b p { margin: 0; color: var(--muted); font-size: 14px; } .sc-b .btn { align-self: flex-start; margin-top: auto; }
+  .bubble { position: absolute; left: 50%; top: 26px; width: 84px; height: 44px; margin-left: -42px; background: #fff; box-shadow: 0 4px #fff, 0 -4px #fff, 4px 0 #fff, -4px 0 #fff; display: flex; align-items: center; justify-content: center; gap: 8px; animation: supBob 3s ease-in-out infinite; }
+  .bubble::after { content: ""; position: absolute; left: 14px; bottom: -12px; width: 8px; height: 8px; background: #fff; box-shadow: -4px 4px 0 #fff; }
+  .bubble i { width: 8px; height: 8px; background: #5865f2; animation: supHop .9s steps(3) infinite; } .bubble i:nth-child(2) { animation-delay: .15s; } .bubble i:nth-child(3) { animation-delay: .3s; }
+  .pole { position: absolute; left: calc(50% - 34px); bottom: 20px; width: 6px; height: 92px; background: #d0d0d0; box-shadow: inset -2px 0 #8a8a8a; }
+  .pole::before { content: ""; position: absolute; left: -2px; top: -6px; width: 10px; height: 6px; background: #ffd54a; }
+  .flag { position: absolute; left: calc(50% - 28px); top: 24px; display: flex; }
+  .flag i { width: 10px; height: 36px; background: #e04848; animation: supWave 1.2s ease-in-out infinite; } .flag i:nth-child(even) { background: #c93b3b; }
+  .flag i:nth-child(2) { animation-delay: -.15s; } .flag i:nth-child(3) { animation-delay: -.3s; } .flag i:nth-child(4) { animation-delay: -.45s; } .flag i:nth-child(5) { animation-delay: -.6s; } .flag i:nth-child(6) { animation-delay: -.75s; }
+  .bug { position: absolute; bottom: 24px; left: -40px; width: 4px; height: 4px;
+    box-shadow: 8px 0 #b8bec6, 12px 0 #b8bec6, 16px 0 #b8bec6, 20px 0 #b8bec6, 0 4px #9aa0a8, 4px 4px #9aa0a8, 8px 4px #9aa0a8, 12px 4px #9aa0a8, 16px 4px #9aa0a8, 20px 4px #9aa0a8, 24px 4px #9aa0a8, 28px 4px #9aa0a8,
+      0 8px #6b7079, 4px 8px #6b7079, 8px 8px #6b7079, 12px 8px #6b7079, 16px 8px #6b7079, 20px 8px #6b7079, 24px 8px #6b7079, 28px 8px #111, 4px 12px #4a4e55, 12px 12px #4a4e55, 20px 12px #4a4e55;
+    animation: supCrawl 7s linear infinite, supStep .3s steps(2) infinite; }
+  .glass { position: absolute; top: 18px; width: 30px; height: 30px; border: 4px solid #e8e8e8; border-radius: 50%; background: rgba(140,200,255,.18); animation: supSearch 7s ease-in-out infinite; }
+  .glass::after { content: ""; position: absolute; right: -14px; bottom: -14px; width: 6px; height: 16px; background: #8f563b; transform: rotate(-45deg); }
+  @keyframes supTwinkle { 50% { opacity: .35; } }
+  @keyframes supHop { 50% { transform: translateY(-6px); } }
+  @keyframes supWave { 50% { transform: translateY(6px); } }
+  @keyframes supCrawl { from { left: -40px; } to { left: calc(100% + 10px); } }
+  @keyframes supStep { 50% { transform: translateY(-2px); } }
+  @keyframes supSearch { 0%, 100% { left: 10%; } 50% { left: 70%; } }
+  @keyframes supFlowV { to { background-position: 0 32px; } }
+  @media (max-width: 860px) {
+    .flips, .tix, .scenes { grid-template-columns: 1fr; }
+    .orbit { grid-template-columns: 1fr; justify-items: center; gap: 0; }
+    .orbit .node { width: 100%; } .orbit .wire { width: 3px; height: 40px; background: repeating-linear-gradient(180deg, var(--k) 0 8px, transparent 8px 16px); animation-name: supFlowV; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sup-x *, .sup-x *::before, .sup-x *::after { animation: none !important; } }
+  /* Questions designs (Style menu > Questions): 1 accordion, 2 search, 3 two panels, 4 staff chat, 5 quest book, 6 answer cards */
+  .faq-x { display: none; }
+  :is([data-faq="split"], [data-faq="chat"], [data-faq="book"], [data-faq="grid"]) #support .faq { display: none; }
+  [data-faq="search"] .faq-x[data-f="search"], [data-faq="chat"] .faq-x[data-f="chat"] { display: block; }
+  [data-faq="split"] .faq-x[data-f="split"], [data-faq="book"] .faq-x[data-f="book"], [data-faq="grid"] .faq-x[data-f="grid"] { display: grid; }
+  #support .faq details.fq-off { display: none !important; }
+  /* 2: search */
+  .fq-searchbox { max-width: 780px; margin-bottom: 14px; }
+  .fq-search { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 14px; background: var(--card); border: 1px solid var(--line2); transition: border-color .2s, box-shadow .2s; cursor: text; }
+  .fq-search:focus-within { border-color: var(--sec); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sec) 18%, transparent); }
+  .fq-search svg { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; transition: stroke .2s, transform .3s var(--ease); }
+  .fq-search:focus-within svg { stroke: var(--sec); transform: rotate(-12deg) scale(1.1); }
+  .fq-search input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--text); font: 500 16px Rubik, system-ui, sans-serif; }
+  .fq-search input::placeholder { color: var(--muted); }
+  .fq-search .cnt { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .fq-none { margin: 12px 4px 0; color: var(--muted); } .fq-none a { color: var(--sec); }
+  mark.fq-m { background: color-mix(in srgb, var(--sec) 35%, transparent); color: inherit; border-radius: 4px; padding: 0 2px; }
+  [data-faq="search"] #support .faq details.fq-in { animation: fqRise .35s var(--ease) backwards; }
+  /* 3: two panels */
+  .fq-split { grid-template-columns: minmax(220px, 320px) 1fr; gap: 20px; max-width: 980px; align-items: start; }
+  .fq-tabs { position: relative; display: grid; gap: 4px; padding: 8px; border-radius: 16px; background: var(--card); border: 1px solid var(--line2); }
+  .fq-bar { position: absolute; left: 8px; right: 8px; top: 0; border-radius: 10px; background: color-mix(in srgb, var(--sec) 14%, transparent); box-shadow: inset 3px 0 0 var(--sec); transition: transform .4s cubic-bezier(.3,1.3,.5,1), height .3s; pointer-events: none; }
+  .fq-tab { position: relative; display: flex; gap: 12px; align-items: center; text-align: left; padding: 14px; border: 0; border-radius: 10px; background: none; color: var(--muted); font: 600 15px Rubik, system-ui, sans-serif; cursor: pointer; transition: color .2s; }
+  .fq-tab span { font: 400 10px "Press Start 2P", monospace; color: var(--muted); }
+  .fq-tab:hover, .fq-tab.on { color: var(--text); } .fq-tab.on span { color: var(--sec); }
+  .fq-pane { position: relative; min-height: 220px; border-radius: 16px; background: var(--card); border: 1px solid var(--line2); overflow: hidden; }
+  .fq-ans { display: none; padding: 34px; }
+  .fq-ans.on { display: block; animation: fqSlide .45s var(--ease); }
+  .fq-ans h3 { margin: 0 0 12px; font-size: 24px; font-weight: 700; } .fq-ans p { margin: 0; color: var(--muted); font-size: 16px; max-width: 46ch; } .fq-ans a { color: var(--sec); }
+  .fq-big { position: absolute; right: 18px; bottom: -18px; font: 800 120px/1 Rubik, system-ui, sans-serif; color: color-mix(in srgb, var(--sec) 12%, transparent); }
+  /* 4: staff chat */
+  .fq-chat { max-width: 780px; padding: 18px; border-radius: 18px; background: var(--card); border: 1px solid var(--line2); }
+  .fq-chead { display: flex; align-items: center; gap: 12px; padding: 0 4px 16px; margin-bottom: 8px; border-bottom: 1px solid var(--line2); }
+  .fq-chead img, .fq-reply img { width: 40px; height: 40px; border-radius: 12px; image-rendering: pixelated; background: var(--card2); flex: none; }
+  .fq-chead b { display: block; font-size: 15px; } .fq-chead small { color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 6px; }
+  .fq-chead small i { width: 8px; height: 8px; border-radius: 50%; background: #3ba55d; box-shadow: 0 0 0 0 rgba(59,165,93,.6); animation: fqLive 2s infinite; }
+  .fq-row { display: grid; gap: 8px; padding: 6px 0; }
+  .fq-ask { justify-self: end; max-width: 80%; padding: 12px 16px; border: 0; border-radius: 18px 18px 4px 18px; background: color-mix(in srgb, var(--accent) 75%, #000); color: #fff; font: 500 15px Rubik, system-ui, sans-serif; text-align: left; cursor: pointer; transition: transform .2s var(--ease), filter .2s; }
+  .fq-ask:hover { transform: translateY(-2px); filter: brightness(1.1); } .fq-ask[aria-expanded="true"] { filter: brightness(.85); }
+  .fq-reply { display: flex; gap: 10px; align-items: flex-end; animation: fqRise .3s var(--ease); }
+  .fq-reply[hidden] { display: none; }
+  .fq-bub { max-width: 80%; padding: 12px 16px; border-radius: 18px 18px 18px 4px; background: var(--card2); border: 1px solid var(--line2); }
+  .fq-bub p { display: none; margin: 0; color: var(--text); font-size: 15px; } .fq-bub a { color: var(--sec); }
+  .fq-reply.done .fq-bub p { display: block; animation: fqRise .3s var(--ease); } .fq-reply.done .fq-dots { display: none; }
+  .fq-dots { display: inline-flex; gap: 4px; padding: 4px 0; } .fq-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: fqDot 1s infinite; } .fq-dots i:nth-child(2) { animation-delay: .15s; } .fq-dots i:nth-child(3) { animation-delay: .3s; }
+  /* 5: quest book */
+  .fq-book { grid-template-columns: 1fr 1fr; max-width: 900px; padding: 26px; gap: 0; background: #f2e2b8; color: #3b2a1a; box-shadow: 0 0 0 4px #5b3a24, 0 0 0 8px #2a1a10, 0 24px 60px rgba(0,0,0,.45); border-radius: 4px; position: relative; }
+  .fq-book::after { content: ""; position: absolute; left: 50%; top: 14px; bottom: 14px; width: 30px; margin-left: -15px; background: linear-gradient(90deg, transparent, rgba(91,58,36,.28), transparent); pointer-events: none; }
+  .fq-left, .fq-right { padding: 10px 26px; } .fq-right { perspective: 900px; }
+  .fq-book h4 { margin: 0 0 16px; font: 400 13px "Press Start 2P", monospace; color: #5b3a24; }
+  .fq-toc { margin: 0; padding: 0; list-style: none; counter-reset: t; display: grid; gap: 4px; }
+  .fq-toc li { counter-increment: t; }
+  .fq-toc button { width: 100%; display: flex; gap: 10px; padding: 8px 6px; border: 0; background: none; color: #5b4630; font: 500 15px Rubik, system-ui, sans-serif; text-align: left; cursor: pointer; border-radius: 4px; }
+  .fq-toc button::before { content: counter(t) "."; font: 400 10px/1.9 "Press Start 2P", monospace; color: #8f6b45; }
+  .fq-toc button:hover { background: rgba(91,58,36,.1); } .fq-toc button.on { color: #2a1a10; font-weight: 700; } .fq-toc button.on::after { content: "◀"; margin-left: auto; color: #b0302a; animation: fqNudge .8s ease-in-out infinite; }
+  .fq-page { display: none; transform-origin: left center; } .fq-page.on { display: block; animation: fqTurn .6s cubic-bezier(.3,1.2,.5,1); }
+  .fq-page small { font: 400 9px "Press Start 2P", monospace; color: #8f6b45; } .fq-page h3 { margin: 14px 0 10px; font-size: 20px; color: #2a1a10; } .fq-page p { margin: 0; font-size: 16px; line-height: 1.6; color: #4a3622; } .fq-page a { color: #b0302a; }
+  /* 6: answer cards, no clicking */
+  .fq-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 980px; }
+  .fq-card { position: relative; overflow: hidden; padding: 26px 26px 24px; border-radius: 16px; background: var(--card); border: 1px solid var(--line2); animation: fqRise .5s var(--ease) backwards; animation-delay: calc(var(--i) * 90ms); transition: transform .3s var(--ease), border-color .3s; }
+  .fq-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--sec) 45%, transparent); }
+  .fq-n { position: absolute; right: 16px; top: 8px; font: 800 54px/1 Rubik, system-ui, sans-serif; background: linear-gradient(180deg, color-mix(in srgb, var(--sec) 45%, transparent), transparent); -webkit-background-clip: text; background-clip: text; color: transparent; transition: transform .4s var(--ease); }
+  .fq-card:hover .fq-n { transform: translateY(6px) scale(1.08); }
+  .fq-card h3 { margin: 0 0 10px; padding-right: 86px; font-size: 18px; font-weight: 600; } .fq-card p { margin: 0; color: var(--muted); font-size: 15px; } .fq-card a { color: var(--sec); }
+  @keyframes fqRise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes fqSlide { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+  @keyframes fqTurn { from { opacity: 0; transform: rotateY(-80deg); } to { opacity: 1; transform: none; } }
+  @keyframes fqDot { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-5px); opacity: 1; } }
+  @keyframes fqLive { 70% { box-shadow: 0 0 0 6px rgba(59,165,93,0); } 100% { box-shadow: 0 0 0 0 rgba(59,165,93,0); } }
+  @keyframes fqNudge { 50% { transform: translateX(-4px); } }
+  /* Vote page */
+  .v-stats { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+  .v-stat { padding: 22px; display: flex; flex-direction: column; gap: 12px; animation: fqRise .5s var(--ease) backwards; animation-delay: calc(var(--i) * 80ms); }
+  .v-stat small, .v-box h3 { font: 600 12px Rubik, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0; }
+  .v-stat b { font: 400 28px/1 "Press Start 2P", monospace; color: var(--text); display: flex; align-items: baseline; gap: 10px; }
+  .v-stat b i { font: 600 14px Rubik, system-ui, sans-serif; color: var(--muted); font-style: normal; }
+  .v-stat p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .v-seg { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .v-seg i { height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--text) 10%, transparent); transform-origin: left; transition: background .4s, box-shadow .4s; }
+  .v-seg i.on { background: var(--accent); box-shadow: 0 0 10px var(--glow); animation: vFill .5s var(--ease) backwards; }
+  .v-gets { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+  .v-gets li { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 15px; }
+  .v-gets img { width: 28px; height: 28px; image-rendering: pixelated; animation: vBob 3s ease-in-out infinite; }
+  .v-gets li:nth-child(2) img { animation-delay: -1s; } .v-gets li:nth-child(3) img { animation-delay: -2s; }
+  .v-party b { color: #ff6bd6; text-shadow: 0 0 18px rgba(255,107,214,.45); }
+  .v-main { display: grid; grid-template-columns: 1fr 340px; gap: 18px; align-items: start; margin-bottom: 18px; }
+  .v-sites { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .v-site { display: flex; align-items: center; gap: 14px; padding: 18px; animation: fqRise .5s var(--ease) backwards; animation-delay: calc(var(--i) * 70ms + .2s); transition: transform .25s var(--ease), border-color .25s, background-color .25s; }
+  .v-site:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+  .v-n { position: relative; width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 11px; font: 400 11px "Press Start 2P", monospace; color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); transition: background .3s, color .3s; }
+  .v-ok { position: absolute; inset: 9px; width: 22px; height: 22px; fill: none; stroke: var(--on); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; }
+  .v-t { min-width: 0; } .v-t h3 { margin: 0 0 3px; font-size: 16px; font-weight: 600; } .v-when { color: var(--muted); font-size: 13px; }
+  .v-go { position: relative; overflow: hidden; margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 10px; background: var(--accent); color: var(--on); font: 700 14px Rubik, system-ui, sans-serif; text-decoration: none; box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 55%, #000); transition: transform .15s, box-shadow .15s, background-color .3s, color .3s; }
+  .v-go:hover { transform: translateY(-1px); box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 55%, #000); } .v-go:active { transform: translateY(3px); box-shadow: 0 0 0 transparent; }
+  .v-go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .v-go::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%); transform: translateX(-120%); animation: tkShine 4s ease-in-out infinite; animation-delay: calc(var(--i) * .6s + 1s); pointer-events: none; }
+  .v-go .b { display: none; }
+  .v-site.done { border-color: color-mix(in srgb, var(--accent) 30%, transparent); background-color: color-mix(in srgb, var(--accent) 5%, var(--card)); }
+  .v-site.done .v-n { background: var(--accent); color: transparent; } .v-site.done .v-ok { animation: vTick .5s var(--ease) .1s forwards; }
+  .v-site.done .v-when { color: color-mix(in srgb, var(--accent) 70%, var(--muted)); }
+  .v-site.done .v-go { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line2); } .v-site.done .v-go::after { display: none; }
+  .v-site.done .v-go .a { display: none; } .v-site.done .v-go .b { display: inline; }
+  .v-side { display: grid; gap: 14px; }
+  .v-box { padding: 20px; animation: fqRise .5s var(--ease) backwards; animation-delay: .35s; } .v-box h3 { margin-bottom: 14px; }
+  .v-steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .v-steps li { counter-increment: s; display: grid; grid-template-columns: 26px 1fr; gap: 2px 12px; }
+  .v-steps li::before { content: counter(s); grid-row: span 2; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 7px; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); font: 700 13px Rubik, system-ui, sans-serif; }
+  .v-steps b { font-size: 15px; } .v-steps span { color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+  .v-streak { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+  .v-streak li { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--text) 5%, transparent); font-size: 14px; }
+  .v-streak b { color: var(--sec); } .v-streak span { color: var(--soft); text-align: right; }
+  .v-luck { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .v-top { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+  .v-top li { display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 9px; font-size: 14px; }
+  .v-top li:nth-child(1) { background: color-mix(in srgb, var(--gold) 12%, transparent); } .v-top li span { font: 400 10px "Press Start 2P", monospace; color: var(--muted); } .v-top li:nth-child(1) span { color: var(--gold); }
+  .v-top b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; } .v-top em { font-style: normal; color: var(--muted); font-size: 13px; }
+  .v-more { color: var(--sec); font-weight: 600; font-size: 14px; text-decoration: none; } .v-more:hover { text-decoration: underline; }
+  .v-road { padding: 24px; animation: fqRise .5s var(--ease) .45s backwards; }
+  .v-rh h3 { margin: 0 0 6px; font-size: 20px; } .v-rh p { margin: 0 0 22px; color: var(--muted); font-size: 14px; max-width: 70ch; }
+  .v-scroll { overflow-x: auto; overflow-y: hidden; padding: 24px 8px 8px; margin: -24px -8px 0; }
+  .v-track { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, minmax(92px, 1fr)); min-width: 940px; }
+  .v-track::before { content: ""; position: absolute; left: 5%; right: 5%; top: 21px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #B08D57, #AEB7C2, #E3B341, #63C5DA, #5FD38D, #9A7BEA, #E8553A, #F2C14E, #FF6BD6, #FFE08A); opacity: .55; transform-origin: left; animation: vFill 1.4s var(--ease) .5s backwards; }
+  .v-track li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; animation: fqRise .5s var(--ease) backwards; animation-delay: calc(var(--i) * 90ms + .6s); }
+  .v-track b { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; font: 400 11px "Press Start 2P", monospace; color: var(--c); background: color-mix(in srgb, var(--c) 16%, var(--card)); box-shadow: 0 0 0 2px var(--c), 0 0 18px color-mix(in srgb, var(--c) 40%, transparent); transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+  .v-track li:hover b { transform: scale(1.15) rotate(-6deg); }
+  .v-track span { font-weight: 600; font-size: 14px; } .v-track small { color: var(--muted); font-size: 12px; line-height: 1.35; padding: 0 4px; }
+  @keyframes vFill { from { transform: scaleX(0); } }
+  @keyframes vBob { 50% { transform: translateY(-3px); } }
+  @keyframes vTick { to { stroke-dashoffset: 0; } }
+  @media (max-width: 1000px) { .v-main { grid-template-columns: 1fr; } .v-stats { grid-template-columns: 1fr 1fr; } .v-stats .v-stat:first-child { grid-column: 1 / -1; } }
+  @media (max-width: 640px) { .v-stats, .v-sites { grid-template-columns: 1fr; } .v-stats .v-stat:first-child { grid-column: auto; } }
+  @media (prefers-reduced-motion: reduce) { #vote *, #vote *::before, #vote *::after { animation: none !important; } .v-site.done .v-ok { stroke-dashoffset: 0; } }
+  /* Vote designs (Style menu > Vote): hotbar, stamp card, daily quest, /vote chat, hanging signs */
+  .vx { display: none; margin-bottom: 20px; }
+  [data-vote="hotbar"] .vx-hot, [data-vote="stamp"] .vx-stamp, [data-vote="quest"] .vx-quest, [data-vote="chat"] .vx-chat, [data-vote="signs"] .vx-signs { display: block; }
+  :root:not([data-vote="cards"]) #vote :is(.v-stats, .v-sites) { display: none; }
+  :root:not([data-vote="cards"]) #vote .v-main { grid-template-columns: 1fr; }
+  :root:not([data-vote="cards"]) #vote .v-side { grid-template-columns: repeat(4, 1fr); align-items: start; }
+  [data-vote="cards"] #vote .v-rbox { display: none; }
+  :root:not([data-vote="cards"]) #vote .v-streak li { display: grid; gap: 2px; } :root:not([data-vote="cards"]) #vote .v-streak span { text-align: left; }
+  /* 1 hotbar */
+  .hb-hud { --s: min(64px, calc((100vw - 72px) / 5)); position: relative; overflow: hidden; padding: 56px 16px 26px; text-align: center; border-radius: 22px; border: 1px solid var(--line2); background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.7)), url(videos/hero-day.jpg) center / cover; }
+  .hb-name { min-height: 20px; margin: 0; font: 400 12px "Press Start 2P", monospace; color: #fff; text-shadow: 2px 2px 0 #3f3f3f; }
+  .hb-name.show span { display: inline-block; animation: hbName 2.8s forwards; }
+  .hb-xp { position: relative; width: calc(var(--s) * 5 + 8px); height: 10px; margin: 34px auto 8px; background: #111; border: 2px solid #000; }
+  .hb-xp i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--vp, 0) * 100%); background: linear-gradient(#c6ff6a, #66c21c); box-shadow: 0 0 10px rgba(128,255,32,.6); transition: width .7s var(--ease); }
+  .hb-xp b { position: absolute; left: 50%; bottom: 100%; translate: -50% -3px; font: 400 15px "Press Start 2P", monospace; color: #80ff20; text-shadow: 2px 0 #000, -2px 0 #000, 0 2px #000, 0 -2px #000; animation: oiBob 2.4s ease-in-out infinite; }
+  .hb-bar { position: relative; display: inline-flex; padding: 4px; background: rgba(0,0,0,.55); border: 3px solid #1d1d1d; box-shadow: inset 0 0 0 2px #7a7a7a; }
+  .hb-slot { position: relative; width: var(--s); height: var(--s); display: grid; place-items: center; border: 2px solid rgba(160,160,160,.45); background: rgba(60,60,60,.4); animation: fqRise .4s var(--ease) backwards; animation-delay: calc(var(--i) * 70ms + .2s); transition: background-color .3s; }
+  .hb-slot img { width: 56%; image-rendering: pixelated; transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+  .hb-slot:hover img, .hb-slot:focus-visible img { transform: translateY(-4px) scale(1.12); }
+  .hb-sel { position: absolute; left: 0; top: 0; z-index: 1; width: calc(var(--s) + 8px); height: calc(var(--s) + 8px); border: 4px solid #f2f2f2; box-shadow: inset 0 0 0 2px #555, 0 0 0 2px #000; transform: translateX(calc(var(--sel, 0) * var(--s))); transition: transform .14s cubic-bezier(.3,1.3,.5,1); pointer-events: none; }
+  .hb-ok { position: absolute; right: 3px; bottom: 3px; width: 18px; height: 18px; display: none; place-items: center; background: #1b4d12; border: 1px solid #7cff6b; }
+  .hb-ok svg { width: 14px; height: 14px; fill: none; stroke: #7cff6b; stroke-width: 3.4; stroke-dasharray: 24; stroke-dashoffset: 24; }
+  .hb-slot.done { background: rgba(92,200,60,.32); } .hb-slot.done .hb-ok { display: grid; } .hb-slot.done .hb-ok svg { animation: vTick .45s var(--ease) forwards; }
+  .hb-tip { margin: 16px 0 0; color: #e8e8e8; font-size: 14px; text-shadow: 0 1px 3px #000; }
+  @keyframes hbName { 0% { opacity: 0; transform: translateY(6px); } 10%, 75% { opacity: 1; transform: none; } 100% { opacity: .6; } }
+  /* 2 stamp card */
+  .sc-card { position: relative; max-width: 1000px; margin: 0 auto; padding: 26px 30px 20px 58px; border-radius: 14px; background: #f3e6c4; color: #3a2a17; box-shadow: 0 24px 50px -20px rgba(0,0,0,.85), inset 0 0 0 1px rgba(90,60,20,.25), inset 0 0 60px rgba(150,110,50,.18); transform: rotate(-.5deg); animation: fqRise .5s var(--ease) backwards; transition: transform .4s var(--ease); }
+  .sc-card:hover { transform: none; }
+  .sc-card::before { content: ""; position: absolute; left: 20px; top: 22px; bottom: 22px; width: 14px; background: radial-gradient(circle 6px at 7px 7px, var(--bg) 96%, transparent) 0 0 / 14px 32px repeat-y; }
+  .sc-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 2px dashed rgba(90,60,20,.35); }
+  .sc-head small { font: 700 11px Rubik, system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #8a6d42; } .sc-head h3 { margin: 6px 0 0; font: 400 18px "Press Start 2P", monospace; color: #3a2a17; }
+  .sc-tally { display: flex; align-items: center; gap: 14px; padding: 8px 16px 8px 12px; border-radius: 999px; background: rgba(255,255,255,.42); box-shadow: inset 0 0 0 1px rgba(90,60,20,.22); }
+  .sc-dots { display: flex; gap: 6px; } .sc-dots i { width: 20px; height: 20px; border-radius: 50%; border: 2px dashed #c2ad80; transition: border-color .3s; }
+  .sc-dots i.on { border: 2px solid #c8323c; background: radial-gradient(circle, #c8323c 0 42%, transparent 46%), rgba(200,50,60,.12); transform: rotate(calc(var(--k, 0) * 40deg)); animation: scDot .45s cubic-bezier(.3,1.6,.5,1); }
+  .sc-num { font: 600 14px Rubik, system-ui, sans-serif; color: #6b5638; white-space: nowrap; } .sc-num b { font: 700 22px/1 Rubik, system-ui, sans-serif; color: #3a2a17; margin-right: 2px; }
+  @keyframes scDot { from { transform: scale(2.2); opacity: 0; } }
+  .sc-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; padding: 22px 0 18px; border-bottom: 2px dashed rgba(90,60,20,.35); }
+  .sc-cell { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; animation: fqRise .45s var(--ease) backwards; animation-delay: calc(var(--i) * 80ms + .15s); }
+  .sc-ring { position: relative; width: 92px; height: 92px; margin-bottom: 6px; display: grid; place-items: center; border-radius: 50%; border: 3px dashed #c2ad80; background: rgba(255,255,255,.35); }
+  .sc-ring img { width: 40px; image-rendering: pixelated; opacity: .5; filter: grayscale(.6); transition: opacity .3s, filter .3s; }
+  .sc-ink { position: absolute; inset: -8px; display: grid; place-items: center; border-radius: 50%; border: 5px double #c8323c; color: #c8323c; font: 400 13px "Press Start 2P", monospace; background: radial-gradient(rgba(200,50,60,.12), transparent 70%); transform: rotate(var(--r)); opacity: 0; mix-blend-mode: multiply; pointer-events: none; }
+  .sc-cell.done .sc-ink { opacity: .92; animation: scSlam .45s cubic-bezier(.3,1.5,.5,1); } .sc-cell.done .sc-ring img { opacity: .9; filter: none; }
+  .sc-cell b { font-size: 14px; } .sc-cell small { font-size: 12px; color: #8a6d42; min-height: 15px; }
+  .sc-go { margin-top: 4px; padding: 7px 16px; border-radius: 8px; background: #3a2a17; color: #f3e6c4; font: 700 13px Rubik, system-ui, sans-serif; text-decoration: none; transition: transform .15s; } .sc-go:hover { transform: translateY(-2px); }
+  .sc-go .b, .done .sc-go .a { display: none; } .done .sc-go .b { display: inline; } .done .sc-go { background: transparent; color: #8a6d42; box-shadow: inset 0 0 0 1px #c2ad80; }
+  .sc-foot { margin: 14px 0 0; font-size: 13.5px; color: #6b5638; }
+  @keyframes scSlam { from { transform: rotate(var(--r)) scale(2.3); opacity: 0; } 60% { opacity: 1; } }
+  /* 3 daily quest */
+  .vx-quest { max-width: 1000px; margin-inline: auto; border-radius: 18px; overflow: hidden; background: var(--card); border: 1px solid var(--line2); animation: fqRise .5s var(--ease) backwards; }
+  [data-vote="quest"] .vx-quest { display: block; }
+  .qd-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 20px 24px; background: linear-gradient(90deg, color-mix(in srgb, var(--sec) 18%, transparent), transparent); border-bottom: 1px solid var(--line2); }
+  .qd-badge { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 12px; background: var(--sec); color: #1a1208; font: 400 18px "Press Start 2P", monospace; box-shadow: 0 0 22px color-mix(in srgb, var(--sec) 50%, transparent); animation: oiBob 2.2s ease-in-out infinite; }
+  .qd-head small { font: 600 12px Rubik, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); } .qd-head h3 { margin: 3px 0 0; font-size: 21px; }
+  .qd-prog { margin-left: auto; width: 230px; display: grid; gap: 7px; text-align: right; font-weight: 600; font-size: 14px; }
+  .qd-prog i { position: relative; height: 10px; border-radius: 5px; overflow: hidden; background: color-mix(in srgb, var(--text) 10%, transparent); }
+  .qd-prog i::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--vp, 0) * 100%); border-radius: 5px; background: linear-gradient(90deg, var(--sec), var(--accent)); transition: width .7s var(--ease); }
+  .qd-list { list-style: none; margin: 0; padding: 8px 12px; }
+  .qd-item { position: relative; display: grid; grid-template-columns: 28px 1fr auto auto; align-items: center; gap: 16px; padding: 14px 12px; border-radius: 12px; animation: fqRise .45s var(--ease) backwards; animation-delay: calc(var(--i) * 70ms + .15s); transition: background-color .2s; }
+  .qd-item:hover { background: color-mix(in srgb, var(--text) 4%, transparent); }
+  .qd-box { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 6px; border: 2px solid color-mix(in srgb, var(--text) 30%, transparent); transition: background-color .3s, border-color .3s; }
+  .qd-box svg { width: 18px; height: 18px; fill: none; stroke: var(--on); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; }
+  .qd-item.done .qd-box { background: var(--accent); border-color: var(--accent); } .qd-item.done .qd-box svg { animation: vTick .45s var(--ease) .05s forwards; }
+  .qd-t b { display: block; font-size: 16px; font-weight: 600; } .qd-t small { color: var(--muted); font-size: 13px; }
+  .qd-item.done .qd-t b { color: var(--muted); text-decoration: line-through 2px color-mix(in srgb, var(--accent) 80%, transparent); }
+  .qd-rw { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; color: var(--soft); } .qd-rw span { display: inline-flex; align-items: center; white-space: nowrap; } .qd-rw img { width: 18px; height: 18px; margin-right: 4px; vertical-align: -4px; image-rendering: pixelated; }
+  .qd-go { padding: 8px 16px; border-radius: 9px; background: var(--sec); color: #1a1208; font-weight: 700; font-size: 14px; text-decoration: none; transition: transform .15s; } .qd-go:hover { transform: translateY(-2px); }
+  .qd-go .b, .done .qd-go .a { display: none; } .done .qd-go .b { display: inline; } .done .qd-go { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line2); }
+  .qd-plus { position: absolute; right: 86px; top: 4px; font: 400 10px "Press Start 2P", monospace; font-style: normal; color: var(--accent); opacity: 0; pointer-events: none; }
+  .qd-item.pop .qd-plus { animation: qdPlus 1.1s var(--ease); }
+  .qd-foot { margin: 0; padding: 14px 24px 18px; color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--line2); }
+  @keyframes qdPlus { 0% { opacity: 0; transform: translateY(8px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-24px); } }
+  /* 4 /vote chat */
+  .vx-chat { padding: 70px 22px 18px; border-radius: 22px; border: 1px solid var(--line2); background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.6)), url(videos/hero-day.jpg) center / cover; }
+  [data-vote="chat"] .vx-chat { display: block; }
+  .mc-chat { max-width: 680px; display: grid; gap: 2px; padding: 10px 14px; background: rgba(0,0,0,.74); }
+  .mc-l { margin: 0; font: 400 11px/2 "Press Start 2P", monospace; color: #aaa; text-shadow: 2px 2px 0 #2a2a2a; opacity: 0; animation: mcIn .2s steps(2) forwards; animation-delay: calc(var(--d) * .2s + .55s); }
+  .mc-cmd { color: #fff; animation-delay: 0s; } .mc-typed { display: inline-block; animation: supType .5s steps(5) .1s backwards; }
+  .mc-vote { color: #7cff6b; font-weight: 400; } .mc-g { color: #555; text-shadow: 2px 2px 0 #151515; } .mc-n { color: #fff; } .mc-dot { font-style: normal; color: #7cff6b; }
+  .mc-gold { color: #ffd166; } .mc-pur { color: #b794f4; } .mc-grn { color: #7cff6b; }
+  .mc-btn { color: #7cff6b; text-decoration: none; } .mc-btn:hover { color: #c4ffbc; text-decoration: underline; }
+  .mc-btn .b, .done .mc-btn .a { display: none; } .done .mc-btn .b { display: inline; }
+  .mc-site.done .mc-dot, .mc-site.done .mc-btn, .mc-site.done .mc-wait { color: #555; text-shadow: 2px 2px 0 #151515; } .mc-site.done .mc-n { color: #aaa; }
+  .mc-input { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 10px 14px; background: rgba(0,0,0,.55); font: 400 11px "Press Start 2P", monospace; color: #fff; }
+  .mc-cur { width: 10px; height: 2px; align-self: flex-end; margin-bottom: 2px; background: #fff; animation: supBlink 1s steps(1) infinite; }
+  @keyframes mcIn { to { opacity: 1; } }
+  /* 5 hanging signs */
+  .sg-beam { height: 26px; border-radius: 6px; background: repeating-linear-gradient(90deg, #4a3220 0 30px, #3a2716 30px 32px, #553a25 32px 66px, #3a2716 66px 68px); box-shadow: inset 0 -5px 0 rgba(0,0,0,.35), inset 0 3px 0 rgba(255,255,255,.08), 0 10px 20px -10px rgba(0,0,0,.8); }
+  .sg-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; padding: 0 12px; }
+  .sg { position: relative; display: block; padding-top: 44px; color: inherit; text-decoration: none; transform-origin: 50% 0; animation: sgSwing 4.6s ease-in-out infinite; animation-delay: calc(var(--i) * -.9s); }
+  .sg-ch::before, .sg-ch::after { content: ""; position: absolute; top: 0; height: 46px; width: 6px; background: repeating-linear-gradient(180deg, #7a7f88 0 5px, #3b3e45 5px 7px, transparent 7px 9px); }
+  .sg-ch::before { left: 24%; } .sg-ch::after { right: 24%; }
+  .sg-b { display: grid; place-items: center; gap: 8px; min-height: 112px; padding: 16px 10px; text-align: center; border-radius: 4px; border: 4px solid #6b4a2b; background: repeating-linear-gradient(180deg, #ba8b56 0 26px, #a67845 26px 28px); box-shadow: inset 0 0 0 2px rgba(0,0,0,.12), 0 16px 26px -12px rgba(0,0,0,.85); transition: transform .25s var(--ease), filter .25s; }
+  .sg:hover .sg-b { transform: translateY(4px); filter: brightness(1.08); }
+  .sg-b b { font: 400 10px/1.7 "Press Start 2P", monospace; color: #2b1a0e; transition: color .4s, text-shadow .4s; } .sg-b small { font: 600 12px Rubik, system-ui, sans-serif; color: #4a3220; }
+  .sg.done .sg-b b { color: #f0ffe9; text-shadow: 0 0 6px #7cff6b, 0 0 14px #3fd43a, 1px 1px 0 #1d4d16; } .sg.done .sg-b small { color: #1d4d16; }
+  .sg-foot { margin: 22px 0 0; text-align: center; color: var(--muted); font-size: 14px; } .sg-foot b { color: var(--text); }
+  @keyframes sgSwing { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.2deg); } }
+  @media (max-width: 1100px) { :root:not([data-vote="cards"]) #vote .v-side { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) {
+    .sc-row { grid-template-columns: repeat(3, 1fr); row-gap: 22px; } .sc-card { padding: 22px 18px 18px 44px; } .sc-card::before { left: 14px; }
+    .qd-item { grid-template-columns: 28px 1fr auto; } .qd-rw { grid-column: 2 / -1; flex-wrap: wrap; gap: 4px 12px; } .qd-prog { width: 100%; margin-left: 0; text-align: left; }
+    .mc-l, .mc-input { font-size: 9px; } .vx-chat { padding: 40px 10px 12px; }
+    .sg-beam { display: none; } .sg-row { grid-template-columns: 1fr 1fr; row-gap: 6px; padding: 0; } .sg { padding-top: 30px; } .sg-ch::before, .sg-ch::after { height: 32px; }
+  }
+  @media (max-width: 640px) { :root:not([data-vote="cards"]) #vote .v-side { grid-template-columns: 1fr; } .sc-row { grid-template-columns: 1fr 1fr; } }
+  /* Vote info grid (all designs except "cards"): rewards slots, vote party pinata, steps, streak flames, podium */
+  [data-vote="cards"] #vote .vb { display: none; }
+  :root:not([data-vote="cards"]) #vote .v-main { display: none; }
+  .vb { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-bottom: 20px; }
+  .vb-card { --k: var(--accent); position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 18px; padding: 22px; border-radius: 18px; border: 1px solid var(--line2); background: radial-gradient(circle at 100% 0, color-mix(in srgb, var(--k) 16%, transparent), transparent 55%), var(--card); animation: fqRise .5s var(--ease) backwards; animation-delay: calc(var(--i) * 90ms + .2s); }
+  .vb-card header h3 { margin: 0; font-size: 19px; } .vb-card header p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+  .vb-gets { grid-column: span 7; } .vb-party { grid-column: span 5; } .vb-how { grid-column: span 12; } .vb-fire, .vb-podium { grid-column: span 6; }
+  /* rewards as inventory slots */
+  .vb-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .vb-slot { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 14px; background: color-mix(in srgb, var(--text) 4%, transparent); outline: none; animation: fqRise .45s var(--ease) backwards; animation-delay: calc(var(--i) * 90ms + .35s); }
+  .vb-item { position: relative; width: 52px; height: 52px; flex: none; display: grid; place-items: center; }
+  .vb-item img { width: 44px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.4)); image-rendering: pixelated; animation: vBob 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * -.8s); }
+  .vb-slot b { display: block; font-size: 19px; } .vb-slot small { color: var(--muted); font-size: 13px; }
+  .vb-tip { position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 3; min-width: 170px; padding: 8px 10px; translate: -50% 6px; opacity: 0; pointer-events: none; background: rgba(16,0,16,.94); border: 2px solid #28007a; box-shadow: 0 0 0 2px rgba(16,0,16,.94); font: 400 9px/1.8 "Press Start 2P", monospace; color: #fff; text-align: left; transition: opacity .15s, translate .15s; }
+  .vb-tip em { display: block; font-style: normal; color: #a8a8a8; } .vb-tip strong { font-weight: 400; color: var(--tc, #fff); }
+  .vb-slot:hover .vb-tip, .vb-slot:focus-visible .vb-tip { opacity: 1; translate: -50% 0; }
+  .vb-odds { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: auto; padding-top: 16px; border-top: 1px dashed var(--line2); }
+  .vb-odd { display: flex; align-items: center; gap: 14px; }
+  .vb-ring { --pp: calc(var(--p) * 1%); width: 62px; height: 62px; flex: none; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(var(--card) 0 58%, transparent 59%), conic-gradient(var(--sec) var(--pp), color-mix(in srgb, var(--text) 10%, transparent) 0); animation: vbRing 1.4s var(--ease) .7s backwards; }
+  .vb-ring b { font: 400 11px "Press Start 2P", monospace; color: var(--sec); }
+  .vb-odd div b { display: block; font-size: 15px; } .vb-odd small { color: var(--muted); font-size: 13px; }
+  @property --pp { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+  @keyframes vbRing { from { --pp: 0%; } }
+  /* vote party pinata */
+  .vb-party { --k: #ff6bb5; align-items: center; text-align: center; }
+  .vb-party header { align-self: stretch; text-align: left; }
+  .vb-pinata::before { content: ""; position: absolute; left: 50%; bottom: calc(100% - 42px); width: 2px; height: 260px; margin-left: -1px; background: repeating-linear-gradient(0deg, #c9a46a 0 4px, #8a6a3a 4px 6px); }
+  .vb-pinata { position: relative; margin-top: -4px; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% -100px; animation: sgSwing 3.2s ease-in-out infinite; }
+  .vb-pinata img { width: 108px; image-rendering: pixelated; filter: drop-shadow(0 10px 10px rgba(0,0,0,.45)); transition: transform .15s; }
+  .vb-pinata:hover img { transform: scale(1.06); } .vb-pinata:focus-visible { outline: 2px solid var(--sec); outline-offset: 6px; border-radius: 10px; }
+  .vb-pinata.hit { animation: vbHit .5s cubic-bezier(.3,1.6,.5,1); }
+  .vb-party .vb-big { display: flex; align-items: baseline; justify-content: center; gap: 8px; } .vb-big b { font: 400 26px "Press Start 2P", monospace; color: #ff6bb5; text-shadow: 0 0 18px rgba(255,107,181,.45); } .vb-big span { color: var(--muted); font-weight: 600; }
+  .vb-party p { margin: 0; color: var(--soft); font-size: 14px; line-height: 1.5; max-width: 40ch; }
+  .vb-hint { margin-top: auto; font: 600 12px Rubik, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .vb-bit { position: absolute; z-index: 2; width: 8px; height: 12px; border-radius: 2px; pointer-events: none; animation: vbBit 1.2s cubic-bezier(.2,.7,.4,1) forwards; }
+  img.vb-bit { width: 26px; height: 26px; border-radius: 0; background: none !important; image-rendering: pixelated; }
+  @keyframes vbHit { 0% { transform: rotate(0); } 25% { transform: rotate(-22deg) scale(.94); } 55% { transform: rotate(16deg); } 80% { transform: rotate(-6deg); } }
+  @keyframes vbBit { 0% { transform: translate(-50%, 0) rotate(0); opacity: 1; } 45% { transform: translate(calc(var(--x) - 50%), var(--y)) rotate(calc(var(--r) * .5)); opacity: 1; } 100% { transform: translate(calc(var(--x) * 1.4 - 50%), 190px) rotate(var(--r)); opacity: 0; } }
+  /* how it works: three steps, flowing connector, steps light up in turn */
+  .vb-how { --k: var(--sec); }
+  .vb-steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; }
+  .vb-steps::before { content: ""; position: absolute; left: 16.7%; right: 16.7%; top: 33px; height: 3px; background: repeating-linear-gradient(90deg, var(--sec) 0 10px, transparent 10px 20px); opacity: .55; animation: vbFlow 1s linear infinite; }
+  .vb-steps li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .vb-ic { position: relative; width: 68px; height: 68px; margin-bottom: 6px; display: grid; place-items: center; border-radius: 18px; background: var(--card); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--sec) 40%, transparent); animation: vbLit 4.5s ease-in-out infinite; animation-delay: calc(var(--i) * 1.5s); }
+  .vb-ic img { width: 36px; image-rendering: pixelated; }
+  .vb-ic em { position: absolute; right: -8px; top: -8px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--sec); color: #1a1208; font: 400 9px "Press Start 2P", monospace; font-style: normal; }
+  .vb-steps b { font-size: 16px; } .vb-steps span { max-width: 34ch; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  @keyframes vbFlow { to { background-position: 20px 0; } }
+  @keyframes vbLit { 0%, 28% { transform: translateY(-4px); box-shadow: inset 0 0 0 2px var(--sec), 0 0 26px color-mix(in srgb, var(--sec) 45%, transparent); } 40%, 100% { transform: none; } }
+  /* streak flames */
+  .vb-fire { --k: #ff7a2e; }
+  .vb-road { position: relative; list-style: none; margin: auto 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 12px; text-align: center; }
+  .vb-road li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .vb-fx { height: 104px; margin-bottom: 4px; display: flex; align-items: flex-end; gap: 4px; }
+  .vb-flame { width: calc(54px * var(--f) * var(--m, 1)); height: calc(70px * var(--f) * var(--m, 1)); overflow: visible; transform-origin: 50% 100%; filter: drop-shadow(0 0 10px rgba(255,106,0,.55)); animation: vbFlick 1.1s ease-in-out infinite alternate, vbIgnite .6s cubic-bezier(.3,1.5,.5,1) backwards; animation-delay: calc(var(--i) * -.37s), calc(var(--i) * .35s + .4s); }
+  .vb-flame .in { transform-box: view-box; transform-origin: 20px 47px; animation: vbCore .7s ease-in-out infinite alternate; }
+  .vb-fx strong { margin-bottom: 1px; font: 800 calc(32px * var(--f) * var(--m, 1))/1 Rubik, system-ui, sans-serif; color: var(--text); }
+  .vb-road b { font: 700 12px Rubik, system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #ff9a4a; } .vb-road span { color: var(--soft); font-size: 13.5px; line-height: 1.4; }
+  .vb-days { display: grid; grid-template-columns: repeat(15, 1fr); gap: 5px; margin: 8px 0 0; }
+  .vb-days i { position: relative; aspect-ratio: 1; display: grid; place-items: center; border-radius: 4px; background: color-mix(in srgb, var(--text) 7%, transparent); animation: vbDay 8s ease-in-out infinite; animation-delay: calc(var(--d) * .18s); }
+  .vb-days i.m { box-shadow: inset 0 0 0 2px #ffd23f; animation-name: vbDayM; } .vb-days b { font: 400 8px "Press Start 2P", monospace; color: #fff; text-shadow: 1px 1px 0 rgba(0,0,0,.55); }
+  .vb-cap { margin-bottom: auto; color: var(--muted); font-size: 13px; }
+  @keyframes vbDayM { 0%, 4%, 72%, 100% { background: color-mix(in srgb, #ffd23f 14%, transparent); box-shadow: inset 0 0 0 2px #ffd23f; } 8%, 62% { background: #ff9a2e; box-shadow: inset 0 0 0 2px #ffd23f, 0 0 16px rgba(255,210,63,.7); } }
+  @keyframes vbDay { 0%, 4% { background: color-mix(in srgb, var(--text) 7%, transparent); } 8%, 62% { background: #ff7a2e; box-shadow: 0 0 12px rgba(255,122,46,.5); } 72%, 100% { background: color-mix(in srgb, var(--text) 7%, transparent); } }
+  @keyframes vbFlick { from { transform: scale(1, 1) rotate(-2deg); } to { transform: scale(.94, 1.06) rotate(2deg); } }
+  @keyframes vbIgnite { from { scale: 0; } }
+  @keyframes vbCore { to { transform: scale(.86, 1.1); } }
+  /* top voters podium */
+  .vb-podium { --k: var(--gold); }
+  .vb-pod { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 10px; }
+  .vb-p { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; text-align: center; }
+  .vb-av { position: relative; width: 50px; height: 50px; margin-bottom: 4px; display: grid; place-items: center; border-radius: 10px; background: color-mix(in srgb, var(--text) 8%, transparent); font: 700 20px Rubik, system-ui, sans-serif; animation: vBob 2.8s ease-in-out infinite; animation-delay: calc(var(--i) * -.9s); }
+  .vb-av img { width: 50px; height: 50px; border-radius: 8px; image-rendering: pixelated; }
+  .vb-crown { position: absolute; left: 50%; top: -22px; width: 30px; translate: -50% 0; animation: vBob 1.8s ease-in-out infinite; filter: drop-shadow(0 0 6px rgba(255,215,90,.6)); }
+  .vb-p > b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; } .vb-p > em { font-style: normal; color: var(--muted); font-size: 12.5px; }
+  .vb-bar { position: relative; overflow: hidden; width: 100%; height: var(--h); margin-top: 6px; display: grid; place-items: start center; padding-top: 10px; border-radius: 10px 10px 4px 4px; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 55%, transparent), color-mix(in srgb, var(--c) 14%, transparent)); box-shadow: inset 0 2px 0 color-mix(in srgb, var(--c) 80%, #fff); transform-origin: bottom; animation: vbRise .8s cubic-bezier(.3,1.3,.5,1) backwards; animation-delay: calc(var(--i) * 140ms + .5s); }
+  .vb-bar i { font: 400 14px "Press Start 2P", monospace; font-style: normal; color: #fff; text-shadow: 2px 2px 0 rgba(0,0,0,.35); }
+  .vb-p.first .vb-bar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%); transform: translateX(-120%); animation: tkShine 3.6s ease-in-out 1.6s infinite; }
+  .vb-rest { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .vb-rest li { display: grid; grid-template-columns: 28px 26px 1fr auto; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 10px; background: color-mix(in srgb, var(--text) 4%, transparent); font-size: 14px; }
+  .vb-rest span { font: 400 10px "Press Start 2P", monospace; color: var(--muted); } .vb-rest img { width: 26px; height: 26px; border-radius: 5px; image-rendering: pixelated; }
+  .vb-rest b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; } .vb-rest em { font-style: normal; color: var(--muted); font-size: 13px; }
+  @keyframes vbRise { from { transform: scaleY(0); } }
+  @media (max-width: 1000px) { .vb-gets, .vb-party { grid-column: span 12; } }
+  @media (max-width: 760px) {
+    .vb-fire, .vb-podium { grid-column: span 12; } .vb-road { --m: .66; gap: 6px; } .vb-fx { height: 72px; }
+    .vb-slots, .vb-odds { grid-template-columns: 1fr; }
+    .vb-steps { grid-template-columns: 1fr; gap: 16px; text-align: left; } .vb-steps::before { display: none; }
+    .vb-steps li { display: grid; grid-template-columns: 68px 1fr; gap: 2px 16px; align-items: center; } .vb-ic { grid-row: span 2; margin: 0; }
+  }
+  @media (max-width: 420px) { .sc-tally { gap: 10px; padding-inline: 10px; } .sc-dots i { width: 16px; height: 16px; } }
+  /* Picked pair: Discord orb + two panels, both with the ticket-stub look */
+  .orbit .node { --sx: 56px; position: relative; overflow: hidden; padding-left: calc(var(--sx) + 18px); border-radius: 12px; background: linear-gradient(135deg, color-mix(in srgb, var(--k) 22%, var(--card)), var(--card) 70%);
+    -webkit-mask: radial-gradient(circle 10px at var(--sx) 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 10px at var(--sx) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+    mask: radial-gradient(circle 10px at var(--sx) 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 10px at var(--sx) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+    animation: supPrint 1s cubic-bezier(.2,.8,.2,1) .2s backwards; }
+  .orbit .node:last-child { animation-delay: .5s; }
+  .orbit .node:hover { transform: translateY(-6px) rotate(-1.2deg); box-shadow: none; }
+  .orbit .node .stub { position: absolute; left: 0; top: 0; bottom: 0; }
+  .orbit .shn { position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.13) 50%, transparent 62%); transform: translateX(-100%); animation: tkShine 5s ease-in-out 1.5s infinite; pointer-events: none; }
+  .orbit .node:last-child .shn { animation-delay: 4s; }
+  .orbit .otag { position: absolute; top: -14px; left: 50%; z-index: 2; translate: -50% 0; transform-origin: 50% -12px; padding: 6px 13px; border-radius: 3px; background: #fff; color: #3d47c4; font: 400 9px "Press Start 2P", monospace; letter-spacing: .08em; white-space: nowrap;
+    -webkit-mask: radial-gradient(circle 5px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 5px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+    mask: radial-gradient(circle 5px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 5px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat; animation: tagSwing 3.2s ease-in-out infinite; }
+  .orbit .osp { position: absolute; inset: -24px; border-radius: 50%; animation: orbSpin 14s linear infinite; pointer-events: none; }
+  .orbit .osp::before, .orbit .osp::after { content: ""; position: absolute; top: 50%; border-radius: 50%; background: #c9ceff; box-shadow: 0 0 12px 2px rgba(138,148,255,.9); }
+  .orbit .osp::before { left: -4px; width: 8px; height: 8px; margin-top: -4px; } .orbit .osp::after { right: -3px; width: 5px; height: 5px; margin-top: -2px; }
+  .orbit .oi svg { animation: oiBob 2.4s ease-in-out infinite; }
+  .orbit .obtn { overflow: hidden; } .orbit .obtn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(88,101,242,.35) 50%, transparent 65%); transform: translateX(-120%); animation: tkShine 3.5s ease-in-out 1s infinite; pointer-events: none; }
+  .fq-tab { animation: fqRise .45s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 55ms + .1s); }
+  .fq-tab span { transition: transform .25s var(--ease), color .2s; } .fq-tab:hover span { transform: translateX(3px); }
+  .fq-pane { --sx: 64px; position: sticky; top: 96px; padding-left: var(--sx); background: linear-gradient(135deg, color-mix(in srgb, var(--sec) 10%, var(--card)), var(--card) 65%);
+    -webkit-mask: radial-gradient(circle 11px at var(--sx) 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 11px at var(--sx) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+    mask: radial-gradient(circle 11px at var(--sx) 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 11px at var(--sx) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat; }
+  .fq-stub { position: absolute; left: 0; top: 0; bottom: 0; width: var(--sx); display: grid; place-items: center; }
+  .fq-stub::after { content: ""; position: absolute; right: -1px; top: 16px; bottom: 16px; width: 2px; background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--sec) 55%, transparent) 0 6px, transparent 6px 12px); animation: fqMarch 1.6s linear infinite; }
+  .fq-stub span { display: block; writing-mode: vertical-rl; transform: rotate(180deg); font: 400 11px "Press Start 2P", monospace; color: var(--sec); letter-spacing: .12em; }
+  .fq-stub span.pop { animation: fqStamp .45s cubic-bezier(.3,1.6,.5,1); }
+  .fq-split .fq-ans { padding-bottom: 100px; }
+  .fq-split .fq-ans.on { animation: fqPrint .65s cubic-bezier(.2,.8,.2,1); }
+  .fq-split .fq-ans .fq-big { animation: fqRoll .7s cubic-bezier(.2,.8,.2,1) .1s backwards; }
+  .fq-split .fq-ans h3::after { content: ""; display: block; width: 46px; height: 3px; margin-top: 12px; border-radius: 3px; background: var(--sec); transform-origin: left; animation: fqDraw .5s cubic-bezier(.2,.8,.2,1) .3s backwards; }
+  .fq-ip { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 1px 8px; margin: 0 2px; border-radius: 7px; border: 1px solid color-mix(in srgb, var(--sec) 45%, transparent); background: color-mix(in srgb, var(--sec) 12%, transparent); color: var(--text); font: 600 .94em Rubik, system-ui, sans-serif; cursor: pointer; vertical-align: baseline; transition: transform .2s, background .2s; }
+  .fq-ip:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--sec) 22%, transparent); }
+  .fq-ip svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; opacity: .75; }
+  .fq-ip::after { content: "Copied!"; position: absolute; left: 50%; bottom: calc(100% + 6px); translate: -50% 0; padding: 4px 8px; border-radius: 6px; background: var(--sec); color: #1a1208; font-size: 12px; font-weight: 700; white-space: nowrap; opacity: 0; transform: translateY(4px) scale(.8); pointer-events: none; transition: opacity .2s, transform .25s cubic-bezier(.3,1.6,.5,1); }
+  .fq-ip.ok::after { opacity: 1; transform: none; }
+  @keyframes tkShine { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+  @keyframes tagSwing { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+  @keyframes orbSpin { to { transform: rotate(360deg); } }
+  @keyframes oiBob { 50% { transform: translateY(-3px) rotate(-8deg); } }
+  @keyframes fqMarch { to { background-position: 0 24px; } }
+  @keyframes fqStamp { from { transform: rotate(180deg) scale(1.8); opacity: 0; } to { transform: rotate(180deg) scale(1); opacity: 1; } }
+  @keyframes fqPrint { from { clip-path: inset(0 0 100% 0); transform: translateY(-16px); } to { clip-path: inset(0 0 0 0); transform: none; } }
+  @keyframes fqRoll { from { transform: translateY(60%); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes fqDraw { from { transform: scaleX(0); } }
+  @media (max-width: 860px) { .fq-pane { position: relative; top: 0; } }
+  @media (prefers-reduced-motion: reduce) { .fq-ip::after { transition: none; } }
+  @media (max-width: 860px) { .fq-split, .fq-book, .fq-grid { grid-template-columns: 1fr; } .fq-book::after { display: none; } .fq-left { border-bottom: 2px dashed rgba(91,58,36,.3); padding-bottom: 16px; margin-bottom: 16px; } }
+  @media (prefers-reduced-motion: reduce) { .faq-x *, .faq-x *::before, .faq-x *::after, #support .faq details { animation: none !important; } }
+  /* support styles (picked in the Style menu): cards (A), hub (B), rows (C), pixel (D), color (E), chat (F) */
+  .support .sup:nth-child(1) { --k: #5865f2; } .support .sup:nth-child(2) { --k: #f87171; } .support .sup:nth-child(3) { --k: #fbbf24; }
+  /* B: hub, one big Discord card + two small */
+  [data-sup="hub"] .support { grid-template-columns: 1.3fr 1fr; grid-template-rows: auto auto; }
+  [data-sup="hub"] .sup:nth-child(1) { grid-row: span 2; padding: 36px; justify-content: center; background: linear-gradient(150deg, color-mix(in srgb, #5865f2 24%, var(--card)), var(--card) 70%); border-color: color-mix(in srgb, #5865f2 45%, transparent); }
+  [data-sup="hub"] .sup:nth-child(1) h3 { font-size: 26px; } [data-sup="hub"] .sup:nth-child(1) p { font-size: 15px; max-width: 34ch; }
+  [data-sup="hub"] .sup:nth-child(1) .ic { width: 56px; height: 56px; } [data-sup="hub"] .sup:nth-child(1) .btn { margin-top: 14px; }
+  [data-sup="hub"] .sup:not(:nth-child(1)) { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 4px; align-content: center; padding: 22px; }
+  [data-sup="hub"] .sup:not(:nth-child(1)) .ic { grid-row: span 2; }
+  [data-sup="hub"] .sup:not(:nth-child(1)) h3 { margin: 0 0 4px; }
+  /* C: rows, one line each with the action on the right */
+  [data-sup="rows"] .support { grid-template-columns: 1fr; gap: 12px; }
+  [data-sup="rows"] .sup { display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; column-gap: 18px; row-gap: 2px; align-items: center; padding: 18px 22px; }
+  [data-sup="rows"] .sup .ic { grid-row: span 2; } [data-sup="rows"] .sup h3 { grid-column: 2; margin: 0; align-self: end; } [data-sup="rows"] .sup p { grid-column: 2; align-self: start; }
+  [data-sup="rows"] .sup .btn { grid-column: 3; grid-row: 1 / span 2; margin: 0; align-self: center; }
+  /* D: pixel, Minecraft inventory slots */
+  [data-sup="pixel"] .sup { border-radius: 0; border: 0; background: #2b2b2b; box-shadow: inset 4px 4px 0 #555, inset -4px -4px 0 #151515, 0 0 0 3px #0b0b0b; }
+  [data-sup="pixel"] .sup .ic { border-radius: 0; background: #8b8b8b !important; box-shadow: inset 3px 3px 0 #373737, inset -3px -3px 0 #fff; color: #1c1c1c !important; }
+  [data-sup="pixel"] .sup h3 { font-family: var(--pixel, "Press Start 2P", monospace); font-size: 14px; letter-spacing: .02em; color: #fcfcfc; text-shadow: 2px 2px 0 #3f3f3f; }
+  [data-sup="pixel"] .sup p { color: #bdbdbd; }
+  [data-sup="pixel"] .sup .btn { border-radius: 0; background: #6f6f6f; color: #fff; border: 0; box-shadow: inset 2px 2px 0 #aaa, inset -2px -3px 0 #3a3a3a, 0 0 0 2px #000; text-shadow: 1px 1px 0 #333; }
+  /* E: color, each card has its own color bar and number */
+  [data-sup="color"] .sup { position: relative; overflow: hidden; padding-top: 34px; background: linear-gradient(180deg, color-mix(in srgb, var(--k) 14%, var(--card)), var(--card) 60%); }
+  [data-sup="color"] .sup::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--k); box-shadow: 0 0 18px var(--k); }
+  [data-sup="color"] .sup::after { position: absolute; right: 18px; top: 8px; font: 800 64px Rubik, system-ui, sans-serif; color: color-mix(in srgb, var(--k) 22%, transparent); }
+  [data-sup="color"] .sup:nth-child(1)::after { content: "01"; } [data-sup="color"] .sup:nth-child(2)::after { content: "02"; } [data-sup="color"] .sup:nth-child(3)::after { content: "03"; }
+  [data-sup="color"] .sup .ic { background: color-mix(in srgb, var(--k) 22%, transparent) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 50%, transparent); color: var(--k) !important; }
+  [data-sup="color"] .sup .btn { background: var(--k); border-color: var(--k); color: #fff; }
+  /* F: chat, each card looks like a Discord message */
+  [data-sup="chat"] .support { grid-template-columns: 1fr; gap: 6px; max-width: 760px; padding: 18px; border-radius: 16px; background: color-mix(in srgb, #313338 85%, transparent); border: 1px solid var(--line2); }
+  [data-sup="chat"] .sup { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; row-gap: 2px; padding: 10px 12px; background: none; border: 0; box-shadow: none; border-radius: 8px; }
+  [data-sup="chat"] .sup:hover { background: rgba(255,255,255,.04); transform: none; }
+  [data-sup="chat"] .support .sup .ic { grid-row: span 3; width: 44px; height: 44px; border-radius: 50%; background: var(--k) !important; color: #fff !important; box-shadow: none; }
+  [data-sup="chat"] .sup h3 { margin: 0; font-size: 15px; display: flex; align-items: center; gap: 8px; color: #f2f3f5; }
+  [data-sup="chat"] .sup h3::after { content: "TSMP"; font: 700 10px Rubik, system-ui, sans-serif; padding: 2px 5px; border-radius: 4px; background: #5865f2; color: #fff; }
+  [data-sup="chat"] .sup p { grid-column: 2; color: #dbdee1; font-size: 15px; }
+  [data-sup="chat"] .sup .btn { grid-column: 2; margin-top: 6px; justify-self: start; background: #5865f2; border-color: #5865f2; color: #fff; }
+  @media (max-width: 860px) { [data-sup] .support { grid-template-columns: 1fr; } [data-sup="hub"] .sup:nth-child(1) { grid-row: auto; } [data-sup="rows"] .sup { grid-template-columns: auto 1fr; } [data-sup="rows"] .sup .btn { grid-column: 1 / -1; grid-row: auto; justify-self: start; margin-top: 10px; } }
 
   footer { position: relative; margin-top: 112px; background: var(--panel); padding: 32px 0 28px; color: var(--muted); font-size: 14px; }
   footer::before { content: ""; position: absolute; left: 0; right: 0; top: -18px; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 6' shape-rendering='crispEdges'%3E%3Crect width='16' height='6' fill='%235b3a24'/%3E%3Crect width='16' height='2' fill='%235fa83a'/%3E%3Cpath fill='%2378c850' d='M0 0h3v1H0zM6 0h4v1H6zM13 0h3v1h-3z'/%3E%3Cpath fill='%234a8a2c' d='M3 2h2v1H3zM10 2h1v1h-1zM14 2h1v1h-1z'/%3E%3Cpath fill='%23774f33' d='M1 4h1v1H1zM7 3h1v1H7zM12 5h1v1h-1z'/%3E%3Cpath fill='%23462c1b' d='M4 5h1v1H4zM9 4h1v1H9zM15 4h1v1h-1z'/%3E%3C/svg%3E") 0 0 / 48px 18px repeat-x; image-rendering: pixelated; }
@@ -1378,7 +1909,7 @@
     .top-right { gap: 10px; }
     .top-right .btn.discord { width: 40px; padding: 0; justify-content: center; }
     .top-right .btn.discord .dc-t { display: none; } .top-right .btn.discord .dc-ic { display: block; width: 20px; height: 20px; }
-    .tab { padding: 0 10px; }
+    .tab { padding: 0 8px; gap: 6px; }
   }
 
   /* ===== Shadows (10) ===== */
@@ -1435,6 +1966,7 @@
       <a class="tab" href="#home"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M5 10 12 4.5 19 10v10H5z"/><path d="M3 11 12 3.8 21 11"/><path d="M5 9.4V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.4"/><path d="M10 20v-4.5a2 2 0 0 1 4 0V20"/></svg>Home</a>
       <a class="tab" href="#news"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M4 9.5h3.5L17 5v14l-9.5-4.5H4z"/><path d="M7.5 9.5 17 5v14l-9.5-4.5H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z"/><path d="m7.5 14.5 1.6 5h2.6l-1.4-4.6"/><path d="M20.5 10v4"/></svg>News</a>
       <a class="tab" href="#leaderboards"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M17 6h2.5a.5.5 0 0 1 .5.5V8a3.5 3.5 0 0 1-3.4 3.5M7 6H4.5a.5.5 0 0 0-.5.5V8a3.5 3.5 0 0 0 3.4 3.5"/><path d="M12 14v3.5M8.5 20.5h7M9.5 20.5l.8-3h3.4l.8 3"/></svg>Leaderboards</a>
+      <a class="tab" href="#vote"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M8 10.5 11.5 4a2 2 0 0 1 2.6 2.4L13 10h5.2a2 2 0 0 1 2 2.4l-1.3 6A2 2 0 0 1 17 20H8z"/><path d="M8 10.5 11.5 4a2 2 0 0 1 2.6 2.4L13 10h5.2a2 2 0 0 1 2 2.4l-1.3 6A2 2 0 0 1 17 20H8Z"/><path d="M4 10.5h4V20H4z"/></svg>Vote</a>
       <a class="tab" href="#staff"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M12 21s7-3.4 7-9.6V5.6L12 3 5 5.6v5.8C5 17.6 12 21 12 21z"/><path d="M12 21s7-3.4 7-9.6V5.6L12 3 5 5.6v5.8C5 17.6 12 21 12 21Z"/><path d="m9 11.8 2.2 2.2L15.2 10"/></svg>Staff</a>
       <a class="tab" href="#store"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M5 8h14l-1 12H6z"/><path d="M5 8h14l-.9 11.1a1 1 0 0 1-1 .9H6.9a1 1 0 0 1-1-.9Z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/></svg>Store</a>
       <a class="tab" href="#rules"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M6 3h8l5 5v13H6z"/><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V8Z"/><path d="M14 3v4a1 1 0 0 0 1 1h4M9.5 13h6M9.5 16.5h4"/></svg>Rules</a>
@@ -1508,7 +2040,7 @@
   </section>
 
   <section class="page" id="news">
-    <div class="page-head" data-mark="NEWS" style="--img:url(images/poster-xmas-sale.jpg)"><div class="eyebrow">News</div><h1>Events &amp; announcements</h1><p>What's happening on the server right now.</p></div>
+    <div class="page-head" data-mark="NEWS" style="--img:url(images/poster-xmas-sale.jpg)"><div class="eyebrow">News</div><h1>Events &amp; Announcements</h1><p>What's happening on the server right now.</p></div>
     <div class="filters" id="news-filters"><i class="fpill" aria-hidden="true"></i><button class="on" data-f="all">All</button><button data-f="event">Events</button><button data-f="ann">Announcements</button></div>
     <div class="posts" id="posts">
       <article class="card hov post wide" data-k="event"><img src="images/poster-xmas-sale.jpg" alt=""><div class="b"><div class="meta"><span class="tag event">Event</span>Dec 2026</div><h3>Christmas Sale &amp; Crabmas</h3><p>Up to 25% off ranks, crates and pets, plus the Crabmas fishing event. Limited time only.</p></div></article>
@@ -1548,30 +2080,149 @@
     </div>
   </section>
 
+  <section class="page" id="vote">
+    <div class="page-head" data-mark="VOTE" style="--img:url(videos/hero-day.jpg)"><div class="eyebrow">Vote</div><h1>Vote for rewards</h1><p>Vote on all 5 sites once a day. Every vote gives you rewards in game and helps new players find Tokyo Core SMP.</p></div>
+    <!-- Vote designs 1-5 (Style menu > Vote). "cards" uses the stat cards + site cards below. -->
+    <div class="vx vx-hot" data-v="hotbar"><div class="hb-hud">
+      <p class="hb-name"><span>Hover a slot to pick a site</span></p>
+      <div class="hb-xp" aria-label="Votes today"><b class="v-count">0</b><i></i></div>
+      <div class="hb-bar"><i class="hb-sel" aria-hidden="true"></i><a class="hb-slot v-link" data-site="minecraftbuzz" data-name="Minecraft.Buzz" href="https://minecraft.buzz/vote/tokyo-core-smp" target="_blank" rel="noopener" style="--i:0" aria-label="Vote on Minecraft.Buzz"><img src="images/items/bell.png" alt=""><span class="hb-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></a><a class="hb-slot v-link" data-site="craftlist" data-name="Craftlist" href="https://craftlist.org/tokyocoresmp#vote" target="_blank" rel="noopener" style="--i:1" aria-label="Vote on Craftlist"><img src="images/items/writable_book.png" alt=""><span class="hb-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></a><a class="hb-slot v-link" data-site="minecraftservers" data-name="MinecraftServers.org" href="https://minecraftservers.org/vote/689928" target="_blank" rel="noopener" style="--i:2" aria-label="Vote on MinecraftServers.org"><img src="images/items/emerald.png" alt=""><span class="hb-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></a><a class="hb-slot v-link" data-site="minecraftmp" data-name="Minecraft-MP" href="https://minecraft-mp.com/server/359923/vote/" target="_blank" rel="noopener" style="--i:3" aria-label="Vote on Minecraft-MP"><img src="images/items/nether_star.png" alt=""><span class="hb-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></a><a class="hb-slot v-link" data-site="topg" data-name="TopG" href="https://topg.org/minecraft-servers/server-683586#vote" target="_blank" rel="noopener" style="--i:4" aria-label="Vote on TopG"><img src="images/items/totem_of_undying.png" alt=""><span class="hb-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></a></div>
+      <p class="hb-tip">Click a slot to vote on that site. Slots turn green for 24 hours after you vote.</p>
+    </div></div>
+    <div class="vx vx-stamp" data-v="stamp"><div class="sc-card">
+      <div class="sc-head"><div><small>Tokyo Core SMP</small><h3>Daily Vote Card</h3></div><div class="sc-tally" role="status" aria-label="Stamps today"><span class="sc-dots" aria-hidden="true"><i style="--k:-1"></i><i style="--k:1"></i><i style="--k:-2"></i><i style="--k:2"></i><i style="--k:0"></i></span><span class="sc-num"><b class="v-count">0</b> of 5 stamped</span></div></div>
+      <div class="sc-row"><div class="sc-cell" data-site="minecraftbuzz" style="--i:0;--r:-14deg"><div class="sc-ring"><img src="images/items/bell.png" alt=""><span class="sc-ink" aria-hidden="true">VOTED</span></div><b>Minecraft.Buzz</b><small class="v-when" data-off="Not stamped yet" data-on="Again in {t}"></small><a class="sc-go v-link" href="https://minecraft.buzz/vote/tokyo-core-smp" target="_blank" rel="noopener"><span class="a">Vote</span><span class="b">Stamped</span></a></div><div class="sc-cell" data-site="craftlist" style="--i:1;--r:9deg"><div class="sc-ring"><img src="images/items/writable_book.png" alt=""><span class="sc-ink" aria-hidden="true">VOTED</span></div><b>Craftlist</b><small class="v-when" data-off="Not stamped yet" data-on="Again in {t}"></small><a class="sc-go v-link" href="https://craftlist.org/tokyocoresmp#vote" target="_blank" rel="noopener"><span class="a">Vote</span><span class="b">Stamped</span></a></div><div class="sc-cell" data-site="minecraftservers" style="--i:2;--r:-6deg"><div class="sc-ring"><img src="images/items/emerald.png" alt=""><span class="sc-ink" aria-hidden="true">VOTED</span></div><b>MinecraftServers.org</b><small class="v-when" data-off="Not stamped yet" data-on="Again in {t}"></small><a class="sc-go v-link" href="https://minecraftservers.org/vote/689928" target="_blank" rel="noopener"><span class="a">Vote</span><span class="b">Stamped</span></a></div><div class="sc-cell" data-site="minecraftmp" style="--i:3;--r:12deg"><div class="sc-ring"><img src="images/items/nether_star.png" alt=""><span class="sc-ink" aria-hidden="true">VOTED</span></div><b>Minecraft-MP</b><small class="v-when" data-off="Not stamped yet" data-on="Again in {t}"></small><a class="sc-go v-link" href="https://minecraft-mp.com/server/359923/vote/" target="_blank" rel="noopener"><span class="a">Vote</span><span class="b">Stamped</span></a></div><div class="sc-cell" data-site="topg" style="--i:4;--r:-10deg"><div class="sc-ring"><img src="images/items/totem_of_undying.png" alt=""><span class="sc-ink" aria-hidden="true">VOTED</span></div><b>TopG</b><small class="v-when" data-off="Not stamped yet" data-on="Again in {t}"></small><a class="sc-go v-link" href="https://topg.org/minecraft-servers/server-683586#vote" target="_blank" rel="noopener"><span class="a">Vote</span><span class="b">Stamped</span></a></div></div>
+      <p class="sc-foot">Every stamp gives $1,500, 1 Kunai and 1 Voting Key. Fill the whole card every day to grow your vote streak.</p>
+    </div></div>
+    <div class="vx vx-quest" data-v="quest">
+      <div class="qd-head"><span class="qd-badge" aria-hidden="true">!</span><div><small>Daily quest</small><h3>Vote on all 5 sites</h3></div><div class="qd-prog"><span><b class="v-count">0</b> / 5 done</span><i></i></div></div>
+      <ol class="qd-list"><li class="qd-item" data-site="minecraftbuzz" style="--i:0"><span class="qd-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="qd-t"><b>Vote on Minecraft.Buzz</b><small class="v-when" data-off="Resets 24 hours after you vote" data-on="Done · resets in {t}"></small></div><span class="qd-rw"><span><img src="images/items/gold_ingot.png" alt="">$1,500</span><span><img src="images/items/kunai.png" alt="">1 Kunai</span><span><img src="images/items/voting_key.svg" alt="">1 Key</span></span><a class="qd-go v-link" href="https://minecraft.buzz/vote/tokyo-core-smp" target="_blank" rel="noopener"><span class="a">Go</span><span class="b">Done</span></a><em class="qd-plus" aria-hidden="true">+1 vote</em></li><li class="qd-item" data-site="craftlist" style="--i:1"><span class="qd-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="qd-t"><b>Vote on Craftlist</b><small class="v-when" data-off="Resets 24 hours after you vote" data-on="Done · resets in {t}"></small></div><span class="qd-rw"><span><img src="images/items/gold_ingot.png" alt="">$1,500</span><span><img src="images/items/kunai.png" alt="">1 Kunai</span><span><img src="images/items/voting_key.svg" alt="">1 Key</span></span><a class="qd-go v-link" href="https://craftlist.org/tokyocoresmp#vote" target="_blank" rel="noopener"><span class="a">Go</span><span class="b">Done</span></a><em class="qd-plus" aria-hidden="true">+1 vote</em></li><li class="qd-item" data-site="minecraftservers" style="--i:2"><span class="qd-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="qd-t"><b>Vote on MinecraftServers.org</b><small class="v-when" data-off="Resets 24 hours after you vote" data-on="Done · resets in {t}"></small></div><span class="qd-rw"><span><img src="images/items/gold_ingot.png" alt="">$1,500</span><span><img src="images/items/kunai.png" alt="">1 Kunai</span><span><img src="images/items/voting_key.svg" alt="">1 Key</span></span><a class="qd-go v-link" href="https://minecraftservers.org/vote/689928" target="_blank" rel="noopener"><span class="a">Go</span><span class="b">Done</span></a><em class="qd-plus" aria-hidden="true">+1 vote</em></li><li class="qd-item" data-site="minecraftmp" style="--i:3"><span class="qd-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="qd-t"><b>Vote on Minecraft-MP</b><small class="v-when" data-off="Resets 24 hours after you vote" data-on="Done · resets in {t}"></small></div><span class="qd-rw"><span><img src="images/items/gold_ingot.png" alt="">$1,500</span><span><img src="images/items/kunai.png" alt="">1 Kunai</span><span><img src="images/items/voting_key.svg" alt="">1 Key</span></span><a class="qd-go v-link" href="https://minecraft-mp.com/server/359923/vote/" target="_blank" rel="noopener"><span class="a">Go</span><span class="b">Done</span></a><em class="qd-plus" aria-hidden="true">+1 vote</em></li><li class="qd-item" data-site="topg" style="--i:4"><span class="qd-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="qd-t"><b>Vote on TopG</b><small class="v-when" data-off="Resets 24 hours after you vote" data-on="Done · resets in {t}"></small></div><span class="qd-rw"><span><img src="images/items/gold_ingot.png" alt="">$1,500</span><span><img src="images/items/kunai.png" alt="">1 Kunai</span><span><img src="images/items/voting_key.svg" alt="">1 Key</span></span><a class="qd-go v-link" href="https://topg.org/minecraft-servers/server-683586#vote" target="_blank" rel="noopener"><span class="a">Go</span><span class="b">Done</span></a><em class="qd-plus" aria-hidden="true">+1 vote</em></li></ol>
+      <p class="qd-foot">Finish the quest every day to build your streak. 3, 7 and 30 days in a row give bonus rewards.</p>
+    </div>
+    <div class="vx vx-chat" data-v="chat">
+      <div class="mc-chat">
+        <p class="mc-l mc-cmd" style="--d:0"><span class="mc-typed">/vote</span></p>
+        <p class="mc-l" style="--d:1"><b class="mc-vote">VOTE</b> <span class="mc-g">»</span> Vote on these sites for keys, kunai and cash. <span class="mc-g">(<span class="v-count">0</span>/5 today)</span></p>
+        <p class="mc-l mc-site" data-site="minecraftbuzz" style="--d:2"> <i class="mc-dot">●</i> <span class="mc-n">Minecraft.Buzz</span> <span class="mc-wait v-when" data-off="" data-on="ready in {t}"></span> <a class="mc-btn v-link" href="https://minecraft.buzz/vote/tokyo-core-smp" target="_blank" rel="noopener"><span class="a">[VOTE]</span><span class="b">[link]</span></a></p>
+        <p class="mc-l mc-site" data-site="craftlist" style="--d:3"> <i class="mc-dot">●</i> <span class="mc-n">Craftlist</span> <span class="mc-wait v-when" data-off="" data-on="ready in {t}"></span> <a class="mc-btn v-link" href="https://craftlist.org/tokyocoresmp#vote" target="_blank" rel="noopener"><span class="a">[VOTE]</span><span class="b">[link]</span></a></p>
+        <p class="mc-l mc-site" data-site="minecraftservers" style="--d:4"> <i class="mc-dot">●</i> <span class="mc-n">MinecraftServers.org</span> <span class="mc-wait v-when" data-off="" data-on="ready in {t}"></span> <a class="mc-btn v-link" href="https://minecraftservers.org/vote/689928" target="_blank" rel="noopener"><span class="a">[VOTE]</span><span class="b">[link]</span></a></p>
+        <p class="mc-l mc-site" data-site="minecraftmp" style="--d:5"> <i class="mc-dot">●</i> <span class="mc-n">Minecraft-MP</span> <span class="mc-wait v-when" data-off="" data-on="ready in {t}"></span> <a class="mc-btn v-link" href="https://minecraft-mp.com/server/359923/vote/" target="_blank" rel="noopener"><span class="a">[VOTE]</span><span class="b">[link]</span></a></p>
+        <p class="mc-l mc-site" data-site="topg" style="--d:6"> <i class="mc-dot">●</i> <span class="mc-n">TopG</span> <span class="mc-wait v-when" data-off="" data-on="ready in {t}"></span> <a class="mc-btn v-link" href="https://topg.org/minecraft-servers/server-683586#vote" target="_blank" rel="noopener"><span class="a">[VOTE]</span><span class="b">[link]</span></a></p>
+        <p class="mc-l" style="--d:7"><b class="mc-vote">VOTE</b> <span class="mc-g">»</span> Every vote: <span class="mc-gold">+$1,500</span>, <span class="mc-pur">+1 kunai</span>, <span class="mc-grn">+1 Voting Key</span>.</p>
+      </div>
+      <div class="mc-input"><span>&gt;</span><i class="mc-cur"></i></div>
+    </div>
+    <div class="vx vx-signs" data-v="signs">
+      <div class="sg-beam" aria-hidden="true"></div>
+      <div class="sg-row"><a class="sg v-link" data-site="minecraftbuzz" href="https://minecraft.buzz/vote/tokyo-core-smp" target="_blank" rel="noopener" style="--i:0" aria-label="Vote on Minecraft.Buzz"><i class="sg-ch" aria-hidden="true"></i><span class="sg-b"><b>Minecraft<wbr>.Buzz</b><small class="v-when" data-off="Click to vote" data-on="Lit · {t}"></small></span></a><a class="sg v-link" data-site="craftlist" href="https://craftlist.org/tokyocoresmp#vote" target="_blank" rel="noopener" style="--i:1" aria-label="Vote on Craftlist"><i class="sg-ch" aria-hidden="true"></i><span class="sg-b"><b>Craftlist</b><small class="v-when" data-off="Click to vote" data-on="Lit · {t}"></small></span></a><a class="sg v-link" data-site="minecraftservers" href="https://minecraftservers.org/vote/689928" target="_blank" rel="noopener" style="--i:2" aria-label="Vote on MinecraftServers.org"><i class="sg-ch" aria-hidden="true"></i><span class="sg-b"><b>Minecraft<wbr>Servers<wbr>.org</b><small class="v-when" data-off="Click to vote" data-on="Lit · {t}"></small></span></a><a class="sg v-link" data-site="minecraftmp" href="https://minecraft-mp.com/server/359923/vote/" target="_blank" rel="noopener" style="--i:3" aria-label="Vote on Minecraft-MP"><i class="sg-ch" aria-hidden="true"></i><span class="sg-b"><b>Minecraft-<wbr>MP</b><small class="v-when" data-off="Click to vote" data-on="Lit · {t}"></small></span></a><a class="sg v-link" data-site="topg" href="https://topg.org/minecraft-servers/server-683586#vote" target="_blank" rel="noopener" style="--i:4" aria-label="Vote on TopG"><i class="sg-ch" aria-hidden="true"></i><span class="sg-b"><b>TopG</b><small class="v-when" data-off="Click to vote" data-on="Lit · {t}"></small></span></a></div>
+      <p class="sg-foot"><b class="v-count">0</b> of 5 signs lit today. Voting lights a sign with glow ink for 24 hours.</p>
+    </div>
+    <div class="v-stats">
+      <div class="card v-stat" style="--i:0"><small>Today's votes</small><b><span id="v-done">0</span><i>/ 5</i></b><div class="v-seg" id="v-seg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p>Sites you vote on are ticked on this device for 24 hours.</p></div>
+      <div class="card v-stat" style="--i:1"><small>Every vote gives</small><ul class="v-gets"><li><img src="images/items/gold_ingot.png" alt="">$1,500</li><li><img src="images/items/kunai.png" alt="">1 Kunai</li><li><img src="images/items/voting_key.svg" alt="">1 Voting Key</li></ul></div>
+      <div class="card v-stat v-party" style="--i:2"><small>Vote party</small><b>150<i>server votes</i></b><p>Everyone online gets $5,000, 5 Kunai and 2 Voting Keys, and a pinata spawns in the Pinata world.</p></div>
+    </div>
+    <div class="v-main">
+      <div class="v-sites">
+        <div class="card v-site" data-site="minecraftbuzz" style="--i:0"><span class="v-n">01<svg class="v-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="v-t"><h3>Minecraft.Buzz</h3><small class="v-when">Ready to vote</small></div><a class="v-go v-link" href="https://minecraft.buzz/vote/tokyo-core-smp" target="_blank" rel="noopener"><span class="a">Vote</span><span class="b">Voted</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+        <div class="card v-site" data-site="craftlist" style="--i:1"><span class="v-n">02<svg class="v-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="v-t"><h3>Craftlist</h3><small class="v-when">Ready to vote</small></div><a class="v-go v-link" href="https://craftlist.org/tokyocoresmp#vote" target="_blank" rel="noopener"><span class="a">Vote</span><span class="b">Voted</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+        <div class="card v-site" data-site="minecraftservers" style="--i:2"><span class="v-n">03<svg class="v-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="v-t"><h3>MinecraftServers.org</h3><small class="v-when">Ready to vote</small></div><a class="v-go v-link" href="https://minecraftservers.org/vote/689928" target="_blank" rel="noopener"><span class="a">Vote</span><span class="b">Voted</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+        <div class="card v-site" data-site="minecraftmp" style="--i:3"><span class="v-n">04<svg class="v-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="v-t"><h3>Minecraft-MP</h3><small class="v-when">Ready to vote</small></div><a class="v-go v-link" href="https://minecraft-mp.com/server/359923/vote/" target="_blank" rel="noopener"><span class="a">Vote</span><span class="b">Voted</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+        <div class="card v-site" data-site="topg" style="--i:4"><span class="v-n">05<svg class="v-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="v-t"><h3>TopG</h3><small class="v-when">Ready to vote</small></div><a class="v-go v-link" href="https://topg.org/minecraft-servers/server-683586#vote" target="_blank" rel="noopener"><span class="a">Vote</span><span class="b">Voted</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+      </div>
+      <aside class="v-side">
+        <div class="card v-box v-rbox"><h3>Rewards</h3><ul class="v-gets"><li><img src="images/items/gold_ingot.png" alt="">$1,500 per vote</li><li><img src="images/items/kunai.png" alt="">1 Kunai per vote</li><li><img src="images/items/voting_key.svg" alt="">1 Voting Key per vote</li></ul><p class="v-luck">Vote party: every 150 server votes, everyone online gets $5,000, 5 Kunai and 2 Voting Keys, and a pinata spawns.</p></div>
+        <div class="card v-box"><h3>How it works</h3><ol class="v-steps"><li><b>Pick a site</b><span>Press Vote on any site above.</span></li><li><b>Enter your username</b><span>Type your exact in-game name so the rewards reach you. Bedrock players add the dot at the start.</span></li><li><b>Get your rewards</b><span>Rewards arrive in game once the site confirms your vote.</span></li></ol></div>
+        <div class="card v-box"><h3>Streak bonuses</h3><ul class="v-streak"><li><b>3 days</b><span>$5,000</span></li><li><b>7 days</b><span>10 Kunai · 2 Voting Keys</span></li><li><b>30 days</b><span>50 Kunai · 5 Voting Keys</span></li></ul><p class="v-luck">Lucky votes: 10% chance of a bonus key, 2% chance of a 15 Kunai jackpot.</p></div>
+        <div class="card v-box"><h3>Top voters</h3><ol class="v-top"></ol><a class="v-more" href="#leaderboards">See the full board →</a></div>
+      </aside>
+    </div>
+    <div class="vb">
+      <section class="vb-card vb-gets" style="--i:0">
+        <header><h3>Every vote gives</h3><p>Paid out in game as soon as the site confirms your vote.</p></header>
+        <div class="vb-slots">
+          <div class="vb-slot" tabindex="0" style="--i:0"><span class="vb-tip" style="--tc:#ffd23f"><strong>Cash</strong><em>$1,500 per vote</em><em>Spend it in /shop</em></span><span class="vb-item"><img src="images/items/gold_ingot.png" alt=""></span><div><b>$1,500</b><small>Cash</small></div></div>
+          <div class="vb-slot" tabindex="0" style="--i:1"><span class="vb-tip" style="--tc:#d58cff"><strong>Kunai</strong><em>1 per vote</em><em>Server currency</em></span><span class="vb-item"><img src="images/items/kunai.png" alt=""></span><div><b>1</b><small>Kunai</small></div></div>
+          <div class="vb-slot" tabindex="0" style="--i:2"><span class="vb-tip" style="--tc:#7cff6b"><strong>Voting Key</strong><em>1 per vote</em><em>Opens the vote crate</em></span><span class="vb-item"><img src="images/items/voting_key.svg" alt=""></span><div><b>1</b><small>Voting Key</small></div></div>
+        </div>
+        <div class="vb-odds">
+          <div class="vb-odd" style="--p:10"><span class="vb-ring"><b>10%</b></span><div><b>Bonus key</b><small>Chance of an extra Voting Key on any vote</small></div></div>
+          <div class="vb-odd" style="--p:2"><span class="vb-ring"><b>2%</b></span><div><b>Kunai jackpot</b><small>Chance of 15 Kunai at once</small></div></div>
+        </div>
+      </section>
+      <section class="vb-card vb-party" style="--i:1">
+        <header><h3>Vote party</h3><p>Everyone's votes count toward it.</p></header>
+        <button class="vb-pinata" type="button" aria-label="Hit the pinata"><img src="images/items/pinata.svg" alt=""></button>
+        <div class="vb-big"><b>150</b><span>server votes</span></div>
+        <p>Everyone online gets $5,000, 5 Kunai and 2 Voting Keys, and a pinata spawns in the Pinata world.</p>
+        <small class="vb-hint">Click the pinata</small>
+      </section>
+      <section class="vb-card vb-how" style="--i:2">
+        <header><h3>How it works</h3><p>Do this once a day on every site.</p></header>
+        <ol class="vb-steps">
+          <li style="--i:0"><span class="vb-ic"><img src="images/items/writable_book.png" alt=""><em>1</em></span><b>Pick a site</b><span>Press Vote on any site on the card.</span></li>
+          <li style="--i:1"><span class="vb-ic"><img src="images/items/name_tag.png" alt=""><em>2</em></span><b>Enter your username</b><span>Type your exact in-game name so the rewards reach you. Bedrock players add the dot at the start.</span></li>
+          <li style="--i:2"><span class="vb-ic"><img src="images/items/voting_key.svg" alt=""><em>3</em></span><b>Get your rewards</b><span>Rewards arrive in game once the site confirms your vote.</span></li>
+        </ol>
+      </section>
+      <section class="vb-card vb-fire" style="--i:3">
+        <header><h3>Streak bonuses</h3><p>Vote every day in a row to reach each bonus.</p></header>
+        <ol class="vb-road">
+          <li style="--i:0;--f:0.75"><span class="vb-fx"><svg class="vb-flame" viewBox="0 0 40 52" aria-hidden="true"><defs><linearGradient id="vf0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3d3d"/><stop offset=".55" stop-color="#ff7a00"/><stop offset="1" stop-color="#ffb000"/></linearGradient><linearGradient id="vc0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#fff6c2"/></linearGradient></defs><path fill="url(#vf0)" d="M20 2C24 12 34 18 34 32C34 43 27 50 20 50C13 50 6 43 6 33C6 25 10 20 13 16C13 22 15 25 18 26C16 18 17 9 20 2Z"/><path class="in" fill="url(#vc0)" d="M20 22C23 28 27 31 27 38C27 44 24 47 20 47C16 47 13 44 13 39C13 34 16 31 17 28C18 31 19 32 20 33C19 29 19 26 20 22Z"/></svg><strong>3</strong></span><b>day streak</b><span>$5,000</span></li>
+          <li style="--i:1;--f:1"><span class="vb-fx"><svg class="vb-flame" viewBox="0 0 40 52" aria-hidden="true"><defs><linearGradient id="vf1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3d3d"/><stop offset=".55" stop-color="#ff7a00"/><stop offset="1" stop-color="#ffb000"/></linearGradient><linearGradient id="vc1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#fff6c2"/></linearGradient></defs><path fill="url(#vf1)" d="M20 2C24 12 34 18 34 32C34 43 27 50 20 50C13 50 6 43 6 33C6 25 10 20 13 16C13 22 15 25 18 26C16 18 17 9 20 2Z"/><path class="in" fill="url(#vc1)" d="M20 22C23 28 27 31 27 38C27 44 24 47 20 47C16 47 13 44 13 39C13 34 16 31 17 28C18 31 19 32 20 33C19 29 19 26 20 22Z"/></svg><strong>7</strong></span><b>day streak</b><span>10 Kunai · 2 Voting Keys</span></li>
+          <li style="--i:2;--f:1.3"><span class="vb-fx"><svg class="vb-flame" viewBox="0 0 40 52" aria-hidden="true"><defs><linearGradient id="vf2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3d3d"/><stop offset=".55" stop-color="#ff7a00"/><stop offset="1" stop-color="#ffb000"/></linearGradient><linearGradient id="vc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#fff6c2"/></linearGradient></defs><path fill="url(#vf2)" d="M20 2C24 12 34 18 34 32C34 43 27 50 20 50C13 50 6 43 6 33C6 25 10 20 13 16C13 22 15 25 18 26C16 18 17 9 20 2Z"/><path class="in" fill="url(#vc2)" d="M20 22C23 28 27 31 27 38C27 44 24 47 20 47C16 47 13 44 13 39C13 34 16 31 17 28C18 31 19 32 20 33C19 29 19 26 20 22Z"/></svg><strong>30</strong></span><b>day streak</b><span>50 Kunai · 5 Voting Keys</span></li>
+        </ol>
+        <div class="vb-days" aria-hidden="true"><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2" class="m"><b>3</b></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:6" class="m"><b>7</b></i><i style="--d:7"></i><i style="--d:8"></i><i style="--d:9"></i><i style="--d:10"></i><i style="--d:11"></i><i style="--d:12"></i><i style="--d:13"></i><i style="--d:14"></i><i style="--d:15"></i><i style="--d:16"></i><i style="--d:17"></i><i style="--d:18"></i><i style="--d:19"></i><i style="--d:20"></i><i style="--d:21"></i><i style="--d:22"></i><i style="--d:23"></i><i style="--d:24"></i><i style="--d:25"></i><i style="--d:26"></i><i style="--d:27"></i><i style="--d:28"></i><i style="--d:29" class="m"><b>30</b></i></div>
+        <small class="vb-cap">One square for every day you vote. The gold squares are the bonus days.</small>
+      </section>
+      <section class="vb-card vb-podium" style="--i:4">
+        <header><h3>Top voters</h3><p>The players who vote the most.</p></header>
+        <div class="vb-pod"></div>
+        <ol class="vb-rest"></ol>
+        <a class="v-more" href="#leaderboards">See the full board →</a>
+      </section>
+    </div>
+    <div class="card v-road">
+      <div class="v-rh"><h3>Patron milestones</h3><p>Every 48 total votes unlocks the next Patron tier, with Voting Keys, cash and coupons. Tier V and up also unlock a chat tag.</p></div>
+      <div class="v-scroll"><ol class="v-track">
+        <li style="--c:#B08D57;--i:0"><b>I</b><span>48 votes</span><small>3 keys · $5K</small></li>
+        <li style="--c:#AEB7C2;--i:1"><b>II</b><span>96 votes</span><small>4 keys · $10K</small></li>
+        <li style="--c:#E3B341;--i:2"><b>III</b><span>144 votes</span><small>5 keys · $20K</small></li>
+        <li style="--c:#63C5DA;--i:3"><b>IV</b><span>192 votes</span><small>7 keys · $35K</small></li>
+        <li style="--c:#5FD38D;--i:4"><b>V</b><span>240 votes</span><small>10 keys · $55K · tag</small></li>
+        <li style="--c:#9A7BEA;--i:5"><b>VI</b><span>288 votes</span><small>13 keys · $85K · tag</small></li>
+        <li style="--c:#E8553A;--i:6"><b>VII</b><span>336 votes</span><small>17 keys · $120K · tag</small></li>
+        <li style="--c:#F2C14E;--i:7"><b>VIII</b><span>384 votes</span><small>21 keys · $160K · tag</small></li>
+        <li style="--c:#FF6BD6;--i:8"><b>IX</b><span>432 votes</span><small>25 keys · $205K · tag</small></li>
+        <li style="--c:#FFE08A;--i:9"><b>X</b><span>480 votes</span><small>30 keys · $250K · tag</small></li>
+      </ol></div>
+    </div>
+  </section>
+
   <section class="page" id="staff">
     <div class="page-head" data-mark="TEAM" style="--img:url(images/poster-moderators.jpg)"><div class="eyebrow">Staff</div><h1>Meet the team</h1><p>The people keeping Tokyo Core fun and fair.</p></div>
     <div class="staff">
-      <div class="card hov member" style="--c:#ff6b6b"><span class="fig pose" role="img" aria-label="tokioo0"><img class="p-head" src="images/poses/staff/heads/tokioo0.png?v=3" alt="" loading="lazy"><img class="p-pose" src="images/poses/staff/tokioo0.png" alt="" loading="lazy"></span><b>tokioo0</b><span class="role">Owner</span></div>
-      <div class="card hov member" style="--c:#c084fc"><span class="fig pose" role="img" aria-label="zydrako"><img class="p-head" src="images/poses/staff/heads/zydrako.png?v=3" alt="" loading="lazy"><img class="p-pose" src="images/poses/staff/zydrako.png" alt="" loading="lazy"></span><b>zydrako</b><span class="role">Lead Developer</span></div>
-      <div class="card hov member" style="--c:#f59e0b"><span class="fig pose" role="img" aria-label="orion3404"><img class="p-head" src="images/poses/staff/heads/orion3404.png?v=3" alt="" loading="lazy"><img class="p-pose" src="images/poses/staff/orion3404.png?v=2" alt="" loading="lazy"></span><b>orion3404</b><span class="role">Head Staff</span></div>
-      <div class="card hov member" style="--c:#60a5fa"><span class="fig pose" role="img" aria-label="yumiswanxd"><img class="p-head" src="images/poses/staff/heads/yumiswanxd.png?v=3" alt="" loading="lazy"><img class="p-pose" src="images/poses/staff/yumiswanxd.png" alt="" loading="lazy"></span><b>yumiswanxd</b><span class="role">Staff</span></div>
-      <div class="card hov member" style="--c:#60a5fa"><span class="fig pose" role="img" aria-label="xukasa_"><img class="p-head" src="images/poses/staff/heads/xukasa_.png?v=3" alt="" loading="lazy"><img class="p-pose" src="images/poses/staff/xukasa_.png" alt="" loading="lazy"></span><b>xukasa_</b><span class="role">Staff</span></div>
-      <div class="card hov member" style="--c:#60a5fa"><span class="fig pose" role="img" aria-label="itzjreal"><img class="p-head" src="images/poses/staff/heads/itzjreal.png?v=3" alt="" loading="lazy"><img class="p-pose" src="images/poses/staff/itzjreal.png" alt="" loading="lazy"></span><b>itzjreal</b><span class="role">Staff</span></div>
-      <div class="card hov member" style="--c:#4ade80"><span class="fig pose" role="img" aria-label="voidxstudio"><img class="p-head" src="images/poses/staff/heads/voidxstudio.png?v=3" alt="" loading="lazy"><img class="p-pose" src="images/poses/staff/voidxstudio.png" alt="" loading="lazy"></span><b>voidxstudio</b><span class="role">Designer</span></div>
+      <div class="card hov member" style="--c:#ff6b6b"><span class="fig pose" role="img" aria-label="tokioo0"><img class="p-head" src="images/poses/staff/heads/tokioo0.png?v=3" alt="" loading="lazy"><img class="p-pose" src="images/poses/staff/tokioo0.png" alt="" loading="lazy"></span><b title="tokioo0">Tokio</b><span class="role">Owner</span></div>
+      <div class="card hov member" style="--c:#c084fc"><span class="fig pose" role="img" aria-label="zydrako"><img class="p-head" src="images/poses/staff/heads/zydrako.png?v=3" alt="" loading="lazy"><img class="p-pose" src="images/poses/staff/zydrako.png" alt="" loading="lazy"></span><b title="zydrako">Drako</b><span class="role">Lead Developer</span></div>
+      <div class="card hov member" style="--c:#f59e0b"><span class="fig pose" role="img" aria-label="orion3404"><img class="p-head" src="images/poses/staff/heads/orion3404.png?v=3" alt="" loading="lazy"><img class="p-pose" src="images/poses/staff/orion3404.png?v=2" alt="" loading="lazy"></span><b title="orion3404">Orion</b><span class="role">Head Staff</span></div>
+      <div class="card hov member" style="--c:#60a5fa"><span class="fig pose" role="img" aria-label="yumiswanxd"><img class="p-head" src="images/poses/staff/heads/yumiswanxd.png?v=3" alt="" loading="lazy"><img class="p-pose" src="images/poses/staff/yumiswanxd.png" alt="" loading="lazy"></span><b title="yumiswanxd">Yumi</b><span class="role">Staff</span></div>
+      <div class="card hov member" style="--c:#60a5fa"><span class="fig pose" role="img" aria-label="xukasa_"><img class="p-head" src="images/poses/staff/heads/xukasa_.png?v=3" alt="" loading="lazy"><img class="p-pose" src="images/poses/staff/xukasa_.png" alt="" loading="lazy"></span><b title="xukasa_">Xukasa</b><span class="role">Staff</span></div>
+      <div class="card hov member" style="--c:#60a5fa"><span class="fig pose" role="img" aria-label="itzjreal"><img class="p-head" src="images/poses/staff/heads/itzjreal.png?v=3" alt="" loading="lazy"><img class="p-pose" src="images/poses/staff/itzjreal.png" alt="" loading="lazy"></span><b title="itzjreal">Neyo</b><span class="role">Staff</span></div>
+      <div class="card hov member" style="--c:#4ade80"><span class="fig pose" role="img" aria-label="voidxstudio"><img class="p-head" src="images/poses/staff/heads/voidxstudio.png?v=3" alt="" loading="lazy"><img class="p-pose" src="images/poses/staff/voidxstudio.png" alt="" loading="lazy"></span><b title="voidxstudio">Void</b><span class="role">Designer</span></div>
     </div>
     <p class="note">Need help? Ask any of them in game or open a ticket on our Discord.</p>
 
     <h2 class="sub-h">Applications <span class="dim">· join the team</span></h2>
     <div class="aptabs">
-      <div class="ap-list" role="tablist" aria-label="Roles"><button type="button" role="tab" id="apt-0" aria-controls="app-0" aria-selected="true" class="on"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6z"/><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/></svg></span>Moderator</button><button type="button" role="tab" id="apt-1" aria-controls="app-1" aria-selected="false"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z"/><path d="M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1Z"/><path d="M10 8.5a2 2 0 1 1 2.5 1.9c-.4.2-.5.5-.5.9v.2M12 13.5h.01"/></svg></span>Helper / Support</button><button type="button" role="tab" id="apt-2" aria-controls="app-2" aria-selected="false"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M4 10h16v10H4z"/><path d="M4 10h16v10H4zM4 15h16M9 10v5M15 15v5M12 4l8 6H4z"/></svg></span>Builder / Architect</button><button type="button" role="tab" id="apt-3" aria-controls="app-3" aria-selected="false"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8.5 20h7M10 17h4v3h-4z"/></svg></span>Event Coordinator</button><button type="button" role="tab" id="apt-4" aria-controls="app-4" aria-selected="false"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect class="f" x="3" y="4" width="18" height="16" rx="2.5"/><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m9 10-2.5 2L9 14M15 10l2.5 2-2.5 2M13 9l-2 6"/></svg></span>Developer / Tech</button><button type="button" role="tab" id="apt-5" aria-controls="app-5" aria-selected="false"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect class="f" x="3" y="6" width="13" height="12" rx="2.5"/><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/><circle cx="7" cy="10" r=".6"/></svg></span>Streamer</button><button type="button" role="tab" id="apt-6" aria-controls="app-6" aria-selected="false"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.5-.8 1.5-1.5 0-1.2-1-1.5-1-2.5s.9-1.5 2-1.5H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5z"/><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.5-.8 1.5-1.5 0-1.2-1-1.5-1-2.5s.9-1.5 2-1.5H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5Z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/></svg></span>Artist / Designer</button></div>
+      <div class="ap-list" role="tablist" aria-label="Roles"><button type="button" class="on" role="tab" id="apt-5" aria-controls="app-5" aria-selected="true"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect class="f" x="3" y="6" width="13" height="12" rx="2.5"/><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/><circle cx="7" cy="10" r=".6"/></svg></span>Streamer<em class="ap-tag live">Open</em></button><button type="button" class="closed" role="tab" id="apt-0" aria-controls="app-0" aria-selected="false"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6z"/><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/></svg></span>Moderator<em class="ap-tag">Closed</em></button><button type="button" class="closed" role="tab" id="apt-1" aria-controls="app-1" aria-selected="false"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z"/><path d="M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1Z"/><path d="M10 8.5a2 2 0 1 1 2.5 1.9c-.4.2-.5.5-.5.9v.2M12 13.5h.01"/></svg></span>Helper / Support<em class="ap-tag">Closed</em></button><button type="button" class="closed" role="tab" id="apt-2" aria-controls="app-2" aria-selected="false"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M4 10h16v10H4z"/><path d="M4 10h16v10H4zM4 15h16M9 10v5M15 15v5M12 4l8 6H4z"/></svg></span>Builder / Architect<em class="ap-tag">Closed</em></button><button type="button" class="closed" role="tab" id="apt-3" aria-controls="app-3" aria-selected="false"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8.5 20h7M10 17h4v3h-4z"/></svg></span>Event Coordinator<em class="ap-tag">Closed</em></button><button type="button" class="closed" role="tab" id="apt-4" aria-controls="app-4" aria-selected="false"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect class="f" x="3" y="4" width="18" height="16" rx="2.5"/><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m9 10-2.5 2L9 14M15 10l2.5 2-2.5 2M13 9l-2 6"/></svg></span>Developer / Tech<em class="ap-tag">Closed</em></button><button type="button" class="closed" role="tab" id="apt-6" aria-controls="app-6" aria-selected="false"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.5-.8 1.5-1.5 0-1.2-1-1.5-1-2.5s.9-1.5 2-1.5H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5z"/><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.5-.8 1.5-1.5 0-1.2-1-1.5-1-2.5s.9-1.5 2-1.5H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5Z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/></svg></span>Artist / Designer<em class="ap-tag">Closed</em></button></div>
       <div class="ap-detail">
-        <div class="ap-panel" role="tabpanel" id="app-0" aria-labelledby="apt-0"><h3>Moderator <span class="open">Open</span></h3><p>Check logs, deal with griefers and cheaters, and settle disputes between players.</p><div class="ap-two"><div class="ap-box"><h4>What we look for</h4><ul><li>Mature, reliable and active</li><li>Fair when looking into problems and collecting evidence</li><li>Never abuses staff powers like /vanish or creative</li></ul></div><div class="ap-box asks"><h4>The form asks you</h4><ul><li>About your past staff experience</li><li>Why you want to join and 3 traits that help the server</li><li>How you'd catch an x-ray cheater or handle a griefed base</li></ul></div></div><div class="ap-go"><a class="btn primary" href="https://forms.gle/mghpYnb6Xm1m4nwU9" target="_blank" rel="noopener">Apply now<svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a><small>Google sign-in needed</small></div><p class="ap-how">In the form, choose &ldquo;Moderator&rdquo;. Answer honestly: copied or unfinished applications are denied. Reviews take 2&ndash;3 business days, so please don&rsquo;t message staff to check.</p></div>
-        <div class="ap-panel" role="tabpanel" id="app-1" aria-labelledby="apt-1" hidden><h3>Helper / Support <span class="open">Open</span></h3><p>Welcome new players, answer questions and keep chat friendly.</p><div class="ap-two"><div class="ap-box"><h4>What we look for</h4><ul><li>Patient and friendly with new players</li><li>Knows how claims and the server work</li><li>Stays calm when players argue</li></ul></div><div class="ap-box asks"><h4>The form asks you</h4><ul><li>About your past staff experience</li><li>Why you want to join and 3 traits that help the server</li><li>How you'd help a confused new player and calm an argument in chat</li></ul></div></div><div class="ap-go"><a class="btn primary" href="https://forms.gle/mghpYnb6Xm1m4nwU9" target="_blank" rel="noopener">Apply now<svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a><small>Google sign-in needed</small></div><p class="ap-how">In the form, choose &ldquo;Helper / Support&rdquo;. Answer honestly: copied or unfinished applications are denied. Reviews take 2&ndash;3 business days, so please don&rsquo;t message staff to check.</p></div>
-        <div class="ap-panel" role="tabpanel" id="app-2" aria-labelledby="apt-2" hidden><h3>Builder / Architect <span class="open">Open</span></h3><p>Build spawns, hubs and event arenas for the whole server.</p><div class="ap-two"><div class="ap-box"><h4>What we look for</h4><ul><li>Screenshots or a portfolio of your builds</li><li>A style you're good at: medieval, modern, terraforming and more</li><li>Can work with the team on big projects</li></ul></div><div class="ap-box asks"><h4>The form asks you</h4><ul><li>About your past staff experience</li><li>Why you want to join and 3 traits that help the server</li><li>To upload up to 5 pictures of your builds</li></ul></div></div><div class="ap-go"><a class="btn primary" href="https://forms.gle/mghpYnb6Xm1m4nwU9" target="_blank" rel="noopener">Apply now<svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a><small>Google sign-in needed</small></div><p class="ap-how">In the form, choose &ldquo;Builder / Architect&rdquo;. Answer honestly: copied or unfinished applications are denied. Reviews take 2&ndash;3 business days, so please don&rsquo;t message staff to check.</p></div>
-        <div class="ap-panel" role="tabpanel" id="app-3" aria-labelledby="apt-3" hidden><h3>Event Coordinator <span class="open">Open</span></h3><p>Plan, schedule and run events for the whole server.</p><div class="ap-two"><div class="ap-box"><h4>What we look for</h4><ul><li>Fun, original event ideas</li><li>Can plan the prizes, blocks and rules</li><li>Thinks about keeping the server lag-free</li></ul></div><div class="ap-box asks"><h4>The form asks you</h4><ul><li>About your past staff experience</li><li>Why you want to join and 3 traits that help the server</li><li>To pitch one server-wide event idea</li></ul></div></div><div class="ap-go"><a class="btn primary" href="https://forms.gle/mghpYnb6Xm1m4nwU9" target="_blank" rel="noopener">Apply now<svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a><small>Google sign-in needed</small></div><p class="ap-how">In the form, choose &ldquo;Event Coordinator&rdquo;. Answer honestly: copied or unfinished applications are denied. Reviews take 2&ndash;3 business days, so please don&rsquo;t message staff to check.</p></div>
-        <div class="ap-panel" role="tabpanel" id="app-4" aria-labelledby="apt-4" hidden><h3>Developer / Tech <span class="open">Open</span></h3><p>Keep the server running smoothly: plugin setups, performance and bug fixes.</p><div class="ap-two"><div class="ap-box"><h4>What we look for</h4><ul><li>Experience with plugins and their configs</li><li>Can track down lag and broken setups</li><li>Careful with player data</li></ul></div><div class="ap-box asks"><h4>The form asks you</h4><ul><li>About your past staff experience</li><li>Why you want to join and 3 traits that help the server</li><li>How you'd find the cause of a big lag spike (TPS drop)</li></ul></div></div><div class="ap-go"><a class="btn primary" href="https://forms.gle/mghpYnb6Xm1m4nwU9" target="_blank" rel="noopener">Apply now<svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a><small>Google sign-in needed</small></div><p class="ap-how">In the form, choose &ldquo;Developer / Tech Staff&rdquo;. Answer honestly: copied or unfinished applications are denied. Reviews take 2&ndash;3 business days, so please don&rsquo;t message staff to check.</p></div>
-        <div class="ap-panel" role="tabpanel" id="app-5" aria-labelledby="apt-5" hidden><h3>Streamer <span class="open">Open</span></h3><p>Stream on Tokyo Core SMP and help the community grow on TikTok, Twitch and more.</p><div class="ap-two"><div class="ap-box"><h4>Requirements</h4><ul><li>700+ followers</li><li>700+ views per stream (live + replay)</li><li>3 streams a week on the server</li><li>2 short videos (TikTok / Reel) a week</li><li>Chat with your viewers and keep it non-toxic</li></ul></div><div class="ap-box perks"><h4>Streamer perks</h4><ul><li>/stream to show you're live</li><li>TikTok Streamer tag</li><li>TikTok kit (Efficiency 6)</li><li>Claimfly</li><li>1 cosmetic of your choice</li><li>Creator role on Discord</li><li>Custom TikTok pet (/pets)</li></ul></div></div><div class="ap-go"><a class="btn primary" href="https://forms.gle/uDavDjKrrBxrdh1d9" target="_blank" rel="noopener">Apply now<svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a><small>Google sign-in needed</small></div><p class="ap-how">Stream on the server for 5 days first, then apply with proof: your follower count, your 5 days of streams and recent posts. Reviews take 2&ndash;3 business days.</p></div>
-        <div class="ap-panel" role="tabpanel" id="app-6" aria-labelledby="apt-6" hidden><h3>Artist / Designer <span class="open">Open</span></h3><p>Make posters, cosmetics, icons or pixel art for the server and our Discord.</p><div class="ap-two"><div class="ap-box"><h4>What we look for</h4><ul><li>A few examples of your work</li><li>Can follow the server's style</li><li>Open to feedback</li></ul></div><div class="ap-box asks"><h4>The form asks you</h4><ul><li>About your past staff experience</li><li>Why you want to join and 3 traits that help the server</li><li>To share examples of your art</li></ul></div></div><div class="ap-go"><a class="btn primary" href="https://forms.gle/mghpYnb6Xm1m4nwU9" target="_blank" rel="noopener">Apply now<svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a><small>Google sign-in needed</small></div><p class="ap-how">In the form, choose &ldquo;Artist / Designer&rdquo;. Answer honestly: copied or unfinished applications are denied. Reviews take 2&ndash;3 business days, so please don&rsquo;t message staff to check.</p></div>
+        <div class="ap-panel" role="tabpanel" id="app-5" aria-labelledby="apt-5"><h3>Streamer <span class="open">Open</span></h3><p>Stream on Tokyo Core SMP and help the community grow on TikTok, Twitch and more.</p><div class="ap-two"><div class="ap-box"><h4>Requirements</h4><ul><li>700+ followers</li><li>700+ views per stream (live + replay)</li><li>3 streams a week on the server</li><li>2 short videos (TikTok / Reel) a week</li><li>Chat with your viewers and keep it non-toxic</li></ul></div><div class="ap-box perks"><h4>Streamer perks</h4><ul><li>/stream to show you're live</li><li>TikTok Streamer tag</li><li>TikTok kit (Efficiency 6)</li><li>Claimfly</li><li>1 cosmetic of your choice</li><li>Creator role on Discord</li><li>Custom TikTok pet (/pets)</li></ul></div></div><div class="ap-go"><a class="btn primary" href="https://forms.gle/uDavDjKrrBxrdh1d9" target="_blank" rel="noopener">Apply now<svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a><small>Google sign-in needed</small></div><p class="ap-how">Stream on the server for 5 days first, then apply with proof: your follower count, your 5 days of streams and recent posts. Reviews take 2&ndash;3 business days.</p></div>
+        <div class="ap-panel" role="tabpanel" id="app-0" aria-labelledby="apt-0" hidden><h3>Moderator <span class="shut">Closed</span></h3><p>Check logs, deal with griefers and cheaters, and settle disputes between players.</p><div class="ap-two"><div class="ap-box"><h4>What we look for</h4><ul><li>Mature, reliable and active</li><li>Fair when looking into problems and collecting evidence</li><li>Never abuses staff powers like /vanish or creative</li></ul></div><div class="ap-box asks"><h4>The form asks you</h4><ul><li>About your past staff experience</li><li>Why you want to join and 3 traits that help the server</li><li>How you'd catch an x-ray cheater or handle a griefed base</li></ul></div></div><div class="ap-shut"><b>Not taking applications right now</b><span>We're only looking for Streamers at the moment. Keep an eye on our Discord for when this role opens again.</span><a class="btn discord" href="https://discord.gg/tokyocoresmp" target="_blank" rel="noopener">Join our Discord</a></div></div>
+        <div class="ap-panel" role="tabpanel" id="app-1" aria-labelledby="apt-1" hidden><h3>Helper / Support <span class="shut">Closed</span></h3><p>Welcome new players, answer questions and keep chat friendly.</p><div class="ap-two"><div class="ap-box"><h4>What we look for</h4><ul><li>Patient and friendly with new players</li><li>Knows how claims and the server work</li><li>Stays calm when players argue</li></ul></div><div class="ap-box asks"><h4>The form asks you</h4><ul><li>About your past staff experience</li><li>Why you want to join and 3 traits that help the server</li><li>How you'd help a confused new player and calm an argument in chat</li></ul></div></div><div class="ap-shut"><b>Not taking applications right now</b><span>We're only looking for Streamers at the moment. Keep an eye on our Discord for when this role opens again.</span><a class="btn discord" href="https://discord.gg/tokyocoresmp" target="_blank" rel="noopener">Join our Discord</a></div></div>
+        <div class="ap-panel" role="tabpanel" id="app-2" aria-labelledby="apt-2" hidden><h3>Builder / Architect <span class="shut">Closed</span></h3><p>Build spawns, hubs and event arenas for the whole server.</p><div class="ap-two"><div class="ap-box"><h4>What we look for</h4><ul><li>Screenshots or a portfolio of your builds</li><li>A style you're good at: medieval, modern, terraforming and more</li><li>Can work with the team on big projects</li></ul></div><div class="ap-box asks"><h4>The form asks you</h4><ul><li>About your past staff experience</li><li>Why you want to join and 3 traits that help the server</li><li>To upload up to 5 pictures of your builds</li></ul></div></div><div class="ap-shut"><b>Not taking applications right now</b><span>We're only looking for Streamers at the moment. Keep an eye on our Discord for when this role opens again.</span><a class="btn discord" href="https://discord.gg/tokyocoresmp" target="_blank" rel="noopener">Join our Discord</a></div></div>
+        <div class="ap-panel" role="tabpanel" id="app-3" aria-labelledby="apt-3" hidden><h3>Event Coordinator <span class="shut">Closed</span></h3><p>Plan, schedule and run events for the whole server.</p><div class="ap-two"><div class="ap-box"><h4>What we look for</h4><ul><li>Fun, original event ideas</li><li>Can plan the prizes, blocks and rules</li><li>Thinks about keeping the server lag-free</li></ul></div><div class="ap-box asks"><h4>The form asks you</h4><ul><li>About your past staff experience</li><li>Why you want to join and 3 traits that help the server</li><li>To pitch one server-wide event idea</li></ul></div></div><div class="ap-shut"><b>Not taking applications right now</b><span>We're only looking for Streamers at the moment. Keep an eye on our Discord for when this role opens again.</span><a class="btn discord" href="https://discord.gg/tokyocoresmp" target="_blank" rel="noopener">Join our Discord</a></div></div>
+        <div class="ap-panel" role="tabpanel" id="app-4" aria-labelledby="apt-4" hidden><h3>Developer / Tech <span class="shut">Closed</span></h3><p>Keep the server running smoothly: plugin setups, performance and bug fixes.</p><div class="ap-two"><div class="ap-box"><h4>What we look for</h4><ul><li>Experience with plugins and their configs</li><li>Can track down lag and broken setups</li><li>Careful with player data</li></ul></div><div class="ap-box asks"><h4>The form asks you</h4><ul><li>About your past staff experience</li><li>Why you want to join and 3 traits that help the server</li><li>How you'd find the cause of a big lag spike (TPS drop)</li></ul></div></div><div class="ap-shut"><b>Not taking applications right now</b><span>We're only looking for Streamers at the moment. Keep an eye on our Discord for when this role opens again.</span><a class="btn discord" href="https://discord.gg/tokyocoresmp" target="_blank" rel="noopener">Join our Discord</a></div></div>
+        <div class="ap-panel" role="tabpanel" id="app-6" aria-labelledby="apt-6" hidden><h3>Artist / Designer <span class="shut">Closed</span></h3><p>Make posters, cosmetics, icons or pixel art for the server and our Discord.</p><div class="ap-two"><div class="ap-box"><h4>What we look for</h4><ul><li>A few examples of your work</li><li>Can follow the server's style</li><li>Open to feedback</li></ul></div><div class="ap-box asks"><h4>The form asks you</h4><ul><li>About your past staff experience</li><li>Why you want to join and 3 traits that help the server</li><li>To share examples of your art</li></ul></div></div><div class="ap-shut"><b>Not taking applications right now</b><span>We're only looking for Streamers at the moment. Keep an eye on our Discord for when this role opens again.</span><a class="btn discord" href="https://discord.gg/tokyocoresmp" target="_blank" rel="noopener">Join our Discord</a></div></div>
       </div>
     </div>
   </section>
@@ -1657,13 +2308,69 @@
       <div class="card sup"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M5 4.5c2.3-1.6 4.7-1.6 7 0s4.7 1.6 7 0v9.5c-2.3 1.6-4.7 1.6-7 0s-4.7-1.6-7 0z"/><path d="M5 4.5c2.3-1.6 4.7-1.6 7 0s4.7 1.6 7 0V14c-2.3 1.6-4.7 1.6-7 0s-4.7-1.6-7 0"/><path d="M5 3v18"/></svg></span><h3>Report a player</h3><p>Use <b>/report</b> in game, or open a ticket with screenshots.</p></div>
       <div class="card sup"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle class="f" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.3h.01"/></svg></span><h3>Found a bug?</h3><p>Tell us on Discord. Bug reports help make the server better.</p></div>
     </div>
+
+    <!-- G: chat terminal -->
+    <div class="sup-x" data-x="terminal"><div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>Tokyo Core SMP · chat</span></div>
+      <div class="term-body">
+        <p class="tl t1"><span class="who">[Server]</span> Need help? Pick one:</p>
+        <a class="tl t2 tk" href="https://discord.gg/tokyocoresmp" target="_blank" rel="noopener"><b>[Open a ticket]</b><span>Questions, rank purchases, appeals or problems. Staff reply in your ticket.</span></a>
+        <p class="tl t3 tr"><b>[Report a player]</b><span>Use <code>/report</code> in game, or open a ticket with screenshots.</span></p>
+        <a class="tl t4 tb" href="https://discord.gg/tokyocoresmp" target="_blank" rel="noopener"><b>[Found a bug?]</b><span>Tell us on Discord. Bug reports help make the server better.</span></a>
+        <p class="tl t5 prompt">&gt; <i class="cur"></i></p>
+      </div></div></div>
+    <!-- H: flip cards -->
+    <div class="sup-x flips" data-x="flip">
+      <div class="flip" tabindex="0" style="--k:#5865f2"><div class="fi"><div class="ff"><span class="big"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z"/><path d="M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1Z"/><path d="M8.5 10h.01M12 10h.01M15.5 10h.01"/></svg></span><h3>Open a ticket</h3><small>Hover or tap</small></div><div class="fb"><h3>Open a ticket</h3><p>Questions, rank purchases, appeals or problems. Staff reply in your ticket.</p><a class="btn discord" href="https://discord.gg/tokyocoresmp" target="_blank" rel="noopener">Go to Discord</a></div></div></div>
+      <div class="flip" tabindex="0" style="--k:#f87171"><div class="fi"><div class="ff"><span class="big"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M5 4.5c2.3-1.6 4.7-1.6 7 0s4.7 1.6 7 0v9.5c-2.3 1.6-4.7 1.6-7 0s-4.7-1.6-7 0z"/><path d="M5 4.5c2.3-1.6 4.7-1.6 7 0s4.7 1.6 7 0V14c-2.3 1.6-4.7 1.6-7 0s-4.7-1.6-7 0"/><path d="M5 3v18"/></svg></span><h3>Report a player</h3><small>Hover or tap</small></div><div class="fb"><h3>Report a player</h3><p>Use <code>/report</code> in game, or open a ticket with screenshots.</p></div></div></div>
+      <div class="flip" tabindex="0" style="--k:#fbbf24"><div class="fi"><div class="ff"><span class="big"><svg class="i" viewBox="0 0 24 24"><circle class="f" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.3h.01"/></svg></span><h3>Found a bug?</h3><small>Hover or tap</small></div><div class="fb"><h3>Found a bug?</h3><p>Tell us on Discord. Bug reports help make the server better.</p></div></div></div>
+    </div>
+    <!-- I: ticket stubs -->
+    <div class="sup-x tix" data-x="tickets">
+      <a class="tkt" style="--k:#5865f2" href="https://discord.gg/tokyocoresmp" target="_blank" rel="noopener"><div class="stub"><span>No. 001</span></div><div class="tb"><small>SUPPORT · ADMIT ONE</small><h3>Open a ticket</h3><p>Questions, rank purchases, appeals or problems. Staff reply in your ticket.</p><span class="tgo">Go to Discord →</span></div></a>
+      <div class="tkt" style="--k:#f87171"><div class="stub"><span>No. 002</span></div><div class="tb"><small>REPORT · IN GAME</small><h3>Report a player</h3><p>Use <code>/report</code> in game, or open a ticket with screenshots.</p><span class="tgo">Type /report</span></div></div>
+      <a class="tkt" style="--k:#fbbf24" href="https://discord.gg/tokyocoresmp" target="_blank" rel="noopener"><div class="stub"><span>No. 003</span></div><div class="tb"><small>BUGS · HELP US</small><h3>Found a bug?</h3><p>Tell us on Discord. Bug reports help make the server better.</p><span class="tgo">Tell us on Discord →</span></div></a>
+    </div>
+    <!-- J: Discord orb -->
+    <div class="sup-x orbit" data-x="orb">
+      <div class="node" style="--k:#f87171"><span class="stub" aria-hidden="true"><span>No. 002</span></span><i class="shn" aria-hidden="true"></i><span class="ic2"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M5 4.5c2.3-1.6 4.7-1.6 7 0s4.7 1.6 7 0v9.5c-2.3 1.6-4.7 1.6-7 0s-4.7-1.6-7 0z"/><path d="M5 4.5c2.3-1.6 4.7-1.6 7 0s4.7 1.6 7 0V14c-2.3 1.6-4.7 1.6-7 0s-4.7-1.6-7 0"/><path d="M5 3v18"/></svg></span><h3>Report a player</h3><p>Use <code>/report</code> in game, or open a ticket with screenshots.</p></div>
+      <i class="wire l" style="--k:#f87171"></i>
+      <div class="orb"><span class="otag" aria-hidden="true">No. 001</span><i class="osp" aria-hidden="true"></i><span class="oi"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z"/><path d="M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1Z"/><path d="M8.5 10h.01M12 10h.01M15.5 10h.01"/></svg></span><h3>Open a ticket</h3><p>Questions, ranks, appeals or problems.</p><a class="obtn" href="https://discord.gg/tokyocoresmp" target="_blank" rel="noopener">Go to Discord</a></div>
+      <i class="wire r" style="--k:#fbbf24"></i>
+      <div class="node" style="--k:#fbbf24"><span class="stub" aria-hidden="true"><span>No. 003</span></span><i class="shn" aria-hidden="true"></i><span class="ic2"><svg class="i" viewBox="0 0 24 24"><circle class="f" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.3h.01"/></svg></span><h3>Found a bug?</h3><p>Tell us on Discord. Bug reports help make the server better.</p></div>
+    </div>
+    <!-- K: pixel scenes -->
+    <div class="sup-x scenes" data-x="scenes">
+      <div class="scene"><div class="stage" aria-hidden="true"><div class="bubble"><i></i><i></i><i></i></div></div><div class="sc-b"><h3>Open a ticket</h3><p>Questions, rank purchases, appeals or problems. Staff reply in your ticket.</p><a class="btn discord" href="https://discord.gg/tokyocoresmp" target="_blank" rel="noopener">Go to Discord</a></div></div>
+      <div class="scene"><div class="stage" aria-hidden="true"><div class="pole"></div><div class="flag"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="sc-b"><h3>Report a player</h3><p>Use <code>/report</code> in game, or open a ticket with screenshots.</p></div></div>
+      <div class="scene"><div class="stage" aria-hidden="true"><div class="bug"></div><div class="glass"></div></div><div class="sc-b"><h3>Found a bug?</h3><p>Tell us on Discord. Bug reports help make the server better.</p></div></div>
+    </div>
     <h2 class="sub-h">Common questions</h2>
+    <div class="faq-x fq-searchbox" data-f="search"><label class="fq-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search questions…" aria-label="Search questions"><span class="cnt">9 questions</span></label><p class="fq-none" hidden>No match. <a href="https://discord.gg/tokyocoresmp" target="_blank" rel="noopener">Ask us on Discord</a> instead.</p></div>
     <div class="rules faq">
-      <details class="card"><summary>How do I join?</summary><p>Java: Multiplayer → Add Server → play.tokyocoresmp.xyz. Bedrock players can join too.</p></details>
-      <details class="card"><summary>How do I buy a rank?</summary><p>Go to the Store tab, pick a rank, then open a ticket on our Discord.</p></details>
+      <details class="card"><summary>How do I join?</summary><p>Java: Multiplayer → Add Server → <button type="button" class="fq-ip" data-copy="play.tokyocoresmp.xyz" title="Click to copy">play.tokyocoresmp.xyz<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>. Bedrock players can join too.</p></details>
+      <details class="card"><summary>Can Bedrock players join?</summary><p>Yes. Tokyo Core SMP is crossplay, so Java and Bedrock players play together. Bedrock players only need the IP <button type="button" class="fq-ip" data-copy="play.tokyocoresmp.xyz" title="Click to copy">play.tokyocoresmp.xyz<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>. No port is needed.</p></details>
+      <details class="card"><summary>Which versions are supported?</summary><p>Java 1.21.11 up to 26.3. For the best experience, we recommend playing on 26.2.</p></details>
+      <details class="card"><summary>Is there a whitelist?</summary><p>No. Tokyo Core SMP is a public server, so everyone is welcome to join.</p></details>
+      <details class="card"><summary>Is the server online 24/7?</summary><p>Yes. The server runs 24/7, so you can hop on any time.</p></details>
+      <details class="card"><summary>Is this a PvP server?</summary><p>No. Tokyo Core SMP is a peaceful SMP. We keep the community friendly: toxic behaviour has no place here, and we don't promote AI-generated art.</p></details>
       <details class="card"><summary>Is the server free?</summary><p>Yes. Ranks are optional and only support the server.</p></details>
+      <details class="card"><summary>How do I buy a rank?</summary><p>Go to the Store tab, pick a rank, then open a ticket on our Discord.</p></details>
       <details class="card"><summary>Can I apply for staff, streamer or builder?</summary><p>Yes! Go to <a href="#staff">Applications on the Staff page</a>, pick a role and fill in its form.</p></details>
     </div>
+    <!-- Questions designs 2-6 (1 is the accordion above). Built from the accordion by the script at the bottom, so questions only live in one place. -->
+    <div class="faq-x fq-split" data-f="split">
+      <div class="fq-tabs" role="tablist" aria-label="Questions"><i class="fq-bar" aria-hidden="true"></i></div>
+      <div class="fq-pane"><div class="fq-stub" aria-hidden="true"><span>Q.01</span></div></div>
+    </div>
+    <div class="faq-x fq-chat" data-f="chat">
+      <div class="fq-chead"><img src="images/poses/staff/heads/tokioo0.png?v=3" alt="" loading="lazy"><div><b>Tokyo Core Staff</b><small><i></i>Online · tap a question</small></div></div>
+    </div>
+    <div class="faq-x fq-book" data-f="book">
+      <div class="fq-left"><h4>Contents</h4><ol class="fq-toc"></ol></div>
+      <div class="fq-right"></div>
+    </div>
+    <div class="faq-x fq-grid" data-f="grid"></div>
   </section>
 
 </main>
@@ -1674,7 +2381,7 @@
   <div class="wrap"><span>© 2026 Tokyo Core SMP</span><span>Made by <a href="https://toki3d.github.io" target="_blank" rel="noopener">TokioWorks</a></span></div>
 </footer>
 <script>/* the Style picker is only for previewing looks: shown on this PC (localhost) or with ?style in the address, hidden on the real site */ if (!/^(localhost|127.0.0.1)$/.test(location.hostname) && !new URLSearchParams(location.search).has("style")) document.documentElement.classList.add("no-style");</script><style>.no-style #tpick { display: none !important; }</style>
-<div class="tpick" id="tpick"><div class="tpanel" role="dialog" aria-label="Site style"><h4>Top bar</h4><div class="nlist" id="nlist"><button type="button" data-n="island">A · Island</button><button type="button" data-n="hotbar">B · Hotbar</button><button type="button" data-n="clean">C · Clean line</button><button type="button" data-n="twotier">D · Two-tier</button></div><h4>Headings</h4><div class="nlist" id="hlist"><button type="button" data-h="rubik">Rubik (yours)</button><button type="button" data-h="pixel">Pixel</button><button type="button" data-h="grotesk" style="grid-column:span 2">Bold grotesk</button></div><h4>Background</h4><div class="nlist" id="blist"><button type="button" data-b="sky">A · Night sky</button><button type="button" data-b="world">B · Blurred world</button><button type="button" data-b="dusk">C · Dusk + world ★</button><button type="button" data-b="blocks">D · Floating blocks</button></div><h4>Footer edge</h4><div class="nlist" id="elist"><button type="button" data-e="skyline">Village skyline</button><button type="button" data-e="glow">Glow line ★</button><button type="button" data-e="steps" style="grid-column:span 2">Block steps</button></div><h4>Colors</h4><p>Preview a style on the whole site. Your picks are remembered in this browser.</p><div class="tlist" id="tlist"></div></div><button type="button" aria-expanded="false"><i></i>Style</button></div>
+<div class="tpick" id="tpick"><div class="tpanel" role="dialog" aria-label="Site style"><h4>Top bar</h4><div class="nlist" id="nlist"><button type="button" data-n="island">A · Island</button><button type="button" data-n="hotbar">B · Hotbar</button><button type="button" data-n="clean">C · Clean line</button><button type="button" data-n="twotier">D · Two-tier</button></div><h4>Headings</h4><div class="nlist" id="hlist"><button type="button" data-h="rubik">Rubik (yours)</button><button type="button" data-h="pixel">Pixel</button><button type="button" data-h="grotesk" style="grid-column:span 2">Bold grotesk</button></div><h4>Background</h4><div class="nlist" id="blist"><button type="button" data-b="sky">A · Night sky</button><button type="button" data-b="world">B · Blurred world</button><button type="button" data-b="dusk">C · Dusk + world ★</button><button type="button" data-b="blocks">D · Floating blocks</button></div><h4>Footer edge</h4><div class="nlist" id="elist"><button type="button" data-e="skyline">Village skyline</button><button type="button" data-e="glow">Glow line ★</button><button type="button" data-e="steps" style="grid-column:span 2">Block steps</button></div><h4>Support</h4><div class="nlist" id="slist"><button type="button" data-s="cards">A · Cards (now)</button><button type="button" data-s="hub">B · Discord hub</button><button type="button" data-s="rows">C · Rows</button><button type="button" data-s="pixel">D · Pixel slots</button><button type="button" data-s="color">E · Color coded</button><button type="button" data-s="chat">F · Discord chat</button><button type="button" data-s="terminal">G · Chat terminal</button><button type="button" data-s="flip">H · Flip cards</button><button type="button" data-s="tickets">I · Ticket stubs</button><button type="button" data-s="orb">J · Discord orb</button><button type="button" data-s="scenes" style="grid-column:span 2">K · Pixel scenes</button></div><h4>Questions</h4><div class="nlist" id="qlist"><button type="button" data-q="plain">1 · Accordion (now)</button><button type="button" data-q="search">2 · Search</button><button type="button" data-q="split">3 · Two panels</button><button type="button" data-q="chat">4 · Staff chat</button><button type="button" data-q="book">5 · Quest book</button><button type="button" data-q="grid">6 · Answer cards</button></div><h4>Vote</h4><div class="nlist" id="vlist"><button type="button" data-v="cards">0 · Cards (now)</button><button type="button" data-v="hotbar">1 · Hotbar</button><button type="button" data-v="stamp">2 · Stamp card</button><button type="button" data-v="quest">3 · Daily quest</button><button type="button" data-v="chat">4 · /vote chat</button><button type="button" data-v="signs">5 · Hanging signs</button></div><h4>Colors</h4><p>Preview a style on the whole site. Your picks are remembered in this browser.</p><div class="tlist" id="tlist"></div></div><button type="button" aria-expanded="false"><i></i>Style</button></div>
 <div class="grain" aria-hidden="true"></div>
 <div class="starfield" aria-hidden="true"></div>
 <div class="toast" id="toast">IP copied! See you in game</div>
@@ -1729,7 +2436,7 @@
     nmark();
     nl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; applyTsmpNav(b.dataset.n); nmark(); requestAnimationFrame(() => moveInd(document.querySelector('.tab.on'))); });
     const pick = (id, key, fn, attr) => { const el = document.getElementById(id); const m = () => el.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset[key] === document.documentElement.dataset[attr])); m(); el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fn(b.dataset[key]); m(); }); };
-    pick('blist', 'b', applyTsmpBg, 'bg'); pick('elist', 'e', applyTsmpEdge, 'edge');
+    pick('blist', 'b', applyTsmpBg, 'bg'); pick('elist', 'e', applyTsmpEdge, 'edge'); pick('slist', 's', applyTsmpSup, 'sup'); pick('qlist', 'q', applyTsmpFaq, 'faq'); pick('vlist', 'v', applyTsmpVote, 'vote');
     const hl = document.getElementById('hlist');
     const hmark = () => hl.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.h === document.documentElement.dataset.head));
     hmark();
@@ -2342,6 +3049,130 @@ const STAFF_LINKS = {
       clearTimeout(b.t); b.t = setTimeout(() => { b.innerHTML = b.dataset.icon; b.classList.remove('done'); }, 1600); });
     m.appendChild(row);
   });
+})();
+</script>
+<script>
+/* Questions designs: search filter, two-panel tabs, staff chat replies, quest book pages */
+(() => {
+  const root = document.getElementById('support'); if (!root) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const items = [...root.querySelectorAll('.faq details')];
+  items.forEach(d => { const s = d.querySelector('summary'); s.dataset.t = s.textContent; });
+  /* Build designs 2-6 from the accordion, so questions are only written once */
+  const QA = items.map(d => ({ q: d.querySelector('summary').textContent.trim(), a: d.querySelector('p') }));
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const pad = i => String(i + 1).padStart(2, '0');
+  const head = () => { const m = el('img'); m.src = 'images/poses/staff/heads/tokioo0.png?v=3'; m.alt = ''; m.loading = 'lazy'; return m; };
+  const sp0 = root.querySelector('.fq-split');
+  if (sp0) { const tl = sp0.querySelector('.fq-tabs'), pn = sp0.querySelector('.fq-pane');
+    QA.forEach((x, i) => { const b = el('button', 'fq-tab'); b.type = 'button'; b.setAttribute('role', 'tab'); b.style.setProperty('--i', i); b.append(el('span', '', pad(i)), x.q); tl.append(b);
+      const a = el('div', 'fq-ans'); a.setAttribute('role', 'tabpanel'); const big = el('b', 'fq-big', pad(i)); big.setAttribute('aria-hidden', 'true'); a.append(big, el('h3', '', x.q), x.a.cloneNode(true)); pn.append(a); }); }
+  const ch0 = root.querySelector('.fq-chat');
+  if (ch0) QA.forEach(x => { const row = el('div', 'fq-row'), ask = el('button', 'fq-ask', x.q), rep = el('div', 'fq-reply'), bub = el('div', 'fq-bub'), dots = el('span', 'fq-dots');
+    ask.type = 'button'; ask.setAttribute('aria-expanded', 'false'); rep.hidden = true; dots.setAttribute('aria-hidden', 'true'); dots.append(el('i'), el('i'), el('i'));
+    bub.append(dots, x.a.cloneNode(true)); rep.append(head(), bub); row.append(ask, rep); ch0.append(row); });
+  const bk0 = root.querySelector('.fq-book');
+  if (bk0) QA.forEach((x, i) => { const li = el('li'), b = el('button', i ? '' : 'on', x.q); b.type = 'button'; li.append(b); bk0.querySelector('.fq-toc').append(li);
+    const pg = el('div', 'fq-page' + (i ? '' : ' on')); pg.append(el('small', '', 'Page ' + (i + 1) + ' of ' + QA.length), el('h3', '', x.q), x.a.cloneNode(true)); bk0.querySelector('.fq-right').append(pg); });
+  const gd0 = root.querySelector('.fq-grid');
+  if (gd0) QA.forEach((x, i) => { const c = el('div', 'fq-card'); c.style.setProperty('--i', i); c.append(el('span', 'fq-n', pad(i)), el('h3', '', x.q), x.a.cloneNode(true)); gd0.append(c); });
+  /* Click the server IP to copy it */
+  root.addEventListener('click', e => { const b = e.target.closest('.fq-ip'); if (!b) return; e.preventDefault();
+    navigator.clipboard?.writeText(b.dataset.copy).catch(() => {}); b.classList.remove('ok'); void b.offsetWidth; b.classList.add('ok'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('ok'), 1600); });
+  const box = root.querySelector('.fq-search input'), cnt = root.querySelector('.fq-search .cnt'), none = root.querySelector('.fq-none');
+  if (box) {
+    box.addEventListener('input', () => {
+      const q = box.value.trim().toLowerCase(); let n = 0;
+      items.forEach(d => {
+        const s = d.querySelector('summary'), t = s.dataset.t, hit = !q || (t + ' ' + d.querySelector('p').textContent).toLowerCase().includes(q);
+        d.classList.toggle('fq-off', !hit); d.classList.remove('fq-in'); if (hit) { n++; void d.offsetWidth; d.classList.add('fq-in'); }
+        s.textContent = ''; const k = q ? t.toLowerCase().indexOf(q) : -1;
+        if (k < 0) s.append(t); else { const m = document.createElement('mark'); m.className = 'fq-m'; m.textContent = t.slice(k, k + q.length); const w = document.createElement('span'); w.append(t.slice(0, k), m, t.slice(k + q.length)); s.append(w); }
+      });
+      cnt.textContent = q ? n + ' of ' + items.length : items.length + ' questions';
+      none.hidden = n > 0;
+    });
+    const tips = ['Search questions…', 'Try "rank"', 'Try "join"', 'Try "free"']; let ti = 0;
+    if (!calm) setInterval(() => { if (document.documentElement.dataset.faq === 'search' && !box.value && document.activeElement !== box) box.placeholder = tips[ti = (ti + 1) % tips.length]; }, 2600);
+  }
+  const split = root.querySelector('.fq-split');
+  if (split) {
+    const tabs = [...split.querySelectorAll('.fq-tab')], ans = [...split.querySelectorAll('.fq-ans')], bar = split.querySelector('.fq-bar'); let cur = 0;
+    const place = () => { const t = tabs[cur]; bar.style.transform = 'translateY(' + t.offsetTop + 'px)'; bar.style.height = t.offsetHeight + 'px'; };
+    const set = i => { cur = i; tabs.forEach((t, j) => { t.classList.toggle('on', j === i); t.setAttribute('aria-selected', j === i); }); ans.forEach((a, j) => a.classList.toggle('on', j === i)); place(); const st = split.querySelector('.fq-stub span'); if (st) { st.textContent = 'Q.' + pad(i); st.classList.remove('pop'); void st.offsetWidth; st.classList.add('pop'); } };
+    tabs.forEach((t, i) => t.addEventListener('click', () => { set(i); if (matchMedia('(max-width: 860px)').matches) split.querySelector('.fq-pane').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); }));
+    new MutationObserver(() => requestAnimationFrame(place)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-faq'] });
+    addEventListener('hashchange', () => setTimeout(place, 60)); addEventListener('resize', place);
+    set(0); setTimeout(place, 300);
+  }
+  root.querySelectorAll('.fq-ask').forEach(b => b.addEventListener('click', () => {
+    const r = b.nextElementSibling;
+    if (!r.hidden) { r.hidden = true; b.setAttribute('aria-expanded', 'false'); return; }
+    r.hidden = false; b.setAttribute('aria-expanded', 'true'); r.classList.remove('done');
+    clearTimeout(r._t); r._t = setTimeout(() => r.classList.add('done'), calm ? 0 : 900);
+  }));
+  const book = root.querySelector('.fq-book');
+  if (book) {
+    const bs = [...book.querySelectorAll('.fq-toc button')], ps = [...book.querySelectorAll('.fq-page')];
+    bs.forEach((b, i) => b.addEventListener('click', () => { bs.forEach((x, j) => x.classList.toggle('on', j === i)); ps.forEach((p, j) => p.classList.toggle('on', j === i)); }));
+  }
+})();
+</script>
+<script>
+/* Vote page: tick sites on this device for 24 hours (all designs share this), top voters, design extras */
+(() => {
+  const pg = document.getElementById('vote'); if (!pg) return;
+  const KEY = 'tsmp-votes', DAY = 864e5;
+  let st = {}; try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  const ids = [...new Set([...pg.querySelectorAll('[data-site]')].map(e => e.dataset.site))], seg = [...pg.querySelectorAll('#v-seg i')];
+  const fmt = ms => { const t = Math.max(1, Math.ceil(ms / 6e4)), h = Math.floor(t / 60), m = t % 60; return h ? h + 'h ' + m + 'm' : m + 'm'; };
+  function paint() {
+    const now = Date.now(); let n = 0;
+    ids.forEach(id => { const t = st[id], left = t ? t + DAY - now : 0, on = left > 0; if (on) n++;
+      pg.querySelectorAll('[data-site="' + id + '"]').forEach(el => { el.classList.toggle('done', on);
+        el.querySelectorAll('.v-when').forEach(w => { w.textContent = on ? (w.dataset.on || 'Vote again in {t}').replace('{t}', fmt(left)) : (w.dataset.off != null ? w.dataset.off : 'Ready to vote'); }); }); });
+    pg.querySelectorAll('.v-count').forEach(c => c.textContent = n);
+    pg.style.setProperty('--vp', n / ids.length); seg.forEach((i, k) => i.classList.toggle('on', k < n));
+    pg.querySelectorAll('.sc-dots i').forEach((i, k) => i.classList.toggle('on', k < n)); pg.classList.toggle('full', n === ids.length);
+  }
+  pg.addEventListener('click', e => { const a = e.target.closest('a.v-link'); if (!a) return; const el = a.closest('[data-site]'); if (!el) return;
+    st[el.dataset.site] = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (err) {}
+    const q = a.closest('.qd-item'); if (q) { q.classList.remove('pop'); void q.offsetWidth; q.classList.add('pop'); }
+    setTimeout(paint, 250); });
+  paint(); setInterval(paint, 60000);
+  const hb = pg.querySelector('.hb-bar');
+  if (hb) { const slots = [...hb.querySelectorAll('.hb-slot')], nm = pg.querySelector('.hb-name');
+    const sel = i => { hb.style.setProperty('--sel', i); const s = slots[i]; nm.firstChild.textContent = s.dataset.name + (s.classList.contains('done') ? ' · voted' : ' · click to vote'); nm.classList.remove('show'); void nm.offsetWidth; nm.classList.add('show'); };
+    slots.forEach((s, i) => { s.addEventListener('mouseenter', () => sel(i)); s.addEventListener('focus', () => sel(i)); }); }
+  const top = pg.querySelector('.v-top'), rows = ((window.TSMP_LB || {}).votes || []).slice(0, 5);
+  rows.forEach((r, i) => { const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('b'), c = document.createElement('em');
+    a.textContent = i + 1; b.textContent = r[0]; c.textContent = r[1] + ' votes'; li.append(a, b, c); top.append(li); });
+  if (!rows.length) top.closest('.v-box').hidden = true;
+  /* podium */
+  const pod = pg.querySelector('.vb-pod'), rest = pg.querySelector('.vb-rest');
+  const head = (name, px) => { const im = document.createElement('img'); im.src = 'https://mc-heads.net/avatar/' + encodeURIComponent(name) + '/' + px; im.alt = ''; im.loading = 'lazy';
+    im.onerror = () => { const s = document.createElement('span'); s.textContent = name.replace(/^[._]+/, '').charAt(0).toUpperCase(); im.replaceWith(s); }; return im; };
+  if (pod && rows.length) {
+    const tiers = [{ h: '110px', c: 'var(--gold)' }, { h: '84px', c: '#AEB7C2' }, { h: '64px', c: '#B08D57' }];
+    [1, 0, 2].forEach((k, j) => { const r = rows[k]; if (!r) return; const p = document.createElement('div'); p.className = 'vb-p' + (k === 0 ? ' first' : ''); p.style.cssText = '--i:' + j + ';--h:' + tiers[k].h + ';--c:' + tiers[k].c;
+      const av = document.createElement('span'); av.className = 'vb-av'; av.append(head(r[0], 100));
+      if (k === 0) av.insertAdjacentHTML('beforeend', '<svg class="vb-crown" viewBox="0 0 10 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#F2C14E" d="M0 1h1v1h1v1h1V1h1V0h2v1h1v2h1V2h1V1h1v6H0z"/><path fill="#c9921c" d="M0 6h10v1H0z"/><path fill="#E8553A" d="M4 4h2v1H4z"/></svg>');
+      const b = document.createElement('b'), em = document.createElement('em'), bar = document.createElement('span'), num = document.createElement('i');
+      b.textContent = r[0]; em.textContent = r[1] + ' votes'; bar.className = 'vb-bar'; num.textContent = k + 1; bar.append(num); p.append(av, b, em, bar); pod.append(p); });
+    rows.slice(3, 5).forEach((r, i) => { const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('b'), c = document.createElement('em');
+      a.textContent = '#' + (i + 4); b.textContent = r[0]; c.textContent = r[1] + ' votes'; li.append(a, head(r[0], 52), b, c); rest.append(li); });
+  } else if (pod) pod.closest('.vb-card').hidden = true;
+  /* pinata: every click shakes it and throws confetti, every 5th hit pops rewards out */
+  const pn = pg.querySelector('.vb-pinata');
+  if (pn) { const box = pn.closest('.vb-party'), hint = box.querySelector('.vb-hint'), cols = ['#ff6bb5', '#ffd23f', '#3ec9f0', '#5fd38d', '#9a7bea'], loot = ['images/items/gold_ingot.png', 'images/items/kunai.png', 'images/items/voting_key.svg'];
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let hits = 0;
+    pn.addEventListener('click', () => { hits++; const big = hits % 5 === 0;
+      hint.textContent = big ? 'Pop! Now imagine 150 votes' : 'Hits ' + (hits % 5) + ' / 5';
+      if (calm) return; pn.classList.remove('hit'); void pn.offsetWidth; pn.classList.add('hit');
+      const r = pn.getBoundingClientRect(), b = box.getBoundingClientRect(), x0 = r.left - b.left + r.width / 2, y0 = r.top - b.top + r.height * .6;
+      for (let i = 0; i < (big ? 30 : 12); i++) { const it = big && i % 3 === 0, s = document.createElement(it ? 'img' : 'i'); if (it) { s.src = loot[i % 3]; s.alt = ''; } else s.style.background = cols[i % 5];
+        s.className = 'vb-bit'; s.style.left = x0 + 'px'; s.style.top = y0 + 'px'; s.style.setProperty('--x', (Math.random() * 260 - 130).toFixed(0) + 'px'); s.style.setProperty('--y', -(Math.random() * 100 + 40).toFixed(0) + 'px'); s.style.setProperty('--r', (Math.random() * 720 - 360).toFixed(0) + 'deg');
+        box.append(s); setTimeout(() => s.remove(), 1300); } }); }
 })();
 </script>
 </body>

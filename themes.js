@@ -90,7 +90,34 @@ window.applyTsmpEdge = function (e) {
   try { localStorage.setItem("tsmp-edge", e); } catch (err) {}
 };
 
+window.applyTsmpSup = function (s) {
+  if (!["cards", "hub", "rows", "pixel", "color", "chat", "terminal", "flip", "tickets", "orb", "scenes"].includes(s)) s = "orb";
+  document.documentElement.dataset.sup = s;
+  try { localStorage.setItem("tsmp-sup", s); } catch (err) {}
+};
+
+window.applyTsmpVote = function (v) {
+  if (!["cards", "hotbar", "stamp", "quest", "chat", "signs"].includes(v)) v = "stamp";
+  document.documentElement.dataset.vote = v;
+  try { localStorage.setItem("tsmp-vote", v); } catch (err) {}
+};
+
+window.applyTsmpFaq = function (q) {
+  if (!["plain", "search", "split", "chat", "book", "grid"].includes(q)) q = "split";
+  document.documentElement.dataset.faq = q;
+  try { localStorage.setItem("tsmp-faq", q); } catch (err) {}
+};
+
 (function () {
+  let fq = new URLSearchParams(location.search).get("faq");
+  if (!fq) try { fq = localStorage.getItem("tsmp-faq"); } catch (e) {}
+  if (document.currentScript && !document.currentScript.dataset.noApply) applyTsmpFaq(fq);
+  let sp = new URLSearchParams(location.search).get("sup");
+  if (!sp) try { sp = localStorage.getItem("tsmp-sup"); } catch (e) {}
+  if (document.currentScript && !document.currentScript.dataset.noApply) applyTsmpSup(sp);
+  let vt = new URLSearchParams(location.search).get("vote");
+  if (!vt) try { vt = localStorage.getItem("tsmp-vote"); } catch (e) {}
+  if (document.currentScript && !document.currentScript.dataset.noApply) applyTsmpVote(vt);
   let bg = new URLSearchParams(location.search).get("bg");
   if (!bg) try { bg = localStorage.getItem("tsmp-bg"); } catch (e) {}
   if (document.currentScript && !document.currentScript.dataset.noApply) applyTsmpBg(bg);
