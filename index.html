@@ -6,7 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tokyo Core SMP</title>
 <meta name="description" content="Tokyo Core SMP: a public, peaceful economy SMP with Java + Bedrock crossplay. Leaderboards, events, staff, ranks and rules. Join at play.tokyocoresmp.xyz">
-<link rel="icon" href="images/tsmp-logo-s1-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="images/tsmp-tc-icon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="images/tsmp-tc-icon-64.png">
+<link rel="apple-touch-icon" href="images/tsmp-tc-icon-180.png">
 <script src="themes.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Press+Start+2P&family=Pixelify+Sans:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
@@ -42,8 +44,9 @@
   /* top bar: 3 equal columns so the tabs sit exactly in the middle of the page */
   .top { position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
   .top .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 20px; height: 68px; }
-  .brand { justify-self: start; display: flex; align-items: center; gap: 12px; font: 700 16px/1 Rubik, system-ui, sans-serif; white-space: nowrap; }
-  .brand img { width: 34px; height: 34px; image-rendering: pixelated; }
+  .brand { justify-self: start; display: flex; align-items: center; gap: 9px; font: 700 16px/1 Rubik, system-ui, sans-serif; white-space: nowrap; }
+  .brand img { width: auto; height: 24px; image-rendering: auto; translate: 0 -5.1%; }
+  @media (max-width: 480px) { .brand { gap: 6px; font-size: 14px; } .brand img { height: 21px; } }
   .brand b { color: var(--sec); font-weight: 700; }
   .tabs { justify-self: center; position: relative; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
   .tab-ind { position: absolute; top: 4px; left: 0; height: calc(100% - 8px); border-radius: 10px; background: var(--accent); box-shadow: 0 0 18px -4px var(--glow); transition: transform .34s var(--ease), width .34s var(--ease); pointer-events: none; }
@@ -110,7 +113,7 @@
     [data-nav="twotier"] .strip .ev:hover, [data-nav="twotier"] .strip .sl a:hover { text-decoration: underline; }
     [data-nav="twotier"] .strip .sl { justify-self: end; display: flex; gap: 20px; }
     [data-nav="twotier"] .top .bar { height: 72px; }
-    [data-nav="twotier"] .brand { gap: 12px; font-size: 18px; } [data-nav="twotier"] .brand img { width: 40px; height: 40px; }
+    [data-nav="twotier"] .brand { gap: 12px; font-size: 18px; } [data-nav="twotier"] .brand img { width: auto; height: 27px; }
     [data-nav="twotier"] .tabs { background: none; border: 0; padding: 0; gap: 4px; }
     [data-nav="twotier"] .tab { border-radius: 999px; padding: 0 16px; }
     [data-nav="twotier"] .tab:hover { background: var(--card2); }
@@ -1959,7 +1962,7 @@
 <header class="top">
   <div class="strip"><div class="wrap"><button class="copy-ip" type="button"><i></i>play.tokyocoresmp.xyz <small>Click to copy</small></button><a class="ev" href="#news">Christmas event is live now →</a><span class="sl"><a href="https://www.tiktok.com/@mateotoki" target="_blank" rel="noopener">TikTok</a><a href="https://discord.gg/tokyocoresmp" target="_blank" rel="noopener">Discord</a></span></div></div>
   <div class="wrap bar">
-    <a class="brand" href="#home"><img src="images/tsmp-logo-s1-icon.png" alt="">Tokyo Core SMP</a>
+    <a class="brand" href="#home"><img src="images/tsmp-tc-logo.gif" alt="">Tokyo Core SMP</a>
     <span class="ttl" id="ttl" aria-hidden="true"></span>
     <nav class="tabs" id="tabs">
       <span class="tab-ind" id="tab-ind"></span>
