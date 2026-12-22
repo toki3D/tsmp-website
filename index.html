@@ -2112,13 +2112,17 @@
     <div class="page-head" data-mark="NEWS" style="--img:url(images/poster-xmas-sale.jpg)"><div class="eyebrow">News</div><h1>Events &amp; Announcements</h1><p>What's happening on the server right now.</p></div>
     <div class="filters" id="news-filters"><i class="fpill" aria-hidden="true"></i><button class="on" data-f="all">All</button><button data-f="event">Events</button><button data-f="ann">Announcements</button></div>
     <div class="posts" id="posts">
-      <article class="card hov post wide" data-k="event"><img src="images/poster-xmas-sale.jpg" alt=""><div class="b"><div class="meta"><span class="tag event">Event</span>Dec 2026</div><h3>Christmas Sale &amp; Crabmas</h3><p>Up to 25% off ranks, crates and pets, plus the Crabmas fishing event. Limited time only.</p></div></article>
+      <article class="card hov post wide" data-k="event" data-snow data-big-until="2027-01-03T00:00:00+08:00"><img src="images/poster-xmas-sale.jpg" alt=""><div class="b"><div class="meta"><span class="tag event">Event</span>Dec 2026</div><h3>Christmas Sale &amp; Crabmas</h3><p>Up to 25% off ranks, crates and pets, plus the Crabmas fishing event. Limited time only.</p></div></article>
+      <article class="card hov post is-new" data-k="ann"><img src="images/poster-nabiyahh.jpg" alt=""><div class="b"><div class="meta"><span class="tag ann">Announcement</span>Dec 2026</div><h3>New streamer: Nabiyahh</h3><p>Welcome Nabiyahh to the streamer team. Find her on TikTok at @_cookieepotieee.</p></div></article>
       <article class="card hov post has-anim" data-k="event"><div class="pmedia"><img src="images/poster-f1.jpg" alt=""><video src="videos/edit-f1-race.mp4" poster="images/poster-f1.jpg" muted loop playsinline preload="none"></video><span class="pchip"><i class="pp" aria-hidden="true"><b></b><b></b></i><span class="pl">Watch the edit</span></span></div><div class="b"><div class="meta"><span class="tag event">Event</span>Season 1</div><h3>F1 Boat Racing</h3><p>Our first event! Race boats on ice tracks, draft behind rivals for a speed boost, and climb the ranked divisions from Bronze up.</p></div></article>
       <article class="card hov post" data-k="ann"><img src="images/poster-newstreamer.jpg" alt=""><div class="b"><div class="meta"><span class="tag ann">Announcement</span>Season 1</div><h3>New streamer: Riri Bunny_</h3><p>Welcome Riri to the streamer team. Find her on TikTok at @milklvrr.</p></div></article>
       <article class="card hov post" data-k="ann"><img src="images/tsmp-100players.jpg" alt=""><div class="b"><div class="meta"><span class="tag ann">Announcement</span>Month 1</div><h3>100+ players online</h3><p>We passed 100 players in our very first month. Thank you all!</p></div></article>
       <article class="card hov post has-anim" data-k="event"><div class="pmedia"><img src="images/poster-kragan.jpg" alt=""><video src="videos/blender-boss.mp4" poster="videos/blender-boss.jpg" muted loop playsinline preload="none"></video><span class="pchip"><i class="pp" aria-hidden="true"><b></b><b></b></i><span class="pl">Watch animation</span></span></div><div class="b"><div class="meta"><span class="tag event">Event</span>Season 1</div><h3>Warlord Kragan awakens</h3><p>Team up to take down the new boss.</p></div></article>
       <article class="card hov post has-anim" data-k="ann"><div class="pmedia"><img src="images/poster-nether.jpg" alt=""><video src="videos/edit-nether-teaser.mp4" poster="videos/edit-nether-teaser.jpg" muted loop playsinline preload="none"></video><span class="pchip"><i class="pp" aria-hidden="true"><b></b><b></b></i><span class="pl">Watch animation</span></span></div><div class="b"><div class="meta"><span class="tag ann">Announcement</span>Season 1</div><h3>The Nether is open</h3><p>Head through the Nether portal at spawn.</p></div></article>
     </div>
+    <script>/* Christmas Sale stays the big story until Jan 2 (Manila time), then the newest post takes its place */
+    (() => { const b = document.querySelector("#posts .post[data-big-until]"), n = document.querySelector("#posts .post.is-new");
+      if (b && n && Date.now() >= Date.parse(b.dataset.bigUntil)) { b.classList.remove("wide"); n.classList.add("wide"); n.parentNode.prepend(n); } })();</script>
   </section>
 
   <section class="page" id="leaderboards">
@@ -3069,12 +3073,11 @@
 /* News animations: NEW badge, light sweep + snow on the big story, tilt toward the mouse */
 (() => {
   const posts = [...document.querySelectorAll('#posts .post')]; if (!posts.length) return;
-  const meta = posts[0].querySelector('.meta');
-  if (meta) meta.insertAdjacentHTML('afterbegin', '<span class="nw-new">NEW</span>');
+  new Set([posts[0], ...posts.filter(p => p.classList.contains('is-new'))]).forEach(p => { const meta = p.querySelector('.meta'); if (meta) meta.insertAdjacentHTML('afterbegin', '<span class="nw-new">NEW</span>'); });
   const big = document.querySelector('#posts .post.wide');
   if (big) {
     let f = ''; for (let k = 0; k < 22; k++) f += '<i style="--x:' + (Math.random() * 100).toFixed(1) + '%;--s:' + (2 + Math.random() * 3).toFixed(1) + 'px;--d:' + (6 + Math.random() * 7).toFixed(1) + 's;--dl:' + (-Math.random() * 12).toFixed(1) + 's;--dx:' + (Math.random() * 40 - 20).toFixed(0) + 'px;--o:' + (.35 + Math.random() * .5).toFixed(2) + '"></i>';
-    big.insertAdjacentHTML('beforeend', '<i class="nw-sh" aria-hidden="true"></i><i class="nw-snow" aria-hidden="true">' + f + '</i>');
+    big.insertAdjacentHTML('beforeend', '<i class="nw-sh" aria-hidden="true"></i>' + (big.dataset.snow !== undefined ? '<i class="nw-snow" aria-hidden="true">' + f + '</i>' : ''));   // snow only on the Christmas story
   }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
   posts.forEach(p => {
@@ -3262,7 +3265,12 @@ const STAFF_LINKS = {
   if (!rows.length) top.closest('.v-box').hidden = true;
   /* podium */
   const pod = pg.querySelector('.vb-pod'), rest = pg.querySelector('.vb-rest');
-  const head = (name, px) => { const im = document.createElement('img'); im.src = 'https://mc-heads.net/avatar/' + encodeURIComponent(name) + '/' + px; im.alt = ''; im.loading = 'lazy';
+  const head = (name, px) => { const im = document.createElement('img'); im.alt = ''; im.loading = 'lazy';
+    const own = (window.TSMP_SKINS || {})[name];   // saved skin (same one the leaderboard uses): draw its face + hat layer
+    if (own === undefined) im.src = 'https://mc-heads.net/avatar/' + encodeURIComponent(name) + '/' + px;
+    else { const sk = new Image(); sk.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
+      x.drawImage(sk, 8, 8, 8, 8, 0, 0, 64, 64); x.drawImage(sk, 40, 8, 8, 8, 0, 0, 64, 64); im.src = c.toDataURL(); };
+      sk.onerror = () => im.dispatchEvent(new Event('error')); sk.src = 'images/skins/lb/' + (own === 2 ? 'steve' : name.toLowerCase()) + '.png'; }
     im.onerror = () => { const s = document.createElement('span'); s.textContent = name.replace(/^[._]+/, '').charAt(0).toUpperCase(); im.replaceWith(s); }; return im; };
   if (pod && rows.length) {
     const tiers = [{ h: '110px', c: 'var(--gold)' }, { h: '84px', c: '#AEB7C2' }, { h: '64px', c: '#B08D57' }];
