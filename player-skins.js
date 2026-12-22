@@ -1,3 +1,5 @@
-// Skins players picked in game (SkinsRestorer on the server), saved in images/skins/lb/NAME.png (lowercase).
-// 1 = slim arms. Players not listed fall back to mc-heads.net. Read from the server on 2026-12-20.
-window.TSMP_SKINS = {"_ISDA":0,"Franxsy":1,"1mcnil":1,"ravixoxo":0,"woonugh":1,"Lebby_67":1,"cleff":1,"Levius":1,"Yel_":1,"_Ulquiorra_":1,"EightyPour":1,"Ax3mania":1,"EggStream":0,"PATHETIQUES":0,"Sev_":1,"Fl_m":0,"Paynee":0,"Smike03":0,"Canona":1,"siyen":0,"luriels":1,"Khianz":1,"Makaizu":1,"MelodyEN":1,"TIGERNGANI":0,"Orion3404":1,"Tokiii1":0,"xDelta":1,"MrGh0st1y":0,"VryyVenn":0,"YukiKaide":1};
+// Skins players use in game, saved in images/skins/lb/NAME.png (lowercase).
+// From SkinsRestorer on the server (read 2026-12-20), else their official Minecraft skin (saved 2026-12-22).
+// 0 = classic arms, 1 = slim arms, 2 = no custom skin in game (cracked/Bedrock), shows steve.png.
+// Players not listed fall back to mc-heads.net.
+window.TSMP_SKINS = {"_ISDA":0,"Franxsy":1,"1mcnil":1,"ravixoxo":0,"woonugh":1,"Lebby_67":1,"cleff":1,"Levius":1,"Yel_":1,"_Ulquiorra_":1,"EightyPour":1,"Ax3mania":1,"EggStream":0,"PATHETIQUES":0,"Sev_":1,"Fl_m":0,"Paynee":0,"Smike03":0,"Canona":1,"siyen":0,"luriels":1,"Khianz":1,"Makaizu":1,"MelodyEN":1,"TIGERNGANI":0,"Orion3404":1,"Tokiii1":0,"xDelta":1,"MrGh0st1y":0,"VryyVenn":0,"YukiKaide":1,"AxieKothh":1,"Chiseiii":1,"ItsXan_":1,"Ittomi":1,"Jekssih":1,"JoshuaDisgrasya":0,"MONSTERMIND4":0,"MashedPotato0":0,"Shaunncy":1,"Sykee3":0,"TMineDA":1,"Teously":1,"_Azel27":1,"bmoclient":0,"da1nonly_bel":0,"mcfluryyyyyy":0,"xukasa_":1,"Jiswa":2,"michael":2,"Art_Hour":2,"FarmerPriest":2,".masterMPE1793":2};

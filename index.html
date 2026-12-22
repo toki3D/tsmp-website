@@ -2828,7 +2828,7 @@
     const v = new skinview3d.SkinViewer({ canvas: cv, width: w, height: h });
     cv.classList.add("sk"); v.playerObject.visible = false;
     const own = (window.TSMP_SKINS || {})[name];   // the skin they use in game (from SkinsRestorer), else their Mojang skin
-    Promise.resolve(own !== undefined ? v.loadSkin("images/skins/lb/" + name.toLowerCase() + ".png", { model: own ? "slim" : "default" }) : v.loadSkin("https://mc-heads.net/skin/" + name)).catch(() => {}).finally(() => { v.playerObject.visible = true; cv.classList.remove("sk"); });
+    Promise.resolve(own !== undefined ? v.loadSkin("images/skins/lb/" + (own === 2 ? "steve" : name.toLowerCase()) + ".png", { model: own === 1 ? "slim" : "default" }) : v.loadSkin("https://mc-heads.net/skin/" + name)).catch(() => {}).finally(() => { v.playerObject.visible = true; cv.classList.remove("sk"); });
     v.renderer.setClearColor(0x000000, 0);
     v.controls.enableZoom = false; v.controls.enablePan = false; v.controls.enableRotate = false;
     if (badge) { v.zoom = .95; v.camera.position.set(14, 6, 42); v.controls.target.set(0, 0, 0); }
