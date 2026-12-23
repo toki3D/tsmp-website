@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>if(location.hostname.endsWith("github.io"))location.replace("https://www.tokyocoresmp.com/"+location.search+location.hash)</script>
-<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(!sessionStorage.getItem("tsmp-intro")||new URLSearchParams(location.search).has("intro"))){document.documentElement.classList.add("ti-cover","ti-lock");new Image().src="images/tsmp-tc-logo-source.gif"}}catch(e){}</script>
+<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(!sessionStorage.getItem("tsmp-intro")||new URLSearchParams(location.search).has("intro"))){document.documentElement.classList.add("ti-cover","ti-lock");new Image().src="images/tsmp-tc-logo-intro.webp"}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tokyo Core SMP</title>
 <meta name="description" content="Tokyo Core SMP: a public, peaceful economy SMP with Java + Bedrock crossplay. Leaderboards, events, staff, ranks and rules. Join at play.tokyocoresmp.xyz">
@@ -2033,7 +2033,7 @@
   html.ti-cover::before { content: ""; position: fixed; inset: 0; z-index: 10000; background: #0b0b0b; }
   html.ti-lock, html.ti-lock body { overflow: hidden; }
   #ti { --ti-bg: #0b0b0b; --ti-wine: #9f2338; --ti-sec: #d6bc8e; --at: .98s;
-    --ti-out: cubic-bezier(.22,1,.36,1); --ti-in: cubic-bezier(.55,0,.78,.3); --ti-io: cubic-bezier(.65,0,.35,1);
+    --ti-out: cubic-bezier(.22,1,.36,1); --ti-in: cubic-bezier(.11,0,.5,0); --ti-io: cubic-bezier(.65,0,.35,1);
     position: fixed; inset: 0; z-index: 10000; overflow: hidden; }
   #ti.open { pointer-events: none; }
   #ti.skip { opacity: 0; transition: opacity .35s var(--ti-in); }
@@ -2042,7 +2042,7 @@
   @keyframes tiGone { to { opacity: 0; } }
   #ti .ti-cam { position: absolute; inset: 0; animation: tiShake .34s var(--ti-out) calc(var(--at) + .06s); }
   @keyframes tiShake { 0% { translate: 0 0; } 12% { translate: 6px -4px; } 30% { translate: -5px 3px; } 50% { translate: 3px 2px; } 70% { translate: -2px -1px; } 85% { translate: 1px 0; } 100% { translate: 0 0; } }
-  #ti .ti-side { position: absolute; inset: -20px; background: radial-gradient(70% 60% at 50% 50%, #16110f, var(--ti-bg) 70%); animation: none .9s var(--ti-in) 1.25s forwards; }
+  #ti .ti-side { position: absolute; inset: -20px; background: radial-gradient(70% 60% at 50% 50%, #16110f, var(--ti-bg) 70%); animation: none .9s var(--ti-in) 1.18s forwards; }
   @keyframes tiSideA { to { transform: translate(var(--ax), var(--ay)) rotate(-3deg); } }
   @keyframes tiSideB { to { transform: translate(calc(var(--ax) * -1), calc(var(--ay) * -1)) rotate(3deg); } }
   #ti .ti-edge { position: absolute; left: 50%; top: 50%; width: 170vmax; height: 4px; margin: -2px 0 0 -85vmax; transform: rotate(var(--ang)); opacity: 0;
@@ -2089,12 +2089,12 @@
 </style>
 </head>
 <body>
-<script>/* Opening intro "Blade & embers": waits for the logo (max 1.2 s) behind a black cover, plays once per visit, any click or key skips */
+<script>/* Opening intro "Blade & embers": waits for the logo (max 2.5 s) behind a black cover, plays once per visit, any click or key skips */
 (() => {
   const R = document.documentElement;
   if (!R.classList.contains("ti-cover")) return;
   try { sessionStorage.setItem("tsmp-intro", "1"); } catch (e) {}
-  const TC = "images/tsmp-tc-logo-source.gif";
+  const TC = "images/tsmp-tc-logo-intro.webp";
   const KATANA = `<svg viewBox="0 0 50 6" shape-rendering="crispEdges"><rect x="0" y="2" width="12" height="2" fill="#2a1418"/>`
     + [1, 4, 7, 10].map(x => `<rect x="${x}" y="2" width="1" height="1" fill="#c9a06a"/><rect x="${x + 1}" y="3" width="1" height="1" fill="#c9a06a"/>`).join("")
     + `<rect x="12" y="0" width="2" height="6" fill="#d6bc8e"/><rect x="12" y="0" width="1" height="6" fill="#f3dcb4"/><rect x="14" y="2" width="3" height="2" fill="#b39466"/>`
@@ -2148,7 +2148,7 @@
   };
   const img = new Image(); img.onload = img.onerror = start; img.src = TC;
   if (img.complete) start();
-  setTimeout(start, 1200);
+  setTimeout(start, 2500);
 })();
 </script>
 
