@@ -2042,7 +2042,7 @@
   @keyframes tiGone { to { opacity: 0; } }
   #ti .ti-cam { position: absolute; inset: 0; animation: tiShake .34s var(--ti-out) calc(var(--at) + .06s); }
   @keyframes tiShake { 0% { translate: 0 0; } 12% { translate: 6px -4px; } 30% { translate: -5px 3px; } 50% { translate: 3px 2px; } 70% { translate: -2px -1px; } 85% { translate: 1px 0; } 100% { translate: 0 0; } }
-  #ti .ti-side { position: absolute; inset: -20px; background: radial-gradient(70% 60% at 50% 50%, #16110f, var(--ti-bg) 70%); animation: none .9s var(--ti-in) 1.18s forwards; }
+  #ti .ti-side { position: absolute; inset: -20px; background: radial-gradient(70% 60% at 50% 50%, #16110f, var(--ti-bg) 70%); animation: .9s var(--ti-in) 1.18s forwards; }
   @keyframes tiSideA { to { transform: translate(var(--ax), var(--ay)) rotate(-3deg); } }
   @keyframes tiSideB { to { transform: translate(calc(var(--ax) * -1), calc(var(--ay) * -1)) rotate(3deg); } }
   #ti .ti-edge { position: absolute; left: 50%; top: 50%; width: 170vmax; height: 4px; margin: -2px 0 0 -85vmax; transform: rotate(var(--ang)); opacity: 0;
@@ -2086,6 +2086,21 @@
   #ti .ti-blade svg { position: absolute; width: 250px; height: 30px; margin: -15px 0 0 -125px; transform: translateX(-80vmax); opacity: var(--o, 1);
     animation: tiFly .26s var(--ti-io) calc(var(--at) - .02s + var(--lag, 0s)) forwards; filter: drop-shadow(0 0 8px rgba(255,248,234,.75)); }
   @keyframes tiFly { 0% { transform: translateX(-80vmax); } 99% { opacity: var(--o, 1); } 100% { transform: translateX(80vmax); opacity: 0; } }
+  /* Impact frames ("Ink", toned down): two quick manga frames the instant the blade lands, a light one then a dark one (about 45 ms each),
+     slightly see-through with thin speed lines. These are the one deliberate exception to the easing rule: an impact frame has to snap
+     on and off, a fade would turn it into a blur. Only one light/dark flip, well under the 3-flashes-a-second safety limit. */
+  #ti .ti-imp { position: absolute; inset: 0; z-index: 9; pointer-events: none; }
+  #ti .ti-fr { position: absolute; inset: 0; overflow: hidden; opacity: 0; background: var(--bg); }
+  #ti .ti-fa { --bg: #e8dfcf; --fg: #1a1614; --sil: brightness(0) invert(.09); --op: .82; animation: tiHold .045s linear calc(var(--at) + .12s); }
+  #ti .ti-fb { --bg: #0b0b0b; --fg: #e8dfcf; --sil: brightness(0) invert(.9); --op: .85; animation: tiHold .045s linear calc(var(--at) + .165s); }
+  @keyframes tiHold { from, to { opacity: var(--op); } }
+  #ti .ti-lines { position: absolute; inset: -25%;
+    background: repeating-conic-gradient(from 2deg, var(--fg) 0 .3deg, transparent .3deg 6deg), repeating-conic-gradient(from 0deg, var(--fg) 0 1deg, transparent 1deg 15deg);
+    -webkit-mask-image: radial-gradient(circle, transparent 140px, #000 340px); mask-image: radial-gradient(circle, transparent 140px, #000 340px); }
+  #ti .ti-bar { position: absolute; left: 50%; top: 50%; width: 170vmax; height: 8px; margin: -4px 0 0 -85vmax; transform: rotate(var(--ang)); background: var(--fg); clip-path: polygon(0 50%, 50% 0, 100% 50%, 50% 100%); }
+  #ti .ti-clone, #ti .ti-clone * { animation: none !important; }
+  #ti .ti-clone { filter: var(--sil); }
+  #ti .ti-clone .ti-mk { filter: none; transform: scale(1.05); }
 </style>
 </head>
 <body>
@@ -2132,6 +2147,8 @@
     h += `<i class="ti-slash"></i><i class="ti-flash"></i><i class="ti-shock"></i>${sp}<i class="ti-glint" style="left:${gx}px;top:${gy.toFixed(0)}px">${GLINT}</i>`
       + `<div class="ti-blade">${[[.12, .075], [.25, .05], [.45, .025]].map(([op, l]) => `<span style="--o:${op};--lag:${l}s">${KATANA}</span>`).join("")}${KATANA}</div></div>`
       + `<div class="ti-float">${embers(phone ? 8 : 16, 70, 40)}${petals(phone ? 9 : 18)}</div>`;
+    const frame = c => `<div class="ti-fr ${c}"><i class="ti-lines"></i><i class="ti-bar"></i><div class="ti-ctr ti-logo ti-clone"><img class="ti-mk" src="${TC}" alt=""><span class="ti-tag">${name}</span></div></div>`;
+    h += `<div class="ti-imp">${frame("ti-fa")}${frame("ti-fb")}</div>`;
     el.innerHTML = h;
     return el;
   };
@@ -2140,9 +2157,11 @@
   const start = () => {
     if (started) return; started = true;
     const el = build(); document.body.prepend(el); R.classList.remove("ti-cover");
+    const SP = Math.min(1, Math.max(.05, +new URLSearchParams(location.search).get("speed") || 1));   /* ?speed=.25 plays the intro in slow motion (for testing) */
+    if (SP < 1) el.getAnimations({ subtree: true }).forEach(a => a.playbackRate = SP);
     const done = () => { removeEventListener("pointerdown", skip); removeEventListener("keydown", skip); el.remove(); };
-    const t1 = setTimeout(() => { el.classList.add("open"); R.classList.remove("ti-lock"); }, 1300);
-    const t2 = setTimeout(done, 3300);
+    const t1 = setTimeout(() => { el.classList.add("open"); R.classList.remove("ti-lock"); }, 1300 / SP);
+    const t2 = setTimeout(done, 3300 / SP);
     function skip() { clearTimeout(t1); clearTimeout(t2); el.classList.add("open", "skip"); R.classList.remove("ti-lock"); setTimeout(done, 400); }
     addEventListener("pointerdown", skip); addEventListener("keydown", skip);
   };
