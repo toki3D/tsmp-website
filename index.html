@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>if(location.hostname.endsWith("github.io"))location.replace("https://www.tokyocoresmp.com/"+location.search+location.hash)</script>
+<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(!sessionStorage.getItem("tsmp-intro")||new URLSearchParams(location.search).has("intro"))){document.documentElement.classList.add("ti-cover","ti-lock");new Image().src="images/tsmp-tc-logo-source.gif"}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tokyo Core SMP</title>
 <meta name="description" content="Tokyo Core SMP: a public, peaceful economy SMP with Java + Bedrock crossplay. Leaderboards, events, staff, ranks and rules. Join at play.tokyocoresmp.xyz">
@@ -2021,9 +2022,135 @@
   .soc button.done { color: var(--c, var(--sec)); border-color: var(--c, var(--sec)); }
   .soc button::after { content: "Copied " attr(data-copy); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translate(-50%, 4px); white-space: nowrap; padding: 5px 9px; border-radius: 8px; background: var(--card2); border: 1px solid var(--c, var(--sec)); color: var(--text); font: 600 12px Rubik, system-ui, sans-serif; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s var(--ease); }
   .soc button.done::after { opacity: 1; transform: translate(-50%, 0); }
+  /* ===== Opening intro "Blade & embers" (first visit in a session; any click or key skips; ?intro replays)
+     embers + sakura petals, the TC logo pops in and its name drops in, a glint, a pixel katana flies along the cut,
+     shake + flash + sparks + shock ring, then the two halves slide apart with glowing edges.
+     Easing rule used here:
+       ease-out    (--ti-out)  things that APPEAR or burst out: logo, glow, letters, glint, sparks, shock ring, flash, edge glow
+       ease-in     (--ti-in)   things that LEAVE: the halves sliding off screen, every fade-out, the skip fade
+       ease-in-out (--ti-io)   things that MOVE or CHANGE while staying in view: blade + cut line crossing, logo charge-up
+       linear                  things that loop at a steady pace: rising embers, drifting and spinning petals ===== */
+  html.ti-cover::before { content: ""; position: fixed; inset: 0; z-index: 10000; background: #0b0b0b; }
+  html.ti-lock, html.ti-lock body { overflow: hidden; }
+  #ti { --ti-bg: #0b0b0b; --ti-wine: #9f2338; --ti-sec: #d6bc8e; --at: .98s;
+    --ti-out: cubic-bezier(.22,1,.36,1); --ti-in: cubic-bezier(.55,0,.78,.3); --ti-io: cubic-bezier(.65,0,.35,1);
+    position: fixed; inset: 0; z-index: 10000; overflow: hidden; }
+  #ti.open { pointer-events: none; }
+  #ti.skip { opacity: 0; transition: opacity .35s var(--ti-in); }
+  #ti i { font-style: normal; }
+  #ti .ti-ctr { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+  @keyframes tiGone { to { opacity: 0; } }
+  #ti .ti-cam { position: absolute; inset: 0; animation: tiShake .34s var(--ti-out) calc(var(--at) + .06s); }
+  @keyframes tiShake { 0% { translate: 0 0; } 12% { translate: 6px -4px; } 30% { translate: -5px 3px; } 50% { translate: 3px 2px; } 70% { translate: -2px -1px; } 85% { translate: 1px 0; } 100% { translate: 0 0; } }
+  #ti .ti-side { position: absolute; inset: -20px; background: radial-gradient(70% 60% at 50% 50%, #16110f, var(--ti-bg) 70%); animation: none .9s var(--ti-in) 1.25s forwards; }
+  @keyframes tiSideA { to { transform: translate(var(--ax), var(--ay)) rotate(-3deg); } }
+  @keyframes tiSideB { to { transform: translate(calc(var(--ax) * -1), calc(var(--ay) * -1)) rotate(3deg); } }
+  #ti .ti-edge { position: absolute; left: 50%; top: 50%; width: 170vmax; height: 4px; margin: -2px 0 0 -85vmax; transform: rotate(var(--ang)); opacity: 0;
+    background: #fff3d6; box-shadow: 0 0 10px 2px var(--ti-sec), 0 0 26px 4px rgba(159,35,56,.6); animation: tiOn .25s var(--ti-out) calc(var(--at) + .2s) forwards, tiGone .5s var(--ti-in) 1.75s forwards; }
+  @keyframes tiOn { to { opacity: 1; } }
+  #ti .ti-glow { position: absolute; left: 50%; top: 50%; width: 380px; height: 380px; translate: -50% -50%; border-radius: 50%;
+    background: radial-gradient(circle, rgba(214,188,142,.22), rgba(159,35,56,.12) 45%, transparent 70%); opacity: 0; transform: scale(.6);
+    animation: tiGlow .8s var(--ti-out) .05s forwards, tiCharge .35s var(--ti-io) .66s forwards; }
+  @keyframes tiGlow { to { opacity: 1; transform: scale(1); } }
+  @keyframes tiCharge { from { opacity: 1; transform: scale(1); } to { opacity: 1; transform: scale(1.25); filter: brightness(1.8); } }
+  #ti .ti-logo { display: grid; justify-items: center; gap: 20px; }
+  #ti .ti-mk { width: 150px; height: auto; max-width: none; image-rendering: pixelated; display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.6)); animation: tiPop .65s var(--ti-out) .05s both, tiLift .35s var(--ti-io) .66s forwards; }
+  @keyframes tiPop { from { opacity: 0; transform: scale(.72); } to { opacity: 1; transform: scale(1); } }
+  @keyframes tiLift { from { transform: scale(1); } to { transform: scale(1.05); filter: drop-shadow(0 0 16px rgba(255,236,190,.55)) brightness(1.15); } }
+  #ti .ti-tag { display: flex; font: 500 14px/1 Rubik, system-ui, sans-serif; letter-spacing: .38em; color: var(--ti-sec); white-space: pre; }
+  #ti .ti-tag span { display: inline-block; animation: tiDrop .45s var(--ti-out) calc(.25s + var(--i) * .025s) both; }
+  @keyframes tiDrop { from { opacity: 0; transform: translateY(-12px); } }
+  #ti .ti-em { position: absolute; width: var(--s); height: var(--s); background: var(--c); box-shadow: 0 0 8px var(--g, rgba(214,188,142,.55)); opacity: 0; animation: tiRise var(--dur) linear var(--d) infinite; }
+  @keyframes tiRise { 0% { opacity: 0; transform: translate(0, 0); } 12% { opacity: .95; } 30% { opacity: .45; } 45% { opacity: 1; } 65% { opacity: .55; } 100% { opacity: 0; transform: translate(var(--dx), -60vh); } }
+  #ti .ti-petal { position: absolute; width: var(--s); height: var(--s); opacity: 0; animation: tiBlow var(--dur) linear var(--d) infinite; }
+  #ti .ti-petal svg { display: block; width: 100%; height: 100%; animation: tiSpin var(--sp) linear infinite; }
+  @keyframes tiBlow { 0% { opacity: 0; transform: translate(0, 0); } 10% { opacity: .9; } 85% { opacity: .9; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+  @keyframes tiSpin { to { transform: rotate(360deg); } }
+  #ti .ti-float { position: absolute; inset: 0; z-index: 8; pointer-events: none; animation: tiGone .9s var(--ti-in) 2.3s forwards; }
+  #ti .ti-slash { position: absolute; left: 50%; top: 50%; width: 170vmax; height: 2px; margin: -1px 0 0 -85vmax; transform: rotate(var(--ang)); z-index: 5; animation: tiGone .3s var(--ti-in) calc(var(--at) + .26s) forwards; }
+  #ti .ti-slash::before { content: ""; position: absolute; inset: 0; background: #fff8ea; box-shadow: 0 0 12px 2px var(--ti-sec), 0 0 40px 8px rgba(214,188,142,.45), 0 0 70px 14px rgba(159,35,56,.35);
+    transform: scaleX(0); transform-origin: 0 50%; animation: tiCut .24s var(--ti-io) var(--at) forwards, tiThick .3s var(--ti-out) calc(var(--at) + .2s) forwards; }
+  @keyframes tiCut { to { transform: scaleX(1); } }
+  @keyframes tiThick { 0% { transform: scaleX(1) scaleY(1); } 35% { transform: scaleX(1) scaleY(3); } 100% { transform: scaleX(1) scaleY(1); } }
+  #ti .ti-flash { position: absolute; inset: 0; background: #fff8ea; opacity: 0; z-index: 4; animation: tiFlash .4s var(--ti-out) calc(var(--at) + .05s) forwards; }
+  @keyframes tiFlash { 0% { opacity: 0; } 20% { opacity: .14; } 100% { opacity: 0; } }
+  #ti .ti-shock { position: absolute; left: 50%; top: 50%; width: 180px; height: 180px; margin: -90px 0 0 -90px; border-radius: 50%; border: 3px solid #f3dcb4; z-index: 6; opacity: 0;
+    animation: tiShock .6s var(--ti-out) calc(var(--at) + .1s) forwards; }
+  @keyframes tiShock { 0% { opacity: .9; transform: scale(.4); border-width: 6px; } 100% { opacity: 0; transform: scale(3.2); border-width: 1px; } }
+  #ti .ti-glint { position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; z-index: 7; opacity: 0; animation: tiGlint .34s var(--ti-io) .68s forwards; }
+  #ti .ti-glint svg { width: 100%; height: 100%; display: block; }
+  @keyframes tiGlint { 0% { opacity: 0; transform: scale(.2) rotate(0); } 50% { opacity: 1; transform: scale(1.2) rotate(45deg); } 100% { opacity: 0; transform: scale(.4) rotate(90deg); } }
+  #ti .ti-spark { position: absolute; width: var(--w); height: var(--h); background: var(--c); opacity: 0; z-index: 6; animation: tiBurst var(--du) var(--ti-out) var(--d) forwards; }
+  @keyframes tiBurst { 0% { opacity: 1; transform: translate(0, 0); } 60% { opacity: .85; } 100% { opacity: 0; transform: translate(var(--tx), calc(var(--ty) + 30px)); } }
+  #ti .ti-blade { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--ang)); z-index: 7; }
+  #ti .ti-blade svg { position: absolute; width: 250px; height: 30px; margin: -15px 0 0 -125px; transform: translateX(-80vmax); opacity: var(--o, 1);
+    animation: tiFly .26s var(--ti-io) calc(var(--at) - .02s + var(--lag, 0s)) forwards; filter: drop-shadow(0 0 8px rgba(255,248,234,.75)); }
+  @keyframes tiFly { 0% { transform: translateX(-80vmax); } 99% { opacity: var(--o, 1); } 100% { transform: translateX(80vmax); opacity: 0; } }
 </style>
 </head>
 <body>
+<script>/* Opening intro "Blade & embers": waits for the logo (max 1.2 s) behind a black cover, plays once per visit, any click or key skips */
+(() => {
+  const R = document.documentElement;
+  if (!R.classList.contains("ti-cover")) return;
+  try { sessionStorage.setItem("tsmp-intro", "1"); } catch (e) {}
+  const TC = "images/tsmp-tc-logo-source.gif";
+  const KATANA = `<svg viewBox="0 0 50 6" shape-rendering="crispEdges"><rect x="0" y="2" width="12" height="2" fill="#2a1418"/>`
+    + [1, 4, 7, 10].map(x => `<rect x="${x}" y="2" width="1" height="1" fill="#c9a06a"/><rect x="${x + 1}" y="3" width="1" height="1" fill="#c9a06a"/>`).join("")
+    + `<rect x="12" y="0" width="2" height="6" fill="#d6bc8e"/><rect x="12" y="0" width="1" height="6" fill="#f3dcb4"/><rect x="14" y="2" width="3" height="2" fill="#b39466"/>`
+    + `<rect x="17" y="2" width="28" height="1" fill="#8d969e"/><rect x="17" y="3" width="29" height="1" fill="#e8edf0"/><rect x="45" y="2" width="2" height="1" fill="#b9c2c9"/><rect x="46" y="3" width="2" height="1" fill="#fff"/><rect x="47" y="2" width="1" height="1" fill="#e8edf0"/><rect x="48" y="3" width="1" height="1" fill="#e8edf0"/></svg>`;
+  const PETAL = c => `<svg viewBox="0 0 5 5" shape-rendering="crispEdges"><path fill="${c}" d="M1 0h2v1h1v1h1v2H4v1H2V4H1V3H0V1h1z"/><rect x="1" y="1" width="1" height="1" fill="#fff0f5"/></svg>`;
+  const GLINT = `<svg viewBox="0 0 9 9" shape-rendering="crispEdges"><path fill="#fff8ea" d="M4 0h1v3h1v1h3v1H6v1H5v3H4V6H3V5H0V4h3V3h1z"/><rect x="4" y="4" width="1" height="1" fill="#fff"/></svg>`;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  const build = () => {
+    const W = innerWidth, H = innerHeight, cx = W / 2, cy = H / 2, phone = W < 600, big = Math.max(W, H), AT = .98;
+    const deg = phone ? -32 : -18, a = deg * Math.PI / 180, tan = Math.tan(-a);
+    const yL = cy + tan * cx, yR = cy - tan * cx, nx = -Math.sin(-a), ny = -Math.cos(a), ux = Math.cos(a), uy = Math.sin(a), F = big * .75;
+    const el = document.createElement("div");
+    el.id = "ti"; el.setAttribute("aria-hidden", "true");
+    el.style.cssText = `--ang:${deg}deg;--ax:${(nx * F).toFixed(0)}px;--ay:${(ny * F).toFixed(0)}px`;
+    const embers = (count, top0, spread) => { let h = ""; for (let i = 0; i < count; i++) {
+      const s = [3, 4, 6, 8][i % 4], hot = i % 5 === 0, c = hot ? "#e0344f" : (i % 3 ? "#d6bc8e" : "#fff3d6");
+      h += `<i class="ti-em" style="left:${(rnd() * 100).toFixed(1)}%;top:${(top0 + rnd() * spread).toFixed(1)}%;--s:${s}px;--c:${c};${hot ? "--g:rgba(224,52,79,.6);" : ""}--d:${(-rnd() * 2.5).toFixed(2)}s;--dur:${(2 + rnd() * 1.6).toFixed(2)}s;--dx:${(rnd() * 80 - 40).toFixed(0)}px"></i>`; } return h; };
+    const petals = count => { let h = ""; for (let i = 0; i < count; i++) {
+      const s = [14, 18, 24][i % 3], c = i % 2 ? "#f4a6c0" : "#f8c4d6";
+      h += `<i class="ti-petal" style="left:${(40 + rnd() * 75).toFixed(1)}%;top:${(-10 + rnd() * 70).toFixed(1)}%;--s:${s}px;--d:${(-rnd() * 3).toFixed(2)}s;--dur:${(3 + rnd() * 2).toFixed(2)}s;--sp:${(1.4 + rnd() * 1.6).toFixed(1)}s;--dx:-${(W * .5 + rnd() * W * .4).toFixed(0)}px;--dy:${(H * .35 + rnd() * H * .3).toFixed(0)}px">${PETAL(c)}</i>`; } return h; };
+    const name = "TOKYO CORE SMP".split("").map((ch, i) => `<span style="--i:${i}">${ch}</span>`).join("");
+    const inner = embers(phone ? 16 : 30, 55, 50) + `<i class="ti-glow"></i><div class="ti-ctr ti-logo"><img class="ti-mk" src="${TC}" alt=""><span class="ti-tag">${name}</span></div><i class="ti-edge"></i>`;
+    const o = 20, top = `polygon(-60px -60px, ${W + 100}px -60px, ${W + 100}px ${yR + o}px, -60px ${yL + o}px)`, bot = `polygon(-60px ${yL + o}px, ${W + 100}px ${yR + o}px, ${W + 100}px ${H + 100}px, -60px ${H + 100}px)`;
+    let h = `<div class="ti-cam"><div class="ti-side" style="clip-path:${top};animation-name:tiSideA">${inner}</div><div class="ti-side" style="clip-path:${bot};animation-name:tiSideB">${inner}</div>`;
+    let sp = "";
+    for (let i = 0; i < (phone ? 30 : 60); i++) {
+      const t = (rnd() - .5) * big * 1.1, side = rnd() < .5 ? -1 : 1, dist = 30 + rnd() * (i % 7 === 0 ? 260 : 150);
+      const x = cx + t * ux, y = cy + t * uy, streak = i % 4 === 0, chunk = i % 9 === 0;
+      const w = chunk ? 9 : streak ? 3 : [3, 4, 6][i % 3], hh = chunk ? 9 : streak ? 10 : w;
+      const c = chunk ? "#9f2338" : (i % 2 ? "#d6bc8e" : "#fff8ea"), along = (rnd() - .5) * 80, d = AT + .03 + ((t / (big * 1.1)) + .5) * .2;
+      sp += `<i class="ti-spark" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;--w:${w}px;--h:${hh}px;--c:${c};--d:${d.toFixed(2)}s;--du:${(.55 + rnd() * .45).toFixed(2)}s;--tx:${(nx * dist * side + ux * along).toFixed(0)}px;--ty:${(ny * dist * side + uy * along).toFixed(0)}px"></i>`;
+    }
+    const gx = 70, gy = cy + ((gx - cx) / ux) * uy;
+    h += `<i class="ti-slash"></i><i class="ti-flash"></i><i class="ti-shock"></i>${sp}<i class="ti-glint" style="left:${gx}px;top:${gy.toFixed(0)}px">${GLINT}</i>`
+      + `<div class="ti-blade">${[[.12, .075], [.25, .05], [.45, .025]].map(([op, l]) => `<span style="--o:${op};--lag:${l}s">${KATANA}</span>`).join("")}${KATANA}</div></div>`
+      + `<div class="ti-float">${embers(phone ? 8 : 16, 70, 40)}${petals(phone ? 9 : 18)}</div>`;
+    el.innerHTML = h;
+    return el;
+  };
+
+  let started = false;
+  const start = () => {
+    if (started) return; started = true;
+    const el = build(); document.body.prepend(el); R.classList.remove("ti-cover");
+    const done = () => { removeEventListener("pointerdown", skip); removeEventListener("keydown", skip); el.remove(); };
+    const t1 = setTimeout(() => { el.classList.add("open"); R.classList.remove("ti-lock"); }, 1300);
+    const t2 = setTimeout(done, 3300);
+    function skip() { clearTimeout(t1); clearTimeout(t2); el.classList.add("open", "skip"); R.classList.remove("ti-lock"); setTimeout(done, 400); }
+    addEventListener("pointerdown", skip); addEventListener("keydown", skip);
+  };
+  const img = new Image(); img.onload = img.onerror = start; img.src = TC;
+  if (img.complete) start();
+  setTimeout(start, 1200);
+})();
+</script>
 
 <header class="top">
   <div class="strip"><div class="wrap"><button class="copy-ip" type="button"><i></i>play.tokyocoresmp.xyz <small>Click to copy</small></button><a class="ev" href="#news">Christmas event is live now →</a><span class="sl"><a href="https://www.tiktok.com/@mateotoki" target="_blank" rel="noopener">TikTok</a><a href="https://discord.gg/tokyocoresmp" target="_blank" rel="noopener">Discord</a></span></div></div>
