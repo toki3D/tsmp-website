@@ -986,6 +986,18 @@
   .rank h3 { font-size: 20px; font-weight: 700; color: var(--c); line-height: 1.15; }
   .rbody { flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
   .ribbon { position: absolute; top: 12px; right: -34px; transform: rotate(38deg); padding: 4px 40px; background: var(--accent); color: var(--on); font: 700 10px Rubik, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+
+  /* ===== rank emblems + chat tags (art from the server's resource pack) ===== */
+  .rk-ic, .rk-tag { image-rendering: pixelated; display: block; flex: none; max-width: none; }
+  #store .rtop { flex-direction: column; text-align: center; gap: 10px; padding: 22px 12px 16px; }
+  #store .rtop small { justify-content: center; }
+  .rk-ic { width: 84px; height: 84px; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--c) 70%, transparent)); animation: rkFloat 3.2s ease-in-out infinite; }
+  #store .rank:nth-child(2) .rk-ic { animation-delay: -.6s; } #store .rank:nth-child(3) .rk-ic { animation-delay: -1.2s; }
+  #store .rank:nth-child(4) .rk-ic { animation-delay: -1.8s; } #store .rank:nth-child(5) .rk-ic { animation-delay: -2.4s; }
+  .rk-tag { width: 161px; height: 19px; margin: 10px auto 0; } .rk-tag.oni { width: 176px; }
+  @keyframes rkFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @media (max-width: 620px) { .rk-ic { width: 63px; height: 63px; } #store .rtop { padding-left: 0; padding-right: 0; } .rk-tag.oni { width: 161px; height: auto; } }
+  @media (prefers-reduced-motion: reduce) { .rk-ic { animation: none; } }
   .rank ul { margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 14px; display: grid; gap: 8px; }
   .rank li::before { content: "✓  "; color: var(--sec); }
   .rank .btn { margin-top: auto; padding: 12px; font-size: 14px; }
@@ -1885,6 +1897,82 @@
     50% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 75%, transparent), 0 0 16px 1px color-mix(in srgb, var(--c) 40%, transparent), 0 0 44px 6px color-mix(in srgb, var(--c) 20%, transparent); }
   }
 
+
+  /* ===== crate + pet pictures and the pop-up view (pictures from our Discord store posts) ===== */
+  .crate.cp { padding-top: 0; overflow: hidden; cursor: pointer; }
+  .crate.cp:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+  .cp-pic { position: relative; margin: 0 -16px; aspect-ratio: 1; overflow: hidden; background: #0d0b0c; border-bottom: 1px solid color-mix(in srgb, var(--c) 30%, var(--line)); }
+  .cp-pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease-in-out; }
+  .cp-pic::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.22), transparent); transform: skewX(-20deg); opacity: 0; pointer-events: none; }
+  .cp-more { position: absolute; left: 50%; bottom: 10px; translate: -50% 0; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,.72); border: 1px solid color-mix(in srgb, var(--c) 50%, transparent); color: #fff; font: 500 12px Rubik, sans-serif; white-space: nowrap; opacity: 0; transform: translateY(8px); transition: opacity .25s ease-in, transform .25s ease-in; pointer-events: none; }
+  .crate.cp:hover .cp-more, .crate.cp:focus-visible .cp-more { opacity: 1; transform: none; transition: opacity .3s ease-out, transform .3s ease-out; }
+  @media (max-width: 620px) { .crates:has(.cp) { grid-template-columns: 1fr 1fr; } .crate.cp { padding: 0 12px 12px; } .cp-pic { margin: 0 -12px; } .cp-more { display: none; } .crate.cp .ch { flex-wrap: wrap; } .crate.cp p { display: none; } }
+
+  .cp-modal { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; }
+  .cp-modal[hidden] { display: none; }
+  .cp-bg { position: absolute; inset: 0; background: rgba(6,4,5,.78); }
+  .cp-box { position: relative; width: min(900px, 100%); max-height: calc(100vh - 32px); overflow: auto; display: grid; grid-template-columns: 1fr 1fr; background: var(--panel); border: 1px solid color-mix(in srgb, var(--c) 45%, var(--line)); border-radius: 18px; box-shadow: 0 30px 80px -20px color-mix(in srgb, var(--c) 45%, transparent); transform-origin: top left; }
+  .cp-art { position: relative; overflow: hidden; border-radius: 17px 0 0 17px; background: #0d0b0c; aspect-ratio: 1; }
+  .cp-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cp-spark { position: absolute; inset: 0; pointer-events: none; }
+  .cp-spark i { position: absolute; width: 6px; height: 6px; background: var(--c); box-shadow: 0 0 8px var(--c); opacity: 0; }
+  .cp-nav { position: absolute; top: 50%; translate: 0 -50%; width: 40px; height: 40px; border-radius: 12px; border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.6); color: #fff; font-size: 20px; cursor: pointer; transition: background-color .2s ease-in-out, transform .2s ease-in-out; }
+  .cp-nav:hover { background: color-mix(in srgb, var(--c) 55%, #000); transform: scale(1.08); }
+  .cp-prev { left: 10px; } .cp-next { right: 10px; }
+  .cp-info { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .cp-info .off { align-self: flex-start; }
+  .cp-info h3 { font-size: 26px; color: var(--c); padding-right: 40px; line-height: 1.15; }
+  .cp-info .keys { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .cp-info .keys li { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px dashed var(--line); color: var(--soft); font-size: 16px; }
+  .cp-info .keys b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .cp-info p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .cp-pets { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cp-pets span { padding: 4px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 40%, var(--line2)); font-size: 13px; color: var(--soft); }
+  .cp-buy { position: relative; overflow: hidden; margin-top: auto; }
+  .cp-buy::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.3), transparent); transform: skewX(-20deg); opacity: 0; pointer-events: none; }
+  .cp-x { position: absolute; top: 16px; right: 16px; z-index: 2; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line2); background: var(--panel); color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; transition: transform .3s ease-in-out, border-color .2s ease-in-out; }
+  .cp-x:hover { transform: rotate(90deg); border-color: var(--c); }
+  .cp-count { font-size: 12px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+  .cp-test { position: fixed; left: 16px; bottom: 80px; z-index: 210; display: flex; gap: 6px; align-items: center; padding: 8px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line2); font-size: 13px; color: var(--soft); }
+  .cp-test button { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line2); background: transparent; color: var(--text); font: 500 13px Rubik, sans-serif; cursor: pointer; }
+  .cp-test button[aria-pressed="true"] { background: var(--accent); color: var(--on); }
+  @media (max-width: 700px) { .cp-box { grid-template-columns: 1fr; } .cp-art { border-radius: 17px 17px 0 0; aspect-ratio: 4/3; } .cp-info { padding: 18px; } .cp-info h3 { font-size: 22px; } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* 12 pictures settle in from a small zoom when the card appears */
+    #store .crate.cp .cp-pic img { transform: scale(1.12); }
+    #store .crate.cp.sv .cp-pic img { transform: scale(1); transition: transform 1.1s ease-out calc(var(--si, 0) * 70ms); }
+    /* 13 pointing at a card zooms its picture in a little */
+    #store .crate.cp.sv:hover .cp-pic img { transform: scale(1.07); transition: transform .6s ease-in-out; }
+    /* 14 a light shine runs across the picture on hover */
+    .crate.cp:hover .cp-pic::after { animation: stSweep 1s ease-out; }
+    /* 15 the dark backdrop fades in, and out again when closing */
+    .cp-modal.open .cp-bg { animation: cpFade .3s ease-out both; }
+    .cp-modal.closing .cp-bg { animation: cpFade .25s ease-in reverse both; }
+    /* 16 the pop-up grows out of the card you tapped (and shrinks back into it): done in the script */
+    /* 17 the big picture slowly drifts while you look at it */
+    .cp-modal.open .cp-art img { animation: cpKen 14s ease-in-out infinite alternate; }
+    /* 18 the details slide in one after another */
+    .cp-modal.open .cp-in > * { animation: cpIn .45s ease-out backwards; animation-delay: calc(var(--k, 0) * 60ms + .18s); }
+    /* 19 the prices count up (script) and 20 each price row slides in from the right */
+    .cp-modal.open .cp-in .keys li { animation: cpRow .4s ease-out backwards; animation-delay: calc(var(--r, 0) * 70ms + .3s); }
+    /* 21 the pet names pop in one by one */
+    .cp-modal.open .cp-pets span { animation: stPop .4s cubic-bezier(.3,1.6,.5,1) backwards; animation-delay: calc(var(--p, 0) * 45ms + .4s); }
+    /* 22 sparkles in the crate's colour float up over the picture */
+    .cp-modal.open .cp-spark i { animation: cpSpark var(--t, 3s) ease-in-out var(--d, 0s) infinite; }
+    /* 23 the Buy button gets a shine every few seconds */
+    .cp-modal.open .cp-buy::after { animation: stSweep 3.5s ease-in-out 1s infinite; }
+    /* 24 the "OFF" badge in the pop-up gently breathes */
+    .cp-modal.open .cp-info .off { animation: cpIn .45s ease-out .18s backwards, cpBreath 2.4s ease-in-out 1s infinite; }
+    /* 25 the arrows slide the next crate in (script), 26 the "Tap to see more" tag rises on hover (above) */
+  }
+  @keyframes cpFade { from { opacity: 0; } }
+  @keyframes cpKen { from { transform: scale(1); } to { transform: scale(1.08) translate(-1.5%, -1.5%); } }
+  @keyframes cpIn { from { opacity: 0; transform: translateY(12px); } }
+  @keyframes cpRow { from { opacity: 0; transform: translateX(16px); } }
+  @keyframes cpSpark { 0% { opacity: 0; transform: translateY(0) scale(.4) rotate(0deg); } 20% { opacity: .9; } 80% { opacity: .5; } 100% { opacity: 0; transform: translateY(-90px) scale(1) rotate(90deg); } }
+  @keyframes cpBreath { 50% { box-shadow: 0 0 14px color-mix(in srgb, var(--c) 60%, transparent); } }
+
   /* ===== News: magazine layout, the words sit on the picture, the big story takes a 2x2 spot ===== */
   #posts { gap: 16px; grid-auto-rows: 250px; }
   #posts .post, #posts .post.wide { position: relative; flex-direction: column; justify-content: flex-end; }
@@ -2762,31 +2850,31 @@
     <p class="buy-line"><b>How to buy:</b> pick a rank, crate or pet, open a ticket on our Discord, and staff will help you.</p>
     <div class="sale-bar"><b>Christmas Sale is on:</b> up to 25% off ranks, crates and pets. Prices are in pesos.</div>
     <div class="store">
-      <div class="card hov rank" style="--c:#a855f7"><div class="rtop"><div><small>Rank I</small><h3>Shinobi</h3></div></div><div class="rbody"><div class="price"><span class="off">15% OFF</span><b>₱127</b><small>/ 30 days</small></div><ul><li>$125,000 in-game money</li><li>+500 claim blocks</li><li>5 homes, 5 vaults (/pv)</li><li>Kit with level 6 enchants</li><li>/anvil, /enderchest, /craft</li><li>/claimfly, /fly in spawn</li><li>Show items in chat [i]</li><li>10 auction slots</li><li>Title and tags unlocked</li></ul><a class="btn ghost" href="https://discord.gg/eNdGWRnajT" target="_blank" rel="noopener">Buy on Discord</a></div></div>
-      <div class="card hov rank" style="--c:#ff5a1f"><div class="rtop"><div><small>Rank II</small><h3>Kensei</h3></div></div><div class="rbody"><div class="price"><span class="off">15% OFF</span><b>₱212</b><small>/ 30 days</small></div><ul><li class="inh">Everything in Shinobi</li><li>$300,000 in-game money</li><li>+1,000 claim blocks</li><li>8 homes, 15 vaults</li><li>Kit with level 7 enchants</li><li>/loom, /smithing, /stonecutter</li><li>/pweather, /trash</li><li>Fly 2 hours a day</li><li>15 auction slots</li><li>Title and tags unlocked</li></ul><a class="btn ghost" href="https://discord.gg/eNdGWRnajT" target="_blank" rel="noopener">Buy on Discord</a></div></div>
-      <div class="card hov rank" style="--c:#32cd32"><div class="rtop"><div><small>Rank III</small><h3>Yokai</h3></div></div><div class="rbody"><div class="price"><span class="off">25% OFF</span><b>₱285</b><small>/ 30 days</small></div><ul><li class="inh">Everything in Kensei</li><li>$450,000 in-game money</li><li>+1,750 claim blocks</li><li>10 homes, 25 vaults</li><li>Kit with level 8 enchants</li><li>2 cosmetic tools</li><li>/ptime</li><li>Fly 6 hours a day</li><li>/back with no cooldown</li><li>20 auction slots</li><li>Title and tags unlocked</li></ul><a class="btn ghost" href="https://discord.gg/eNdGWRnajT" target="_blank" rel="noopener">Buy on Discord</a></div></div>
-      <div class="card hov rank" style="--c:#1e90ff"><div class="rtop"><div><small>Rank IV</small><h3>Susanoo</h3></div></div><div class="rbody"><div class="price"><span class="off">15% OFF</span><b>₱425</b><small>/ 30 days</small></div><ul><li class="inh">Everything in Yokai</li><li>$650,000 in-game money</li><li>+2,500 claim blocks</li><li>35 vaults, level 9 kit</li><li>3 cosmetic tools, 1 weapon, 1 wings</li><li>/fly with no time limit</li><li>/nickname, /glow</li><li>Show your whole inventory</li><li>No cooldown on RTP, /feed, /repair</li><li>30 auction slots</li><li>Join during maintenance</li><li>Title and tags unlocked</li></ul><a class="btn ghost" href="https://discord.gg/eNdGWRnajT" target="_blank" rel="noopener">Buy on Discord</a></div></div>
-      <div class="card hov rank" style="--c:#ef233c"><div class="rtop"><div><small>Rank V</small><h3>Oni</h3></div><span class="ribbon">Top rank</span></div><div class="rbody"><div class="price"><span class="off">10% OFF</span><b>₱630</b><small>/ 30 days</small></div><ul><li class="inh">Everything in Susanoo</li><li>$1,000,000 in-game money</li><li>+3,500 claim blocks</li><li>45 vaults, level 10 kit</li><li>3 tools, sword, bow and wings (level 10)</li><li>Unlimited /fly</li><li>/scale, /speed, /trail, /pets</li><li>Unlimited /back, /feed, /repair, /heal, RTP</li><li>40 auction slots + VIP queue</li><li>Exclusive Oni title and tags</li><li>Join during maintenance</li><li>Title and tags unlocked</li></ul><a class="btn primary" href="https://discord.gg/eNdGWRnajT" target="_blank" rel="noopener">Buy on Discord</a></div></div>
+      <div class="card hov rank" style="--c:#a855f7"><div class="rtop"><img class="rk-ic" src="images/ranks/shinobi-icon.png" alt="" width="84" height="84"><div><small>Rank I</small><h3>Shinobi</h3><img class="rk-tag" src="images/ranks/shinobi-tag.png" alt="Shinobi chat tag in game"></div></div><div class="rbody"><div class="price"><span class="off">15% OFF</span><b>₱127</b><small>/ 30 days</small></div><ul><li>$125,000 in-game money</li><li>+500 claim blocks</li><li>5 homes, 5 vaults (/pv)</li><li>Kit with level 6 enchants</li><li>/anvil, /enderchest, /craft</li><li>/claimfly, /fly in spawn</li><li>Show items in chat [i]</li><li>10 auction slots</li><li>Title and tags unlocked</li></ul><a class="btn ghost" href="https://discord.gg/eNdGWRnajT" target="_blank" rel="noopener">Buy on Discord</a></div></div>
+      <div class="card hov rank" style="--c:#ff5a1f"><div class="rtop"><img class="rk-ic" src="images/ranks/kensei-icon.png" alt="" width="84" height="84"><div><small>Rank II</small><h3>Kensei</h3><img class="rk-tag" src="images/ranks/kensei-tag.png" alt="Kensei chat tag in game"></div></div><div class="rbody"><div class="price"><span class="off">15% OFF</span><b>₱212</b><small>/ 30 days</small></div><ul><li class="inh">Everything in Shinobi</li><li>$300,000 in-game money</li><li>+1,000 claim blocks</li><li>8 homes, 15 vaults</li><li>Kit with level 7 enchants</li><li>/loom, /smithing, /stonecutter</li><li>/pweather, /trash</li><li>Fly 2 hours a day</li><li>15 auction slots</li><li>Title and tags unlocked</li></ul><a class="btn ghost" href="https://discord.gg/eNdGWRnajT" target="_blank" rel="noopener">Buy on Discord</a></div></div>
+      <div class="card hov rank" style="--c:#32cd32"><div class="rtop"><img class="rk-ic" src="images/ranks/yokai-icon.png" alt="" width="84" height="84"><div><small>Rank III</small><h3>Yokai</h3><img class="rk-tag" src="images/ranks/yokai-tag.png" alt="Yokai chat tag in game"></div></div><div class="rbody"><div class="price"><span class="off">25% OFF</span><b>₱285</b><small>/ 30 days</small></div><ul><li class="inh">Everything in Kensei</li><li>$450,000 in-game money</li><li>+1,750 claim blocks</li><li>10 homes, 25 vaults</li><li>Kit with level 8 enchants</li><li>2 cosmetic tools</li><li>/ptime</li><li>Fly 6 hours a day</li><li>/back with no cooldown</li><li>20 auction slots</li><li>Title and tags unlocked</li></ul><a class="btn ghost" href="https://discord.gg/eNdGWRnajT" target="_blank" rel="noopener">Buy on Discord</a></div></div>
+      <div class="card hov rank" style="--c:#1e90ff"><div class="rtop"><img class="rk-ic" src="images/ranks/susanoo-icon.png" alt="" width="84" height="84"><div><small>Rank IV</small><h3>Susanoo</h3><img class="rk-tag" src="images/ranks/susanoo-tag.png" alt="Susanoo chat tag in game"></div></div><div class="rbody"><div class="price"><span class="off">15% OFF</span><b>₱425</b><small>/ 30 days</small></div><ul><li class="inh">Everything in Yokai</li><li>$650,000 in-game money</li><li>+2,500 claim blocks</li><li>35 vaults, level 9 kit</li><li>3 cosmetic tools, 1 weapon, 1 wings</li><li>/fly with no time limit</li><li>/nickname, /glow</li><li>Show your whole inventory</li><li>No cooldown on RTP, /feed, /repair</li><li>30 auction slots</li><li>Join during maintenance</li><li>Title and tags unlocked</li></ul><a class="btn ghost" href="https://discord.gg/eNdGWRnajT" target="_blank" rel="noopener">Buy on Discord</a></div></div>
+      <div class="card hov rank" style="--c:#ef233c"><div class="rtop"><img class="rk-ic" src="images/ranks/oni-icon.gif" alt="" width="84" height="84"><div><small>Rank V</small><h3>Oni</h3><img class="rk-tag oni" src="images/ranks/oni-tag-anim.gif" alt="Oni chat tag in game"></div><span class="ribbon">Top rank</span></div><div class="rbody"><div class="price"><span class="off">10% OFF</span><b>₱630</b><small>/ 30 days</small></div><ul><li class="inh">Everything in Susanoo</li><li>$1,000,000 in-game money</li><li>+3,500 claim blocks</li><li>45 vaults, level 10 kit</li><li>3 tools, sword, bow and wings (level 10)</li><li>Unlimited /fly</li><li>/scale, /speed, /trail, /pets</li><li>Unlimited /back, /feed, /repair, /heal, RTP</li><li>40 auction slots + VIP queue</li><li>Exclusive Oni title and tags</li><li>Join during maintenance</li><li>Title and tags unlocked</li></ul><a class="btn primary" href="https://discord.gg/eNdGWRnajT" target="_blank" rel="noopener">Buy on Discord</a></div></div>
     </div>
 
     <h2 class="sub-h">Cosmetic crates</h2>
     <div class="crates">
-      <div class="card crate" style="--c:#ff7eb6"><div class="ch"><h4>Fantasy Cupcake</h4><span class="off">10% OFF</span></div><ul class="keys"><li><span>1 key</span><b>₱378</b></li><li><span>Full bundle</span><b>₱1600</b></li></ul><p>Cupcake hat, crossbody bag and an auto-fishing rod. The bundle adds a diamond spawner, 2 free cosmetic keys and a Wings key.</p></div>
-      <div class="card crate" style="--c:#c084fc"><div class="ch"><h4>Wings Crate</h4><span class="off">20% OFF</span></div><ul class="keys"><li><span>1 key</span><b>₱187</b></li><li><span>5 keys</span><b>₱862</b></li><li><span>10 keys</span><b>₱1500</b></li></ul><p>Every custom wing and elytra skin on the server.</p></div>
-      <div class="card crate" style="--c:#e11d48"><div class="ch"><h4>BloodRose Vampire</h4><span class="off">15% OFF</span></div><ul class="keys"><li><span>1 key</span><b>₱110</b></li><li><span>5 keys</span><b>₱442</b></li><li><span>10 keys</span><b>₱799</b></li></ul><p>Gothic vampire cosmetics.</p></div>
-      <div class="card crate" style="--c:#a855f7"><div class="ch"><h4>Moonveil Fairy</h4><span class="off">15% OFF</span></div><ul class="keys"><li><span>1 key</span><b>₱110</b></li><li><span>5 keys</span><b>₱442</b></li><li><span>10 keys</span><b>₱799</b></li></ul><p>Fairy cosmetics and trails.</p></div>
-      <div class="card crate" style="--c:#38bdf8"><div class="ch"><h4>Frostbite Glacial</h4><span class="off">15% OFF</span></div><ul class="keys"><li><span>1 key</span><b>₱110</b></li><li><span>5 keys</span><b>₱442</b></li><li><span>10 keys</span><b>₱799</b></li></ul><p>Ice themed cosmetics.</p></div>
-      <div class="card crate" style="--c:#a3a3a3"><div class="ch"><h4>The Joker</h4><span class="off">15% OFF</span></div><ul class="keys"><li><span>1 key</span><b>₱110</b></li><li><span>5 keys</span><b>₱442</b></li><li><span>10 keys</span><b>₱799</b></li></ul><p>Joker themed cosmetics.</p></div>
-      <div class="card crate" style="--c:#facc15"><div class="ch"><h4>Elite Kill Effects</h4><span class="off">20% OFF</span></div><ul class="keys"><li><span>1 key</span><b>₱102</b></li><li><span>5 keys</span><b>₱484</b></li><li><span>10 keys</span><b>₱816</b></li></ul><p>Server-only kill effects and animations.</p></div>
+      <div class="card crate cp" style="--c:#ff7eb6" tabindex="0" role="button" aria-haspopup="dialog" aria-label="See Fantasy Cupcake"><div class="cp-pic"><img src="images/store/crate-fantasy-cupcake.webp" alt="Fantasy Cupcake" loading="lazy" width="720" height="720"><span class="cp-more">Tap to see more</span></div><div class="ch"><h4>Fantasy Cupcake</h4><span class="off">10% OFF</span></div><ul class="keys"><li><span>1 key</span><b>₱378</b></li><li><span>Full bundle</span><b>₱1600</b></li></ul><p>Cupcake hat, crossbody bag and an auto-fishing rod. The bundle adds a diamond spawner, 2 free cosmetic keys and a Wings key.</p></div>
+      <div class="card crate cp" style="--c:#c084fc" tabindex="0" role="button" aria-haspopup="dialog" aria-label="See Wings Crate"><div class="cp-pic"><img src="images/store/crate-wings.webp" alt="Wings Crate" loading="lazy" width="720" height="720"><span class="cp-more">Tap to see more</span></div><div class="ch"><h4>Wings Crate</h4><span class="off">20% OFF</span></div><ul class="keys"><li><span>1 key</span><b>₱187</b></li><li><span>5 keys</span><b>₱862</b></li><li><span>10 keys</span><b>₱1500</b></li></ul><p>Every custom wing and elytra skin on the server.</p></div>
+      <div class="card crate cp" style="--c:#e11d48" tabindex="0" role="button" aria-haspopup="dialog" aria-label="See BloodRose Vampire"><div class="cp-pic"><img src="images/store/crate-bloodrose-vampire.webp" alt="BloodRose Vampire" loading="lazy" width="720" height="720"><span class="cp-more">Tap to see more</span></div><div class="ch"><h4>BloodRose Vampire</h4><span class="off">15% OFF</span></div><ul class="keys"><li><span>1 key</span><b>₱110</b></li><li><span>5 keys</span><b>₱442</b></li><li><span>10 keys</span><b>₱799</b></li></ul><p>Gothic vampire cosmetics.</p></div>
+      <div class="card crate cp" style="--c:#a855f7" tabindex="0" role="button" aria-haspopup="dialog" aria-label="See Moonveil Fairy"><div class="cp-pic"><img src="images/store/crate-moonveil-fairy.webp" alt="Moonveil Fairy" loading="lazy" width="720" height="720"><span class="cp-more">Tap to see more</span></div><div class="ch"><h4>Moonveil Fairy</h4><span class="off">15% OFF</span></div><ul class="keys"><li><span>1 key</span><b>₱110</b></li><li><span>5 keys</span><b>₱442</b></li><li><span>10 keys</span><b>₱799</b></li></ul><p>Fairy cosmetics and trails.</p></div>
+      <div class="card crate cp" style="--c:#38bdf8" tabindex="0" role="button" aria-haspopup="dialog" aria-label="See Frostbite Glacial"><div class="cp-pic"><img src="images/store/crate-frostbite-glacial.webp" alt="Frostbite Glacial" loading="lazy" width="720" height="720"><span class="cp-more">Tap to see more</span></div><div class="ch"><h4>Frostbite Glacial</h4><span class="off">15% OFF</span></div><ul class="keys"><li><span>1 key</span><b>₱110</b></li><li><span>5 keys</span><b>₱442</b></li><li><span>10 keys</span><b>₱799</b></li></ul><p>Ice themed cosmetics.</p></div>
+      <div class="card crate cp" style="--c:#a3a3a3" tabindex="0" role="button" aria-haspopup="dialog" aria-label="See The Joker"><div class="cp-pic"><img src="images/store/crate-the-joker.webp" alt="The Joker" loading="lazy" width="720" height="720"><span class="cp-more">Tap to see more</span></div><div class="ch"><h4>The Joker</h4><span class="off">15% OFF</span></div><ul class="keys"><li><span>1 key</span><b>₱110</b></li><li><span>5 keys</span><b>₱442</b></li><li><span>10 keys</span><b>₱799</b></li></ul><p>Joker themed cosmetics.</p></div>
+      <div class="card crate cp" style="--c:#facc15" tabindex="0" role="button" aria-haspopup="dialog" aria-label="See Elite Kill Effects"><div class="cp-pic"><img src="images/store/crate-elite-kill-effects.webp" alt="Elite Kill Effects" loading="lazy" width="720" height="720"><span class="cp-more">Tap to see more</span></div><div class="ch"><h4>Elite Kill Effects</h4><span class="off">20% OFF</span></div><ul class="keys"><li><span>1 key</span><b>₱102</b></li><li><span>5 keys</span><b>₱484</b></li><li><span>10 keys</span><b>₱816</b></li></ul><p>Server-only kill effects and animations.</p></div>
     </div>
     <p class="fine">Got 3 of the same cosmetic? Trade them back for a key. Buying 10 keys lets you pick one cosmetic you want from that crate. Open a ticket in #support with proof.</p>
 
     <h2 class="sub-h">Pets <span class="dim">· Cubees with skills</span></h2>
     <div class="crates">
-      <div class="card crate" style="--c:#22c55e"><div class="ch"><h4>Social Media Pets</h4><span class="off">20% OFF</span></div><ul class="keys"><li><span>Pet of your choice</span><b>₱200</b></li></ul><p>Discord, Facebook, Instagram, Kick, Reddit, TikTok, Twitch, Twitter, X, YouTube or Website pet.</p></div>
-      <div class="card crate" style="--c:#8b5cf6"><div class="ch"><h4>JJK Mixed Pets</h4><span class="off">25% OFF</span></div><ul class="keys"><li><span>Pet of your choice</span><b>₱525</b></li></ul><p>Curse Breaker, Endless, Shadow or Voodoo Sorcerer. With skills.</p></div>
-      <div class="card crate" style="--c:#dc2626"><div class="ch"><h4>JJK Mixed Pets 2</h4><span class="off">25% OFF</span></div><ul class="keys"><li><span>Pet of your choice</span><b>₱525</b></li></ul><p>Curse King, Gambler Sorcerer, Manifest Sorcerer or Soul Twister. With skills.</p></div>
-      <div class="card crate" style="--c:#2dd4bf"><div class="ch"><h4>Anime Saga Pets</h4><span class="off">15% OFF</span></div><ul class="keys"><li><span>Pet of your choice</span><b>₱425</b></li></ul><p>Lion Sin, Anti Magician, Cyber Duosword, Cyborg of Destruction or Death Writer. With skills.</p></div>
+      <div class="card crate cp" style="--c:#22c55e" tabindex="0" role="button" aria-haspopup="dialog" aria-label="See Social Media Pets" data-pets="Discord Pet|Facebook Pet|Instagram Pet|Kick Pet|Reddit Pet|TikTok Pet|Twitch Pet|Twitter Pet|Website Pet|X Pet|YouTube Pet"><div class="cp-pic"><img src="images/store/pets-social-media-b.webp" alt="Social Media Pets" loading="lazy" width="720" height="720"><span class="cp-more">Tap to see more</span></div><div class="ch"><h4>Social Media Pets</h4><span class="off">20% OFF</span></div><ul class="keys"><li><span>Pet of your choice</span><b>₱200</b></li></ul><p>Discord, Facebook, Instagram, Kick, Reddit, TikTok, Twitch, Twitter, X, YouTube or Website pet.</p></div>
+      <div class="card crate cp" style="--c:#8b5cf6" tabindex="0" role="button" aria-haspopup="dialog" aria-label="See JJK Mixed Pets" data-pets="Curse Breaker Sorcerer Pet|Endless Sorcerer Pet|Shadow Sorcerer Pet|Voodoo Sorcerer Pet"><div class="cp-pic"><img src="images/store/pets-jjk-mixed-b.webp" alt="JJK Mixed Pets" loading="lazy" width="720" height="720"><span class="cp-more">Tap to see more</span></div><div class="ch"><h4>JJK Mixed Pets</h4><span class="off">25% OFF</span></div><ul class="keys"><li><span>Pet of your choice</span><b>₱525</b></li></ul><p>Curse Breaker, Endless, Shadow or Voodoo Sorcerer. With skills.</p></div>
+      <div class="card crate cp" style="--c:#dc2626" tabindex="0" role="button" aria-haspopup="dialog" aria-label="See JJK Mixed Pets 2" data-pets="Curse King Cubee|Gambler Sorcerer Cubee|Manifest Sorcerer Cubee|Soul Twister Cubee"><div class="cp-pic"><img src="images/store/pets-jjk-mixed-2-b.webp" alt="JJK Mixed Pets 2" loading="lazy" width="720" height="720"><span class="cp-more">Tap to see more</span></div><div class="ch"><h4>JJK Mixed Pets 2</h4><span class="off">25% OFF</span></div><ul class="keys"><li><span>Pet of your choice</span><b>₱525</b></li></ul><p>Curse King, Gambler Sorcerer, Manifest Sorcerer or Soul Twister. With skills.</p></div>
+      <div class="card crate cp" style="--c:#2dd4bf" tabindex="0" role="button" aria-haspopup="dialog" aria-label="See Anime Saga Pets" data-pets="Lion Sin Cubee|Anti Magician Cubee|Cyber Duosword Cubee|Cyborg Of Destruction Cubee|Death Writer Cubee"><div class="cp-pic"><img src="images/store/pets-anime-saga-b.webp" alt="Anime Saga Pets" loading="lazy" width="720" height="720"><span class="cp-more">Tap to see more</span></div><div class="ch"><h4>Anime Saga Pets</h4><span class="off">15% OFF</span></div><ul class="keys"><li><span>Pet of your choice</span><b>₱425</b></li></ul><p>Lion Sin, Anti Magician, Cyber Duosword, Cyborg of Destruction or Death Writer. With skills.</p></div>
     </div>
 
     <h2 class="sub-h">Gear crates</h2>
@@ -3751,6 +3839,92 @@ const STAFF_LINKS = {
       for (let i = 0; i < (big ? 30 : 12); i++) { const it = big && i % 3 === 0, s = document.createElement(it ? 'img' : 'i'); if (it) { s.src = loot[i % 3]; s.alt = ''; } else s.style.background = cols[i % 5];
         s.className = 'vb-bit'; s.style.left = x0 + 'px'; s.style.top = y0 + 'px'; s.style.setProperty('--x', (Math.random() * 260 - 130).toFixed(0) + 'px'); s.style.setProperty('--y', -(Math.random() * 100 + 40).toFixed(0) + 'px'); s.style.setProperty('--r', (Math.random() * 720 - 360).toFixed(0) + 'deg');
         box.append(s); setTimeout(() => s.remove(), 1300); } }); }
+})();
+</script>
+
+<script>
+/* ===== Store pop-up view: tap a crate or pet card to see the big picture, prices and the Buy button ===== */
+(() => {
+  const cards = [...document.querySelectorAll('#store .crate.cp')]; if (!cards.length) return;
+  const DISCORD = 'https://discord.gg/eNdGWRnajT';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let rate = 1, cur = -1, opener = null, busy = false;
+  const ms = t => t / rate;
+  const m = document.createElement('div'); m.className = 'cp-modal'; m.hidden = true;
+  m.innerHTML = '<div class="cp-bg"></div><div class="cp-box" role="dialog" aria-modal="true" aria-labelledby="cp-title"><button class="cp-x" type="button" aria-label="Close">×</button>' +
+    '<div class="cp-art"><img alt=""><div class="cp-spark"></div><button class="cp-nav cp-prev" type="button" aria-label="Previous">‹</button><button class="cp-nav cp-next" type="button" aria-label="Next">›</button></div><div class="cp-info"></div></div>';
+  document.body.append(m);
+  const box = m.querySelector('.cp-box'), art = m.querySelector('.cp-art img'), info = m.querySelector('.cp-info'), spark = m.querySelector('.cp-spark');
+  for (let i = 0; i < 14; i++) { const e = document.createElement('i'); e.style.cssText = `left:${6 + Math.random() * 88}%;top:${45 + Math.random() * 50}%;--t:${2.4 + Math.random() * 2}s;--d:${-Math.random() * 4}s`; spark.append(e); }
+
+  function fill(c) {
+    const name = c.querySelector('h4').textContent.trim(), off = c.querySelector('.off'), pets = c.dataset.pets ? c.dataset.pets.split('|') : null;
+    const skills = /with skills/i.test(c.querySelector('p').textContent);
+    m.style.setProperty('--c', c.style.getPropertyValue('--c'));
+    art.src = c.querySelector('.cp-pic img').src; art.alt = name;
+    const keys = [...c.querySelectorAll('.keys li')].map((li, r) => `<li style="--r:${r}"><span>${li.querySelector('span').textContent}</span><b data-n="${li.querySelector('b').textContent.replace(/[^\d]/g, '')}" data-t="${li.querySelector('b').textContent}">${li.querySelector('b').textContent}</b></li>`).join('');
+    const parts = [off ? off.outerHTML : '', `<span class="cp-count">${pets ? 'Pet crate' : 'Crate'} ${cur + 1} of ${cards.length}</span>`, `<h3 id="cp-title">${name}</h3>`, `<ul class="keys">${keys}</ul>`,
+      pets ? `<div class="cp-pets">${pets.map((x, i) => `<span style="--p:${i}">${x}</span>`).join('')}</div>` + (skills ? '<p>Every pet here comes with skills. Pick the one you want in your ticket.</p>' : '<p>Pick the one you want in your ticket.</p>') : `<p>${c.querySelector('p').textContent}</p>`,
+      `<a class="btn primary cp-buy" href="${DISCORD}" target="_blank" rel="noopener">Buy on Discord</a>`, '<p>Open a ticket and tell staff what you want. Staff will help you pay.</p>'].filter(Boolean);
+    info.className = 'cp-info cp-in'; info.innerHTML = parts.map((h, k) => h.replace(/^<(\w+)/, `<$1 style="--k:${k}"`)).join('');
+    if (!calm.matches) info.querySelectorAll('.keys b').forEach(b => countUp(b));
+  }
+  function countUp(b) {   /* prices run up from 0 to the real price */
+    const to = +b.dataset.n, t0 = performance.now(), dur = 700, pre = b.dataset.t.replace(/[\d,]+/, '#');
+    const step = now => { const k = Math.min(1, (now - t0) * rate / dur), v = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      b.textContent = pre.replace('#', v.toLocaleString('en-US')); if (k < 1 && b.isConnected) requestAnimationFrame(step); else b.textContent = b.dataset.t; };
+    b.textContent = pre.replace('#', '0'); setTimeout(() => requestAnimationFrame(step), ms(300));
+  }
+  function flip(c, back) {   /* the pop-up grows from (or shrinks into) the card's picture */
+    const a = c.querySelector('.cp-pic').getBoundingClientRect(), b = box.getBoundingClientRect();
+    const from = { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`, opacity: .3, borderRadius: '12px' };
+    const to = { transform: 'none', opacity: 1, borderRadius: '18px' };
+    return box.animate(back ? [to, from] : [from, to], { duration: back ? 280 : 460, easing: back ? 'cubic-bezier(.5,0,.75,0)' : 'cubic-bezier(.2,.8,.2,1)' });
+  }
+  function open(i) {
+    if (busy) return; cur = i; opener = cards[i]; fill(cards[i]);
+    m.hidden = false; m.classList.remove('closing'); m.classList.add('open'); document.documentElement.style.overflow = 'hidden';
+    if (!calm.matches) { const an = flip(cards[i]); an.playbackRate = rate; }
+    m.querySelector('.cp-x').focus({ preventScroll: true });
+  }
+  function close() {
+    if (m.hidden || busy) return; busy = true; m.classList.add('closing');
+    const done = () => { m.hidden = true; m.classList.remove('open', 'closing'); document.documentElement.style.overflow = ''; busy = false; if (opener) opener.focus({ preventScroll: true }); };
+    if (calm.matches) return done();
+    const an = flip(cards[cur], true); an.playbackRate = rate; an.onfinish = done;
+  }
+  function go(d) {   /* arrows: the next crate slides in */
+    if (busy) return; busy = true; const n = (cur + d + cards.length) % cards.length;
+    const out = calm.matches ? null : [art, info].map(el => el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-d * 40}px)` }], { duration: 180, easing: 'ease-in', fill: 'forwards' }));
+    const swap = () => { cur = n; opener = cards[n]; fill(cards[n]);
+      if (!calm.matches) [art, info].forEach(el => { el.getAnimations().forEach(x => { if (x.effect && x.effect.getKeyframes().length === 2 && !x.animationName) x.cancel(); });
+        const an = el.animate([{ opacity: 0, transform: `translateX(${d * 40}px)` }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'ease-in-out' }); an.playbackRate = rate; });
+      busy = false; };
+    if (out) { out.forEach(x => x.playbackRate = rate); out[0].onfinish = swap; } else swap();
+  }
+  cards.forEach((c, i) => {
+    c.addEventListener('click', e => { if (!e.target.closest('a')) open(i); });
+    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+  });
+  m.querySelector('.cp-bg').onclick = close; m.querySelector('.cp-x').onclick = close;
+  m.querySelector('.cp-prev').onclick = () => go(-1); m.querySelector('.cp-next').onclick = () => go(1);
+  addEventListener('keydown', e => { if (m.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1);
+    if (e.key === 'Tab') { const f = [...box.querySelectorAll('button, a')]; const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } } });
+  let sx = 0; box.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
+  box.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); });
+
+  /* ?anim adds Replay / Slow motion buttons for testing the animations */
+  if (new URLSearchParams(location.search).has('anim')) {
+    const t = document.createElement('div'); t.className = 'cp-test';
+    t.innerHTML = '<span>Store</span><button type="button" data-t="replay">↻ Replay</button><button type="button" data-t="slow" aria-pressed="false">Slow motion</button>';
+    document.body.append(t); let iv;
+    t.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.t === 'slow') { rate = rate === 1 ? .25 : 1; b.setAttribute('aria-pressed', rate !== 1); clearInterval(iv);
+        const set = () => document.getAnimations().forEach(x => x.playbackRate = rate); set(); if (rate !== 1) iv = setInterval(set, 50); }
+      if (b.dataset.t === 'replay') { if (!m.hidden) { const i = cur; m.hidden = true; m.classList.remove('open', 'closing'); busy = false; requestAnimationFrame(() => open(i)); }
+        else cards.forEach(c => { c.classList.remove('sv'); void c.offsetWidth; requestAnimationFrame(() => c.classList.add('sv')); }); } });
+  }
 })();
 </script>
 </body>
