@@ -2360,6 +2360,140 @@
   #ti .ti-clone { filter: var(--sil); }
   #ti .ti-clone .ti-mk { filter: none; transform: scale(1.05); }
 </style>
+<style id="sw-css">
+  /* ===== Our streamers: swipe feed ===== */
+  .sw-sec { margin: 0 0 30px; }
+  .sw-h { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 16px; }
+  .sw-h p { margin: 0; color: var(--muted); font-size: 14px; }
+  .sw { display: grid; grid-template-columns: 340px 1fr; gap: 28px; align-items: center; }
+  .sw-stage { position: relative; display: grid; place-items: center; padding: 18px 0; perspective: 1100px; }
+  /* 12. coloured glow behind the phone */
+  .sw-glow { position: absolute; width: 78%; height: 70%; border-radius: 50%; background-color: var(--ac, #fe2c55); filter: blur(70px); opacity: .45; transition: background-color .8s ease-in-out; pointer-events: none; }
+  .sw-ph { position: relative; width: 300px; aspect-ratio: 300/522; /* screen inside the 7px frame is 9:16, the same shape as the posters */ border-radius: 34px; border: 7px solid #0b0b0d; outline: 1px solid var(--line2); background: #000; box-shadow: 0 30px 60px -28px #000, inset 0 0 0 1px rgba(255,255,255,.06); transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s ease-out; touch-action: none; }
+  .sw-ph::before { content: ""; position: absolute; z-index: 9; top: 8px; left: 50%; width: 82px; height: 20px; margin-left: -41px; border-radius: 999px; background: #0b0b0d; }
+  /* 1. phone rises in, tilted, and settles */
+  .sw.go .sw-ph { animation: swRise 1s ease-out both; }
+  @keyframes swRise { from { opacity: 0; transform: translateY(80px) rotateX(28deg) scale(.9); } }
+  .sw-screen { position: absolute; inset: 0; border-radius: 27px; overflow: hidden; background: #000; }
+  /* 2. screen powers on: a line of light opens into the picture */
+  .sw.go .sw-screen { animation: swPower .9s ease-out .7s both; }
+  @keyframes swPower { 0% { clip-path: inset(50% 48% 50% 48%); filter: brightness(3); } 35% { clip-path: inset(49.4% 0 49.4% 0); filter: brightness(3); } 100% { clip-path: inset(0 0 0 0); filter: brightness(1); } }
+  .sw-track { position: absolute; inset: 0; transition: transform .75s ease-in-out; }
+  .sw-track.drag { transition: none; }
+  .sw-s { position: absolute; left: 0; right: 0; height: 100%; overflow: hidden; }
+  /* 3. swipe with parallax: the old one shrinks and dims, the new one slides in over it */
+  .sw-img { position: absolute; inset: 0; transition: transform .75s ease-in-out, filter .75s ease-in-out; }
+  .sw-s.sw-prev .sw-img { transform: translateY(30%) scale(.86); filter: brightness(.35); }
+  .sw-s.sw-next .sw-img { transform: translateY(-22%); }
+  .sw-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* 13. slow zoom on the current picture */
+  .sw-s.sw-cur .sw-img img { animation: swKen 9s ease-in-out infinite alternate; }
+  @keyframes swKen { from { transform: scale(1); } to { transform: scale(1.04); } }
+  .sw-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.45), transparent 22%, transparent 50%, rgba(0,0,0,.92)); }
+  .sw-ui { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .sw-ui a, .sw-ui button { pointer-events: auto; }
+  /* 7. STREAMER badge slides in + pulse ring */
+  .sw-badge { position: absolute; top: 40px; left: 14px; padding: 4px 9px; border-radius: 6px; background: #fe2c55; color: #fff; font: 600 11px Rubik, sans-serif; letter-spacing: .08em; }
+  .sw-ui.in .sw-badge { animation: swSlideL .5s ease-out both, swPulse 1.8s ease-out .5s infinite; }
+  @keyframes swSlideL { from { opacity: 0; transform: translateX(-30px); } }
+  @keyframes swPulse { 0% { box-shadow: 0 0 0 0 rgba(254,44,85,.6); } 100% { box-shadow: 0 0 0 12px rgba(254,44,85,0); } }
+  .sw-live { position: absolute; top: 40px; right: 14px; display: flex; align-items: center; gap: 6px; color: #fff; font: 600 12px Rubik, sans-serif; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+  .sw-bot { position: absolute; left: 16px; right: 64px; bottom: 16px; display: grid; gap: 4px; color: #fff; }
+  /* 4. name rises in letter by letter */
+  .sw-name { font: 600 26px/1.15 Rubik, sans-serif; display: flex; flex-wrap: wrap; overflow: hidden; padding-bottom: 2px; }
+  .sw-name span { display: inline-block; }
+  .sw-ui.in .sw-name span { animation: swChar .55s ease-out both; animation-delay: calc(var(--d) * 40ms + .1s); }
+  @keyframes swChar { from { opacity: 0; transform: translateY(110%) rotate(8deg); } }
+  /* 5. TikTok handle types itself out */
+  .sw-handle { font: 400 14px Rubik, sans-serif; color: rgba(255,255,255,.8); min-height: 1.4em; }
+  .sw-handle::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: #fff; animation: swBlink .8s steps(1) infinite; }
+  @keyframes swBlink { 50% { opacity: 0; } }
+  /* 10. music disc spins + song text scrolls */
+  .sw-music { display: flex; align-items: center; gap: 6px; font: 400 12px Rubik, sans-serif; color: rgba(255,255,255,.85); overflow: hidden; white-space: nowrap; -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent); }
+  .sw-music .m { flex: 1; min-width: 0; overflow: hidden; } .sw-music .m span { display: inline-block; padding-left: 4px; animation: swMarq 9s linear infinite; }
+  @keyframes swMarq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  /* 6. follow button pops in, then a shine sweeps across */
+  .sw-follow { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; padding: 10px 14px; border-radius: 10px; background: #fe2c55; color: #fff; font: 600 15px Rubik, sans-serif; text-decoration: none; transition: transform .2s ease-in-out, background-color .2s ease-in-out; }
+  .sw-follow:hover { transform: translateY(-2px); background: #ff4769; }
+  .sw-follow svg { width: 17px; height: 17px; fill: currentColor; }
+  .sw-follow::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); animation: swShine 2.8s linear 1.2s infinite; }
+  @keyframes swShine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+  .sw-ui.in .sw-follow { animation: swPop .6s ease-out .45s both; }
+  @keyframes swPop { 0% { opacity: 0; transform: scale(.4); } 60% { opacity: 1; transform: scale(1.08); } 100% { transform: scale(1); } }
+  .sw-ui.out .sw-badge, .sw-ui.out .sw-bot, .sw-ui.out .sw-rail { opacity: 0; transition: opacity .2s ease-in; }
+  .sw-rail { position: absolute; right: 10px; bottom: 22px; display: grid; gap: 14px; justify-items: center; color: #fff; font: 600 11px Rubik, sans-serif; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+  .sw-rail > span, .sw-rail > button { display: grid; justify-items: center; gap: 2px; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+  .sw-rail svg { width: 28px; height: 28px; fill: #fff; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); transition: fill .2s ease-in-out; }
+  .sw-av { width: 42px; height: 42px; border-radius: 50%; border: 2px solid #fff; overflow: hidden; } .sw-av img { width: 100%; height: 100%; object-fit: cover; }
+  .sw-ui.in .sw-rail > * { animation: swSlideR .45s ease-out both; animation-delay: calc(var(--d) * 70ms + .2s); }
+  @keyframes swSlideR { from { opacity: 0; transform: translateX(24px); } }
+  .sw-disc { width: 38px; height: 38px; border-radius: 50%; border: 8px solid #1d1d1f; overflow: hidden; animation: swSpin 4s linear infinite; } .sw-disc img { width: 100%; height: 100%; object-fit: cover; }
+  @keyframes swSpin { to { transform: rotate(360deg); } }
+  /* 9. double-tap: big heart + the like turns red */
+  .sw-like.on svg { fill: #fe2c55; animation: swLikePop .45s ease-out; }
+  @keyframes swLikePop { 50% { transform: scale(1.35); } }
+  .sw-burst { position: absolute; z-index: 4; width: 96px; height: 96px; margin: -48px 0 0 -48px; fill: #fe2c55; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); pointer-events: none; animation: swBurst .9s ease-out forwards; }
+  @keyframes swBurst { 0% { opacity: 0; transform: scale(.2) rotate(var(--r)); } 25% { opacity: 1; transform: scale(1.2) rotate(var(--r)); } 55% { transform: scale(1) rotate(var(--r)); } 100% { opacity: 0; transform: translateY(-120px) scale(.8) rotate(var(--r)); } }
+  /* 8. hearts float up the side */
+  .sw-float { position: absolute; z-index: 3; right: 18px; bottom: 150px; width: 20px; height: 20px; fill: var(--c); pointer-events: none; animation: swFloat 2.6s ease-out forwards; }
+  @keyframes swFloat { 0% { opacity: 0; transform: translate(0, 0) scale(.4); } 15% { opacity: 1; transform: translate(0, -20px) scale(1); } 100% { opacity: 0; transform: translate(var(--x), -260px) scale(.7) rotate(var(--r)); } }
+  /* dots on the right edge */
+  .sw-dots { position: absolute; z-index: 3; left: 6px; top: 50%; translate: 0 -50%; display: grid; gap: 6px; }
+  .sw-dots i { width: 4px; height: 12px; border-radius: 4px; background: rgba(255,255,255,.35); transition: height .4s ease-in-out, background-color .4s ease-in-out; }
+  .sw-dots i.on { height: 28px; background: #fff; }
+  /* 16. "swipe up" hint bounces at the start */
+  .sw-hint { position: absolute; z-index: 5; left: 50%; top: 46%; translate: -50% 0; display: grid; justify-items: center; gap: 4px; color: #fff; font: 600 13px Rubik, sans-serif; text-shadow: 0 2px 6px rgba(0,0,0,.7); opacity: 0; pointer-events: none; }
+  .sw-hint svg { width: 34px; height: 34px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 2px 4px rgba(0,0,0,.6)); }
+  .sw.go .sw-hint { animation: swHint 3.2s ease-in-out 1.8s both; }
+  @keyframes swHint { 0% { opacity: 0; transform: translateY(20px); } 12% { opacity: 1; transform: translateY(0); } 25% { transform: translateY(-16px); } 38% { transform: translateY(0); } 51% { transform: translateY(-16px); } 64% { transform: translateY(0); } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px); } }
+  .sw.touched .sw-hint { display: none; }
+
+  /* 14. list slides in one by one */
+  .sw-list { display: grid; gap: 10px; }
+  .sw-it { position: relative; display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: 600 16px Rubik, sans-serif; text-align: left; cursor: pointer; transition: border-color .3s ease-in-out, background-color .3s ease-in-out, transform .3s ease-in-out; }
+  .sw.go .sw-it { animation: swListIn .6s ease-out both; animation-delay: calc(var(--i) * 90ms + .4s); }
+  @keyframes swListIn { from { opacity: 0; transform: translateX(50px); filter: blur(6px); } }
+  .sw-it:hover { transform: translateX(-4px); border-color: var(--line2); }
+  .sw-it small { display: block; color: var(--muted); font: 400 13px Rubik, sans-serif; margin-top: 2px; }
+  /* 15. active streamer: spinning ring + progress bar */
+  .sw-ring { position: relative; flex: none; width: 50px; height: 50px; border-radius: 50%; padding: 3px; }
+  .sw-ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--line2); }
+  .sw-it.on .sw-ring::before { background: conic-gradient(#25f4ee, #fe2c55, #25f4ee); animation: swSpin 2.4s linear infinite; }
+  .sw-ring img { position: relative; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--panel); display: block; }
+  .sw-it.on { border-color: color-mix(in srgb, var(--ac) 70%, transparent); background: color-mix(in srgb, var(--ac) 12%, var(--panel)); transform: translateX(-8px); }
+  .sw-bar { margin-left: auto; width: 60px; height: 4px; border-radius: 4px; background: var(--line2); overflow: hidden; }
+  .sw-bar i { display: block; height: 100%; width: 0; background: var(--ac); }
+  .sw-it.on .sw-bar i { animation: swBar var(--dur, 4.5s) linear forwards; }
+  .sw.paused .sw-it.on .sw-bar i { animation-play-state: paused; }
+  @keyframes swBar { to { width: 100%; } }
+  /* 18. become a streamer: moving dashed border */
+  .sw-join { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; color: var(--soft); text-decoration: none; font-size: 14px;
+    background: linear-gradient(var(--bg2, var(--panel)), var(--bg2, var(--panel))) padding-box, repeating-linear-gradient(90deg, var(--line2) 0 10px, transparent 10px 18px) border-box; border: 1.5px solid transparent; background-size: auto, 36px 100%; animation: swAnts 1.2s linear infinite; }
+  .sw.go .sw-join { animation: swAnts 1.2s linear infinite, swListIn .6s ease-out both; animation-delay: 0s, calc(var(--i) * 90ms + .4s); }
+  @keyframes swAnts { to { background-position: 0 0, 36px 0; } }
+  .sw-join b { display: block; color: var(--text); font-size: 16px; }
+  .sw-join .plus { flex: none; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; border: 2px dashed var(--line2); font-size: 24px; transition: transform .4s ease-in-out; }
+  .sw-join:hover .plus { transform: rotate(90deg); }
+
+  .sw-test { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 14px; padding: 10px 12px; border: 1px dashed var(--line2); border-radius: 12px; font-size: 14px; color: var(--soft); }
+  .sw-test button { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line2); background: none; color: var(--text); font: 500 14px Rubik, sans-serif; cursor: pointer; }
+  .sw-test button.on { background: var(--accent); color: var(--on); border-color: transparent; }
+  .sw-test details { flex-basis: 100%; } .sw-test summary { cursor: pointer; color: var(--text); }
+  .sw-test ol { margin: 8px 0 0; padding-left: 22px; columns: 2; column-gap: 28px; color: var(--soft); line-height: 1.6; }
+
+  @media (max-width: 760px) {
+    .sw { grid-template-columns: 1fr; gap: 14px; }
+    .sw-ph { width: min(250px, 66vw); } .sw-name { font-size: 22px; } .sw-follow { padding: 8px 10px; font-size: 14px; }
+    .sw-list { grid-auto-flow: column; grid-auto-columns: 74px; overflow-x: auto; padding: 8px 4px 6px; gap: 8px; scroll-snap-type: x mandatory; }
+    .sw-it { flex-direction: column; gap: 6px; padding: 8px 4px; font-size: 12px; text-align: center; scroll-snap-align: center; }
+    .sw-it.on { transform: translateY(-4px); }
+    .sw-it small { display: none; } .sw-it > span:not(.sw-ring):not(.sw-bar) { max-width: 66px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sw-ring { width: 46px; height: 46px; } .sw-bar { margin: 0; width: 40px; }
+    .sw-join { flex-direction: column; gap: 6px; padding: 8px 4px; font-size: 0; text-align: center; } .sw-join b { font-size: 12px; } .sw-join .plus { width: 46px; height: 46px; }
+    .sw-test ol { columns: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sw-sec *, .sw-sec *::before, .sw-sec *::after { animation: none !important; transition: none !important; } }
+</style>
 </head>
 <body>
 <script>/* Opening intro "Blade & embers": waits for the logo (max 2.5 s) behind a black cover, plays once per visit, any click or key skips */
@@ -3924,6 +4058,134 @@ const STAFF_LINKS = {
         const set = () => document.getAnimations().forEach(x => x.playbackRate = rate); set(); if (rate !== 1) iv = setInterval(set, 50); }
       if (b.dataset.t === 'replay') { if (!m.hidden) { const i = cur; m.hidden = true; m.classList.remove('open', 'closing'); busy = false; requestAnimationFrame(() => open(i)); }
         else cards.forEach(c => { c.classList.remove('sv'); void c.offsetWidth; requestAnimationFrame(() => c.classList.add('sv')); }); } });
+  }
+})();
+</script>
+
+<script id="sw-js">
+(() => {
+  /* ===== streamers, in order. [name, TikTok handle, picture, colour] ===== */
+  const STREAMERS = [
+    ['Woonugh', 'woonuugh', 'woonugh', '#ff7a9a'],
+    ['Nabiyahh', '_cookieepotieee', 'nabiyahh', '#9fc08a'],
+    ['Kenji', 'kenjicxz', 'kenji', '#4cc25a'],
+    ['Riri Bunny_', 'milklvrr', 'riri', '#a88bf0'],
+    ['Dea', 'axchils', 'dea', '#8fa4c8'],
+  ];
+  const POSTERS = ['woonugh', 'nabiyahh', 'kenji', 'riri', 'dea'];   /* streamers that already have their skin poster */
+  const DUR = 4500;
+  const pic = p => POSTERS.includes(p) ? `images/streamers/${p}-poster.jpg?v=2` : `images/streamers/${p}-tall.jpg`;
+  const sq = p => `images/streamers/${p}-pfp.jpg`;
+  const TT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.2a7.4 7.4 0 0 0 4.3 1.4V7.5a4.3 4.3 0 0 1-3.3-1.7z"/></svg>';
+  const HEART_P = '<path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/>';
+  const svg = (inner, cls = '') => `<svg viewBox="0 0 24 24" class="${cls}" aria-hidden="true">${inner}</svg>`;
+
+  const apps = [...document.querySelectorAll('#staff h2.sub-h')].find(h => /Applications/.test(h.textContent));
+  if (!apps) return;
+  const TEST = new URLSearchParams(location.search).has('anim');
+  const sec = document.createElement('div'); sec.className = 'sw-sec';
+  const LEGEND = ['Phone rises in, tilted, and settles', 'Screen powers on: a line of light opens up', 'Swipe with depth: old picture shrinks and dims, new one slides over it', 'Name rises in letter by letter', 'TikTok handle types itself out', 'Follow button pops in, then a shine sweeps across', 'STREAMER badge slides in with a pulse ring', 'Hearts float up the side', 'Double-tap the screen: big heart burst, Like turns red', 'Music disc spins and the song text scrolls', 'Phone tilts in 3D with your mouse', 'Coloured glow behind the phone changes per streamer', 'Slow zoom on the current picture', 'List slides in one by one', 'Active streamer: spinning ring and a bar counting to the next swipe', '"Swipe up" hint bounces at the start', 'Drag, scroll or swipe the phone yourself', 'Become a streamer card: moving dashed border'];
+  sec.innerHTML = (TEST ? `<div class="sw-test"><b>Test:</b><button type="button" data-replay>Replay</button><button type="button" data-slow>Slow motion</button><details><summary>The ${LEGEND.length} animations</summary><ol>${LEGEND.map(t => `<li>${t}</li>`).join('')}</ol></details></div>` : '') + `
+    <div class="sw-h"><h2 class="sub-h" style="margin:0">Our streamers</h2><p>Catch them live on TikTok playing on Tokyo Core.</p></div><div class="sw-mount"></div>`;
+  apps.before(sec);
+  const mount = sec.querySelector('.sw-mount');
+  let timers = [], cleanup = [];
+
+  function build() {
+    timers.forEach(clearInterval); timers.forEach(clearTimeout); timers = []; cleanup.forEach(f => f()); cleanup = [];
+    mount.innerHTML = `<div class="sw" style="--ac:${STREAMERS[0][3]};--dur:${DUR}ms">
+      <div class="sw-stage"><div class="sw-glow"></div>
+        <div class="sw-ph" tabindex="0" aria-label="Streamer feed. Use the arrow keys or swipe up and down.">
+          <div class="sw-screen">
+            <div class="sw-track">${STREAMERS.map(([n, h, p], i) => `<div class="sw-s" style="top:${i * 100}%"><div class="sw-img"><img src="${pic(p)}" alt="${n}"></div></div>`).join('')}</div>
+            <div class="sw-shade"></div>
+            <div class="sw-ui"></div>
+            <div class="sw-dots">${STREAMERS.map(() => '<i></i>').join('')}</div>
+            <div class="sw-hint"><svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/><path d="M6 20l6-6 6 6" opacity=".5"/></svg>Swipe up</div>
+          </div>
+        </div>
+      </div>
+      <div class="sw-list">${STREAMERS.map(([n, h, p], i) => `<button type="button" class="sw-it" style="--i:${i}" data-k="${i}"><span class="sw-ring"><img src="${sq(p)}" alt=""></span><span>${n}<small>@${h}</small></span><span class="sw-bar"><i></i></span></button>`).join('')}
+        <a class="sw-join" href="#staff" style="--i:${STREAMERS.length}"><span class="plus">+</span><span><b>Become a streamer</b>Streamer applications are open.</span></a></div>
+    </div>`;
+    const sw = mount.querySelector('.sw'), ph = sw.querySelector('.sw-ph'), screen = sw.querySelector('.sw-screen'), track = sw.querySelector('.sw-track'), ui = sw.querySelector('.sw-ui');
+    const slides = [...sw.querySelectorAll('.sw-s')], dots = [...sw.querySelectorAll('.sw-dots i')], items = [...sw.querySelectorAll('.sw-it')];
+    sw.querySelector('.sw-join').onclick = e => { e.preventDefault(); const t = document.getElementById('apt-5'); if (t) { t.click(); t.scrollIntoView({ behavior: 'smooth', block: 'center' }); } };
+    let k = 0, auto, typer, liked = false;
+
+    const renderUI = () => {
+      const [n, h, p, c] = STREAMERS[k];
+      ui.className = 'sw-ui';
+      ui.innerHTML = `<span class="sw-badge">STREAMER</span>
+        <div class="sw-bot"><div class="sw-name" aria-label="${n}">${[...n].map((ch, d) => `<span style="--d:${d}" aria-hidden="true">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('')}</div>
+          <div class="sw-handle"></div>
+          <div class="sw-music">♫<span class="m"><span>Live on Tokyo Core SMP · catch the stream on TikTok · Live on Tokyo Core SMP · catch the stream on TikTok · </span></span></div>
+          <a class="sw-follow" href="https://www.tiktok.com/@${h}" target="_blank" rel="noopener">${TT}Follow on TikTok</a></div>
+        <div class="sw-rail"><span class="sw-av" style="--d:0"><img src="${sq(p)}" alt=""></span>
+          <button type="button" class="sw-like" style="--d:1" aria-label="Like">${svg(HEART_P)}Like</button>
+          <span style="--d:2">${svg('<path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6L4.5 21l4.4-2.3c1 .2 2 .3 3.1.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/>')}Chat</span>
+          <a href="https://www.tiktok.com/@${h}" target="_blank" rel="noopener" style="--d:3;display:grid;justify-items:center;gap:2px;color:#fff;text-decoration:none">${svg('<path d="M14 4v4C7 8 3 12 3 19c2-3.5 5-5 11-5v4l7-7-7-7z"/>')}Share</a>
+          <span class="sw-disc" style="--d:4"><img src="${sq(p)}" alt=""></span></div>`;
+      liked = false;
+      ui.querySelector('.sw-like').onclick = () => like();
+      void ui.offsetWidth; ui.classList.add('in');
+      // 5. type the handle
+      const el = ui.querySelector('.sw-handle'), txt = '@' + h; let j = 0; clearInterval(typer);
+      setTimeout(() => { typer = setInterval(() => { el.textContent = txt.slice(0, ++j); if (j >= txt.length) clearInterval(typer); }, 45); }, 350);
+    };
+    const go = (n, user) => {
+      const nk = (n + STREAMERS.length) % STREAMERS.length;
+      if (user) sw.classList.add('touched');
+      k = nk;
+      track.style.transform = `translateY(${-k * 100}%)`;
+      slides.forEach((s, j) => s.className = 'sw-s ' + (j < k ? 'sw-prev' : j > k ? 'sw-next' : 'sw-cur'));
+      dots.forEach((d, j) => d.classList.toggle('on', j === k));
+      sw.style.setProperty('--ac', STREAMERS[k][3]);
+      items.forEach((b, j) => { b.classList.remove('on'); if (j === k) { void b.offsetWidth; b.classList.add('on'); } });
+      ui.classList.add('out');
+      setTimeout(renderUI, 220);
+      restart();
+    };
+    const restart = () => { clearInterval(auto); auto = setInterval(() => { if (!sw.classList.contains('paused')) go(k + 1); }, DUR); timers.push(auto); };
+
+    // 9. double-tap like + 8. floating hearts
+    const heart = (x, y) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'sw-burst'); s.innerHTML = HEART_P; s.style.left = x + 'px'; s.style.top = y + 'px'; s.style.setProperty('--r', (Math.random() * 30 - 15) + 'deg'); screen.append(s); setTimeout(() => s.remove(), 950); };
+    const like = () => { const b = ui.querySelector('.sw-like'); if (!b) return; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); liked = true; };
+    let lastTap = 0;
+    screen.addEventListener('pointerup', e => { if (e.target.closest('a,button') || moved) return; const now = Date.now(); if (now - lastTap < 320) { const r = screen.getBoundingClientRect(); heart(e.clientX - r.left, e.clientY - r.top); like(); sw.classList.add('touched'); } lastTap = now; });
+    const floatHeart = () => { if (document.hidden) return; const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'sw-float'); s.innerHTML = HEART_P;
+      s.style.setProperty('--c', ['#fe2c55', '#ff7a9a', '#25f4ee', '#ffd34d', STREAMERS[k][3]][Math.floor(Math.random() * 5)]); s.style.setProperty('--x', (Math.random() * -60 - 10) + 'px'); s.style.setProperty('--r', (Math.random() * 40 - 20) + 'deg'); screen.append(s); setTimeout(() => s.remove(), 2700); };
+    timers.push(setInterval(floatHeart, 700));
+
+    // 11. 3D tilt with the mouse
+    const stage = sw.querySelector('.sw-stage');
+    stage.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || dragging) return; const r = ph.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; ph.style.setProperty('--ry', (x * 14) + 'deg'); ph.style.setProperty('--rx', (-y * 10) + 'deg'); });
+    stage.addEventListener('pointerleave', () => { ph.style.setProperty('--ry', '0deg'); ph.style.setProperty('--rx', '0deg'); });
+    ph.addEventListener('mouseenter', () => sw.classList.add('paused')); ph.addEventListener('mouseleave', () => sw.classList.remove('paused'));
+
+    // 17. drag / swipe / scroll / arrow keys
+    let dragging = false, moved = false, y0 = 0, dy = 0;
+    screen.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; dragging = true; moved = false; y0 = e.clientY; dy = 0; track.classList.add('drag'); screen.setPointerCapture(e.pointerId); });
+    screen.addEventListener('pointermove', e => { if (!dragging) return; dy = e.clientY - y0; if (Math.abs(dy) > 6) moved = true; const h = screen.clientHeight; let off = dy; if ((k === 0 && dy > 0) || (k === STREAMERS.length - 1 && dy < 0)) off = dy / 3; track.style.transform = `translateY(${-k * h + off}px)`; });
+    const end = () => { if (!dragging) return; dragging = false; track.classList.remove('drag'); if (dy < -60 && k < STREAMERS.length - 1) go(k + 1, 1); else if (dy > 60 && k > 0) go(k - 1, 1); else track.style.transform = `translateY(${-k * 100}%)`; setTimeout(() => moved = false, 0); };
+    screen.addEventListener('pointerup', end); screen.addEventListener('pointercancel', end);
+    let wheelLock = 0;
+    ph.addEventListener('wheel', e => { if (Math.abs(e.deltaY) < 20) return; e.preventDefault(); const now = Date.now(); if (now < wheelLock) return; wheelLock = now + 800; go(k + (e.deltaY > 0 ? 1 : -1), 1); }, { passive: false });
+    ph.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); go(k + 1, 1); } if (e.key === 'ArrowUp') { e.preventDefault(); go(k - 1, 1); } });
+    items.forEach(b => b.onclick = () => go(+b.dataset.k, 1));
+
+    // start when it scrolls into view
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); sw.classList.add('go'); slides.forEach((s, j) => s.className = 'sw-s ' + (j > 0 ? 'sw-next' : 'sw-cur')); dots[0].classList.add('on'); setTimeout(() => { items[0].classList.add('on'); renderUI(); restart(); }, 1300); } }, { threshold: .3 });
+    io.observe(sw); cleanup.push(() => { io.disconnect(); clearInterval(typer); });
+  }
+  build();
+
+  // test buttons (only with ?anim)
+  if (TEST) {
+  let slow = false;
+  setInterval(() => { if (slow) document.getAnimations().forEach(a => { if (a.playbackRate !== .25) a.playbackRate = .25; }); }, 120);
+  sec.querySelector('[data-replay]').onclick = () => build();
+  sec.querySelector('[data-slow]').onclick = e => { slow = !slow; e.currentTarget.classList.toggle('on', slow); if (!slow) document.getAnimations().forEach(a => a.playbackRate = 1); };
   }
 })();
 </script>
