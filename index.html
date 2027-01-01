@@ -2360,9 +2360,9 @@
   #ti .ti-clone { filter: var(--sil); }
   #ti .ti-clone .ti-mk { filter: none; transform: scale(1.05); }
 </style>
-<script>/* Christmas Sale: on through Jan 1 2027 (Manila time), then every sale price, label and picture goes back to normal by itself.
+<script>/* Christmas Sale: the owner ended it on Jan 1 2027 at 5 PM (Manila time), so every sale price, label and picture goes back to normal by itself.
    Add ?sale=on or ?sale=off to the address to check either look. */
-window.tsmpSale = (q => q === "on" || (q !== "off" && Date.now() < Date.parse("2027-01-02T00:00:00+08:00")))(new URLSearchParams(location.search).get("sale"));
+window.tsmpSale = (q => q === "on" || (q !== "off" && Date.now() < Date.parse("2027-01-01T17:00:00+08:00")))(new URLSearchParams(location.search).get("sale"));
 window.tsmpSaleApply = root => { if (!root) return;
   root.querySelectorAll("[data-sale]").forEach(e => { if (tsmpSale) e.textContent = e.dataset.sale; });
   root.querySelectorAll("[data-sale-only]").forEach(e => { if (tsmpSale) e.hidden = false; else e.remove(); }); };</script>
